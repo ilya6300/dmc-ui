@@ -2732,7 +2732,7 @@ s {
 .company-card-v4.admin-panel-v4 .admin-registration-modal,
 .company-card-v4.admin-panel-v4 .admin-new-role-modal,
 .company-card-v4.admin-panel-v4 .admin-client-id-confirm-modal {
-  max-width: 560px;
+  /* max-width: 560px; */
   width: 100%;
 }
 
