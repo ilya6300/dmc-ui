@@ -4,15 +4,11 @@
 
 [data-dmc-theme],
 [data-dmc-theme] *,
-.dmc-root,
-.dmc-root *,
-.dmc-story-canvas,
-.dmc-story-canvas *,
-.company-card-v4,
-.company-card-v4 * {
-  font-family: Montserrat, sans-serif !important;
+.dmc-ui-root,
+.dmc-ui-root * {
+  font-family: Montserrat, sans-serif;
 }
 
-.dmc-root {
+.dmc-ui-root {
   color: var(--dmc-color-text-primary);
 }

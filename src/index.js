@@ -1,2 +1,2 @@
-export * from "./lib/components/cc-v4";
+export * from "./lib/components";
 export { SiteModalHeader } from "./lib/components/SiteModalHeader";

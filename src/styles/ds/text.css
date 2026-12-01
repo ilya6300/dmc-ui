@@ -1,30 +1,30 @@
-.dmc-text {
-  font-family: Montserrat, sans-serif !important;
+.dmc-ui-text {
+  font-family: Montserrat, sans-serif;
   margin: 0;
   color: var(--dmc-color-text-primary);
 }
 
-.dmc-text[data-dmc-variant="subt"] {
+.dmc-ui-text[data-dmc-variant="subt"] {
   font-size: calc(15px * var(--dmc-font-scale, 1));
   font-weight: 600;
 }
 
-.dmc-text[data-dmc-variant="title"] {
+.dmc-ui-text[data-dmc-variant="title"] {
   font-size: calc(24px * var(--dmc-font-scale, 1));
   font-weight: 700;
 }
 
-.dmc-text[data-dmc-variant="p"] {
+.dmc-ui-text[data-dmc-variant="p"] {
   font-size: calc(14px * var(--dmc-font-scale, 1));
   font-weight: 400;
 }
 
-.dmc-text[data-dmc-variant="li"] {
+.dmc-ui-text[data-dmc-variant="li"] {
   font-size: calc(14px * var(--dmc-font-scale, 1));
   font-weight: 400;
 }
 
-.dmc-text[data-dmc-variant="span"] {
+.dmc-ui-text[data-dmc-variant="span"] {
   font-size: calc(14px * var(--dmc-font-scale, 1));
   font-weight: 400;
 }

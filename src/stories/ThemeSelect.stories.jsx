@@ -17,7 +17,7 @@ const meta = {
       description: {
         component: componentDoc(
           "Выпадающий список тем: светлая, тёмная, серая. Uncontrolled — через `ThemeProvider`; controlled: `theme` и `onThemeChange`.",
-          "Цвета компонентов ДС с классами `dmc-*` задаются в `style.css` пакета (переменные `--dmc-color-*` на `data-dmc-theme`).",
+          "Цвета компонентов ДС с классами `dmc-ui-*` задаются в `style.css` пакета (переменные `--dmc-color-*` на `data-dmc-theme`).",
           STYLE_CSS_NOTE,
           ROOT_NOTE,
           importBlock("ThemeProvider", "ThemeSelect", "Main", "Box"),

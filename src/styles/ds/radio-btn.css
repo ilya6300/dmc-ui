@@ -1,4 +1,4 @@
-.dmc-radio-btn {
+.dmc-ui-radio-group {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -6,7 +6,7 @@
   color: var(--dmc-color-text-primary);
 }
 
-.dmc-radio-btn__chip {
+.dmc-ui-radio-chip {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -20,7 +20,7 @@
   background-color: transparent;
   cursor: pointer;
   margin: 0;
-  font-family: Montserrat, sans-serif !important;
+  font-family: Montserrat, sans-serif;
   box-sizing: border-box;
   transition:
     border-color 0.15s ease,
@@ -28,29 +28,29 @@
     color 0.15s ease;
 }
 
-.dmc-radio-btn__chip[data-active="true"] {
+.dmc-ui-radio-chip[data-active="true"] {
   border-color: var(--dmc-color-primary);
   color: var(--dmc-color-primary);
   background-color: var(--dmc-color-focus-bg);
 }
 
-.dmc-radio-btn__chip[data-highlight="true"]:not([data-active="true"]) {
+.dmc-ui-radio-chip[data-highlight="true"]:not([data-active="true"]) {
   border-color: var(--dmc-color-primary);
   color: var(--dmc-color-primary);
 }
 
-[data-dmc-theme="dark"] .dmc-radio-btn__chip:not([data-active="true"]) {
+[data-dmc-theme="dark"] .dmc-ui-radio-chip:not([data-active="true"]) {
   border-color: var(--dmc-color-chip-idle-border);
   color: var(--dmc-color-chip-idle-text);
   background-color: transparent;
 }
 
-[data-dmc-theme="dark"] .dmc-radio-btn__chip[data-highlight="true"]:not([data-active="true"]) {
+[data-dmc-theme="dark"] .dmc-ui-radio-chip[data-highlight="true"]:not([data-active="true"]) {
   border-color: var(--dmc-color-primary);
   color: var(--dmc-color-primary);
 }
 
-[data-dmc-theme="dark"] .dmc-radio-btn__chip[data-active="true"] {
+[data-dmc-theme="dark"] .dmc-ui-radio-chip[data-active="true"] {
   border-color: var(--dmc-color-primary);
   color: var(--dmc-color-primary);
   background-color: transparent;

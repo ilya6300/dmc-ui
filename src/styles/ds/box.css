@@ -1,0 +1,20 @@
+.dmc-ui-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  background-color: var(--dmc-color-surface);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 12px var(--dmc-card-shadow-color);
+  border: 1px solid var(--dmc-color-border);
+  box-sizing: border-box;
+  color: var(--dmc-color-text-primary);
+}
+
+.dmc-ui-box-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--dmc-blue);
+}

@@ -1,0 +1,19 @@
+.dmc-ui-layout {
+  display: flex;
+  flex-direction: column;
+  padding: 2% 4%;
+  box-sizing: border-box;
+  gap: 10px;
+}
+
+.dmc-ui-layout[data-animate="entering"] {
+  transform: translateX(100%);
+  opacity: 0.92;
+  transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+.dmc-ui-layout[data-animate="entered"] {
+  transform: translateX(0);
+  opacity: 1;
+  transition: transform 0.6s ease, opacity 0.6s ease;
+}

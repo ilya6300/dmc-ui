@@ -1,0 +1,63 @@
+.dmc-ui-container {
+  display: flex;
+  box-sizing: border-box;
+  flex-wrap: wrap;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 10px;
+  width: 100%;
+  color: var(--dmc-color-text-primary);
+}
+
+.dmc-ui-container[data-direction="col"] {
+  flex-direction: column;
+}
+
+.dmc-ui-container[data-justify="end"] {
+  justify-content: flex-end;
+}
+
+.dmc-ui-container[data-justify="center"] {
+  justify-content: center;
+}
+
+.dmc-ui-container[data-justify="stretch"] {
+  justify-content: stretch;
+}
+
+.dmc-ui-container[data-justify="between"] {
+  justify-content: space-between;
+}
+
+.dmc-ui-container[data-justify="around"] {
+  justify-content: space-around;
+}
+
+.dmc-ui-container[data-justify="evenly"] {
+  justify-content: space-evenly;
+}
+
+.dmc-ui-container[data-align="start"] {
+  align-items: flex-start;
+}
+
+.dmc-ui-container[data-align="end"] {
+  align-items: flex-end;
+}
+
+.dmc-ui-container[data-align="center"] {
+  align-items: center;
+}
+
+.dmc-ui-container[data-align="between"] {
+  align-items: space-between;
+}
+
+.dmc-ui-container[data-align="around"] {
+  align-items: space-around;
+}
+
+.dmc-ui-container[data-align="evenly"] {
+  align-items: space-evenly;
+}

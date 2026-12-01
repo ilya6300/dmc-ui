@@ -12,10 +12,10 @@
       },
       "description": "",
       "reactDocgen": {
-        "description": "Карточка контента — inline-стили в компоненте.",
+        "description": "Карточка контента.",
         "methods": [],
         "displayName": "Box",
-        "definedInFile": "C:\\Frontend\\dmc-ui\\src\\lib\\components\\cc-v4\\Box.jsx",
+        "definedInFile": "D:\\Frontend\\dmc\\dmc-ui\\src\\lib\\components\\Box.jsx",
         "actualName": "Box",
         "exportName": "Box",
         "props": {
@@ -52,6 +52,76 @@
       ],
       "import": "import { Box, Main } from '@dmc/ui';"
     },
+    "design-system-button": {
+      "id": "design-system-button",
+      "name": "Button",
+      "path": "./src/stories/Button.stories.jsx",
+      "jsDocTags": {
+        "type": [
+          "{import('@storybook/react-vite').Meta}"
+        ]
+      },
+      "description": "",
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "Button",
+        "definedInFile": "D:\\Frontend\\dmc\\dmc-ui\\src\\lib\\components\\Button.jsx",
+        "actualName": "Button",
+        "exportName": "Button",
+        "props": {
+          "variant": {
+            "defaultValue": {
+              "value": "\"primary\"",
+              "computed": false
+            },
+            "required": false
+          },
+          "type": {
+            "defaultValue": {
+              "value": "\"button\"",
+              "computed": false
+            },
+            "required": false
+          },
+          "disabled": {
+            "defaultValue": {
+              "value": "false",
+              "computed": false
+            },
+            "required": false
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "design-system-button--default",
+          "name": "Сгенерировать",
+          "snippet": "const Default = () => <Button variant=\"primary\" onClick={fn()}>Сгенерировать</Button>;"
+        },
+        {
+          "id": "design-system-button--minimal",
+          "name": "Минимальный",
+          "snippet": "const Minimal = () => <Button variant=\"primary\" onClick={fn()}>OK</Button>;"
+        },
+        {
+          "id": "design-system-button--variants",
+          "name": "Варианты",
+          "snippet": "const Variants = () => (\r\n  <div style={{ display: \"flex\", flexWrap: \"wrap\", gap: 12, alignItems: \"center\" }}>\r\n    <Button variant=\"primary\" onClick={logClick}>\r\n      Primary\r\n    </Button>\r\n    <Button variant=\"error\" onClick={logClick}>\r\n      Error\r\n    </Button>\r\n    <Button variant=\"outline\" onClick={logClick}>\r\n      Outline\r\n    </Button>\r\n    <Button variant=\"green\" onClick={logClick}>\r\n      Green\r\n    </Button>\r\n  </div>\r\n);"
+        },
+        {
+          "id": "design-system-button--size-scale",
+          "name": "Размеры",
+          "snippet": "const SizeScale = () => (\r\n  <div style={{ display: \"flex\", flexDirection: \"column\", gap: 12, alignItems: \"flex-start\" }}>\r\n    {SIZE_KEYS.map((size) => (\r\n      <Button key={size} size={size} variant=\"primary\" onClick={logClick}>\r\n        Кнопка {size}\r\n      </Button>\r\n    ))}\r\n  </div>\r\n);"
+        },
+        {
+          "id": "design-system-button--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <Button variant=\"primary\" onClick={fn()} disabled>Недоступно</Button>;"
+        }
+      ],
+      "import": "import { Button, Main } from '@dmc/ui';\nimport { fn } from 'storybook/test';"
+    },
     "design-system-container": {
       "id": "design-system-container",
       "name": "Container",
@@ -66,7 +136,7 @@
         "description": "Flex-строка или колонка для группировки контента (отступы и gap по умолчанию).",
         "methods": [],
         "displayName": "Container",
-        "definedInFile": "C:\\Frontend\\dmc-ui\\src\\lib\\components\\cc-v4\\Container.jsx",
+        "definedInFile": "D:\\Frontend\\dmc\\dmc-ui\\src\\lib\\components\\Container.jsx",
         "actualName": "Container",
         "exportName": "Container",
         "props": {
@@ -138,7 +208,7 @@
         "description": "Иконка: img (src / darkSrc) или React-компонент (component / darkComponent).",
         "methods": [],
         "displayName": "Icon",
-        "definedInFile": "C:\\Frontend\\dmc-ui\\src\\lib\\components\\cc-v4\\Icon.jsx",
+        "definedInFile": "D:\\Frontend\\dmc\\dmc-ui\\src\\lib\\components\\Icon.jsx",
         "actualName": "Icon",
         "exportName": "Icon",
         "props": {
@@ -194,7 +264,7 @@
         "description": "",
         "methods": [],
         "displayName": "Input",
-        "definedInFile": "C:\\Frontend\\dmc-ui\\src\\lib\\components\\cc-v4\\Input.jsx",
+        "definedInFile": "D:\\Frontend\\dmc\\dmc-ui\\src\\lib\\components\\Input.jsx",
         "actualName": "Input",
         "exportName": "Input",
         "props": {
@@ -280,10 +350,10 @@
       },
       "description": "",
       "reactDocgen": {
-        "description": "Колонка контента страницы с входной анимацией (аналог legacy `animation_move_list`).",
+        "description": "Колонка контента страницы с опциональной входной анимацией.",
         "methods": [],
         "displayName": "Layout",
-        "definedInFile": "C:\\Frontend\\dmc-ui\\src\\lib\\components\\cc-v4\\Layout.jsx",
+        "definedInFile": "D:\\Frontend\\dmc\\dmc-ui\\src\\lib\\components\\Layout.jsx",
         "actualName": "Layout",
         "exportName": "Layout",
         "props": {
@@ -321,10 +391,10 @@
       },
       "description": "",
       "reactDocgen": {
-        "description": "Обёртка страницы ЛК; оформление только через `style`.",
+        "description": "Обёртка страницы; оформление можно дополнить через `style`.",
         "methods": [],
         "displayName": "Main",
-        "definedInFile": "C:\\Frontend\\dmc-ui\\src\\lib\\components\\cc-v4\\Main.jsx",
+        "definedInFile": "D:\\Frontend\\dmc\\dmc-ui\\src\\lib\\components\\Main.jsx",
         "actualName": "Main",
         "exportName": "Main"
       },
@@ -356,7 +426,7 @@
         "description": "Группа chip-кнопок; выбор и `active` управляются родителем через `items`.",
         "methods": [],
         "displayName": "RadioBtn",
-        "definedInFile": "C:\\Frontend\\dmc-ui\\src\\lib\\components\\cc-v4\\RadioBtn.jsx",
+        "definedInFile": "D:\\Frontend\\dmc\\dmc-ui\\src\\lib\\components\\RadioBtn.jsx",
         "actualName": "RadioBtn",
         "exportName": "RadioBtn"
       },
@@ -393,7 +463,7 @@
         "description": "",
         "methods": [],
         "displayName": "SideDrawer",
-        "definedInFile": "C:\\Frontend\\dmc-ui\\src\\lib\\components\\cc-v4\\SideDrawer.jsx",
+        "definedInFile": "D:\\Frontend\\dmc\\dmc-ui\\src\\lib\\components\\SideDrawer.jsx",
         "actualName": "SideDrawer",
         "exportName": "SideDrawer",
         "props": {
@@ -458,7 +528,7 @@
         "description": "Типографический текст с вариантами оформления.",
         "methods": [],
         "displayName": "Text",
-        "definedInFile": "C:\\Frontend\\dmc-ui\\src\\lib\\components\\cc-v4\\Text.jsx",
+        "definedInFile": "D:\\Frontend\\dmc\\dmc-ui\\src\\lib\\components\\Text.jsx",
         "actualName": "Text",
         "exportName": "Text",
         "props": {
@@ -504,7 +574,7 @@
         "description": "",
         "methods": [],
         "displayName": "ThemeSelect",
-        "definedInFile": "C:\\Frontend\\dmc-ui\\src\\lib\\components\\cc-v4\\ThemeSelect.jsx",
+        "definedInFile": "D:\\Frontend\\dmc\\dmc-ui\\src\\lib\\components\\ThemeSelect.jsx",
         "actualName": "ThemeSelect",
         "exportName": "ThemeSelect",
         "props": {
@@ -564,7 +634,7 @@
         "description": "",
         "methods": [],
         "displayName": "Toggle",
-        "definedInFile": "C:\\Frontend\\dmc-ui\\src\\lib\\components\\cc-v4\\Toggle.jsx",
+        "definedInFile": "D:\\Frontend\\dmc\\dmc-ui\\src\\lib\\components\\Toggle.jsx",
         "actualName": "Toggle",
         "exportName": "Toggle",
         "props": {
@@ -611,6 +681,6 @@
   },
   "meta": {
     "docgen": "react-docgen",
-    "durationMs": 437
+    "durationMs": 432
   }
 }
