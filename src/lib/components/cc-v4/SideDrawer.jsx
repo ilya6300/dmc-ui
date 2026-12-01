@@ -61,34 +61,6 @@ export function SideDrawerCloseButton({ onClick, title = "Закрыть", style
   );
 }
 
-const LAYOUT_STYLE = {
-  display: "flex",
-  flexDirection: "column",
-  alignItems: "center",
-  justifyContent: "center",
-  width: "100%",
-  flex: 1,
-  minHeight: 0,
-};
-
-const PANEL_STYLE = {
-  display: "flex",
-  flexDirection: "column",
-  flex: 1,
-  minHeight: 0,
-  gap: 16,
-  width: "100%",
-};
-
-const FOOTER_STYLE = {
-  display: "flex",
-  flexWrap: "wrap",
-  gap: 8,
-  justifyContent: "flex-end",
-  width: "100%",
-  marginTop: 16,
-};
-
 export function SideDrawer({
   open = true,
   onClose,
@@ -189,11 +161,13 @@ export function SideDrawer({
       style={mergeStyle(rootBase, rootMotion, w != null && { width: w }, rootStyle)}
     >
       <div
-        style={mergeStyle(LAYOUT_STYLE, layoutStyle)}
+      className="sd_layout"
+        style={layoutStyle}
         onClick={(e) => e.stopPropagation()}
       >
         <section
-          style={mergeStyle(PANEL_STYLE, style)}
+        className="sd_body"
+          style={style}
           aria-labelledby={titleId}
         >
           {title ? (
@@ -205,7 +179,7 @@ export function SideDrawer({
           ) : null}
           {children}
         </section>
-        {footer ? <div style={FOOTER_STYLE}>{footer}</div> : null}
+        {footer ? <div className="sd_footer">{footer}</div> : null}
       </div>
     </div>
   );

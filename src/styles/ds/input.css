@@ -6,7 +6,6 @@
   flex: 0 0 auto;
   color: var(--dmc-color-input-text-primary);
   justify-content: space-between;
-  height: 100%;
 }
 
 .dmc-input__caption {
