@@ -2457,7 +2457,7 @@ s {
 
 .company-card-v4.cc-v4-centered-modal-root .cc-v4-centered-modal {
   width: 100%;
-  max-width: 560px;
+  /* max-width: 560px; */
   margin: auto 0;
   padding: 20px 24px;
   max-height: calc(100vh - 48px);
