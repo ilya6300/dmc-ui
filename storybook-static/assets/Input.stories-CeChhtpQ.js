@@ -1,4 +1,4 @@
-import{j as r}from"./iframe-zWgJFIkV.js";import{S as j,R as v,b as s,i as A,M as C}from"./docsFragments-B4A3TS1e.js";import"./preload-helper-Dp1pzeXC.js";import"./index-_2UtlSIY.js";import"./index-rUQayGua.js";const T={title:"Design System/Input",component:s,tags:["autodocs"],render:e=>r.jsx(s,{...e}),args:{size:"m"},decorators:[e=>r.jsx(C,{style:{padding:24},children:r.jsx(e,{})})],parameters:{docs:{description:{component:`
+import{j as r}from"./iframe-nyURteeE.js";import{S as j,R as v,b as s,i as A,M as C}from"./docsFragments-DzrInoKO.js";import"./preload-helper-Dp1pzeXC.js";import"./index-2s-CESFp.js";import"./index-BrqMKGa3.js";const T={title:"Design System/Input",component:s,tags:["autodocs"],render:e=>r.jsx(s,{...e}),args:{size:"m"},decorators:[e=>r.jsx(C,{style:{padding:24},children:r.jsx(e,{})})],parameters:{docs:{description:{component:`
 Поле ввода с опциональной подписью и вариантами \`type\`: \`text\`, \`number\`, \`key\` (поле + цифровая клавиатура).
 
 ${v}

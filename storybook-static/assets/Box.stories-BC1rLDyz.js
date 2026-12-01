@@ -1,4 +1,4 @@
-import{j as u,u as g}from"./iframe-zWgJFIkV.js";import{R as y,B as r,i as f,M as j}from"./docsFragments-B4A3TS1e.js";import"./preload-helper-Dp1pzeXC.js";import"./index-_2UtlSIY.js";import"./index-rUQayGua.js";function C({children:e}){const{colors:E}=g();return u.jsx("p",{style:{margin:0,color:E.textSecondary,fontSize:14},children:e})}const M={title:"Design System/Box",component:r,tags:["autodocs"],decorators:[e=>u.jsx(j,{style:{padding:24,background:"#e2e8f0"},children:u.jsx(e,{})})],parameters:{docs:{description:{component:`
+import{j as u,u as g}from"./iframe-nyURteeE.js";import{R as y,B as r,i as f,M as j}from"./docsFragments-DzrInoKO.js";import"./preload-helper-Dp1pzeXC.js";import"./index-2s-CESFp.js";import"./index-BrqMKGa3.js";function C({children:e}){const{colors:E}=g();return u.jsx("p",{style:{margin:0,color:E.textSecondary,fontSize:14},children:e})}const M={title:"Design System/Box",component:r,tags:["autodocs"],decorators:[e=>u.jsx(j,{style:{padding:24,background:"#e2e8f0"},children:u.jsx(e,{})})],parameters:{docs:{description:{component:`
 Карточка контента — inline-стили в компоненте.
 
 ${y}

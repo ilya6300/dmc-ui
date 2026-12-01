@@ -1,4 +1,4 @@
-/* Литералы бренда и общие токены; style.css ссылается через var() на :root */
+/* Литералы бренда и значения по умолчанию (светлая тема) на :root */
 
 :root {
   --dmc-blue-lg: #2196f3;
@@ -7,4 +7,21 @@
   --dmc-error: #df2727;
   --dmc-green: #3cab42;
   --lgt-grey-border: 1px solid #0000001f;
+
+  --dmc-color-background: #ffffff;
+  --dmc-color-surface: #ffffff;
+  --dmc-color-text-primary: #1e293b;
+  --dmc-color-text-secondary: #64748b;
+  --dmc-color-border: #e2e8f0;
+  --dmc-color-primary: var(--dmc-blue-lg);
+  --dmc-color-error: var(--dmc-error);
+  --dmc-color-toggle-track-off: #cbd5e1;
+  --dmc-color-knob: #ffffff;
+  --dmc-color-input-text-primary: #1e293b;
+  --dmc-color-input-text-muted: #64748b;
+  --dmc-color-focus-bg: #f0f7ff;
+  --dmc-color-chip-idle-border: #cbd5e1;
+  --dmc-color-chip-idle-text: #1e293b;
+  --dmc-focus-ring: 0 0 0 3px rgba(33, 150, 243, 0.15);
+  --dmc-card-shadow-color: rgba(0, 0, 0, 0.25);
 }

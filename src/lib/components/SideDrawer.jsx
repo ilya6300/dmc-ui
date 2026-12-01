@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { mergeStyle } from "./tokens";
+import { useTheme } from "./ThemeContext.jsx";
 import { SiteModalHeader } from "./SiteModalHeader";
 
 export function SideDrawerCloseButton({ onClick, title = "Закрыть", style }) {
@@ -42,6 +43,7 @@ export function SideDrawer({
   usePortal = true,
   closeOnBackdrop = true,
 }) {
+  const { theme } = useTheme();
   const [entered, setEntered] = useState(false);
 
   useEffect(() => {
@@ -95,6 +97,7 @@ export function SideDrawer({
       aria-modal="true"
       aria-labelledby={titleId}
       className="dmc-ui-drawer"
+      data-dmc-theme={theme}
       data-entered={entered ? "true" : "false"}
       onClick={handleBackdropClick}
       style={mergeStyle(w != null ? { width: w } : undefined, rootStyle)}

@@ -40,7 +40,8 @@
   --dmc-keypad-min: 33px;
 }
 
-[data-dmc-size="m"] {
+[data-dmc-size="m"],
+:root {
   --dmc-font-scale: 1;
   --dmc-control-min-height: 40px;
   --dmc-control-padding-y: 8px;

@@ -1,4 +1,4 @@
-import{j as e,u as h}from"./iframe-zWgJFIkV.js";import{S as j,R as v,g as n,i as g,M as S}from"./docsFragments-B4A3TS1e.js";import"./preload-helper-Dp1pzeXC.js";import"./index-_2UtlSIY.js";import"./index-rUQayGua.js";const B={title:"Design System/Text",component:n,tags:["autodocs"],render:r=>e.jsx(n,{...r}),args:{size:"m"},decorators:[r=>e.jsx(S,{style:{padding:24},children:e.jsx(r,{})})],parameters:{docs:{description:{component:`
+import{j as e,u as h}from"./iframe-nyURteeE.js";import{S as j,R as v,g as n,i as g,M as S}from"./docsFragments-DzrInoKO.js";import"./preload-helper-Dp1pzeXC.js";import"./index-2s-CESFp.js";import"./index-BrqMKGa3.js";const B={title:"Design System/Text",component:n,tags:["autodocs"],render:r=>e.jsx(n,{...r}),args:{size:"m"},decorators:[r=>e.jsx(S,{style:{padding:24},children:e.jsx(r,{})})],parameters:{docs:{description:{component:`
 Типографика: подзаголовок, заголовок, абзац, пункт списка, inline-текст. Цвет по умолчанию — основной текст темы.
 
 ${v}
