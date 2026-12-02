@@ -1,8 +1,21 @@
 import React, { useEffect, useState } from "react";
+import { joinClass } from "./joinClass";
 import { mergeStyle } from "./tokens";
 
-/** Колонка контента страницы с опциональной входной анимацией. */
-export function Layout({ children, style, animate = false, ...rest }) {
+/**
+ * Колонка контента страницы с опциональной входной анимацией и поддержкой `header` + `Outlet`.
+ * На десктопе `header` располагается слева, на мобильных — сверху (бургер-меню).
+ */
+export function Layout({
+  header,
+  outlet,
+  children,
+  className,
+  style,
+  contentStyle,
+  animate = false,
+  ...rest
+}) {
   const [entered, setEntered] = useState(!animate);
 
   useEffect(() => {
@@ -22,15 +35,35 @@ export function Layout({ children, style, animate = false, ...rest }) {
   }, [animate]);
 
   const animateState = animate ? (entered ? "entered" : "entering") : undefined;
+  const content = outlet !== undefined ? outlet : children;
+
+  if (header) {
+    return (
+      <div
+        className={joinClass("dmc-ui-layout-shell", className)}
+        style={mergeStyle(undefined, style)}
+        {...rest}
+      >
+        <div className="dmc-ui-layout-header">{header}</div>
+        <main
+          className="dmc-ui-layout dmc-ui-layout-content"
+          data-animate={animateState}
+          style={mergeStyle(undefined, contentStyle)}
+        >
+          {content}
+        </main>
+      </div>
+    );
+  }
 
   return (
     <div
-      className="dmc-ui-layout"
+      className={joinClass("dmc-ui-layout", className)}
       data-animate={animateState}
       style={mergeStyle(undefined, style)}
       {...rest}
     >
-      {children}
+      {content}
     </div>
   );
 }

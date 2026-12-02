@@ -17,3 +17,37 @@
   opacity: 1;
   transition: transform 0.6s ease, opacity 0.6s ease;
 }
+
+.dmc-ui-layout-shell {
+  display: flex;
+  flex-direction: row;
+  min-height: 100vh;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.dmc-ui-layout-header {
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  z-index: 100;
+}
+
+.dmc-ui-layout-content {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+@media (max-width: 768px) {
+  .dmc-ui-layout-shell {
+    flex-direction: column;
+  }
+
+  .dmc-ui-layout-header {
+    width: 100%;
+    height: auto;
+    position: sticky;
+    top: 0;
+  }
+}

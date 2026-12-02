@@ -1,4 +1,4 @@
-import { Box, Layout, Main } from "../index.js";
+import { Box, Header, Layout, Main } from "../index.js";
 import { importBlock, ROOT_NOTE } from "./docsFragments.js";
 
 /** @type { import('@storybook/react-vite').Meta } */
@@ -61,5 +61,24 @@ export const Minimal = {
         <p style={{ margin: 0, fontSize: 14 }}>Только Layout без анимации</p>
       </Layout>
     </Main>
+  ),
+};
+
+export const WithHeaderAndOutlet = {
+  name: "С Header и Outlet",
+  render: () => (
+    <Layout
+      header={
+        <Header
+          title="DMC"
+          subtitle="личный кабинет"
+          items={[
+            { key: "home", label: "Главная", active: true },
+            { key: "settings", label: "Настройки" },
+          ]}
+        />
+      }
+      outlet={<Box title="Outlet">Основное содержимое страницы</Box>}
+    />
   ),
 };
