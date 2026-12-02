@@ -4,7 +4,7 @@
   --dmc-header-text-muted: #94a3b8;
   --dmc-header-hover-bg: rgba(255, 255, 255, 0.08);
   --dmc-header-active-color: var(--dmc-yellow, #f0b323);
-  --dmc-header-width: 220px;
+  --dmc-header-width: 180px;
   --dmc-header-collapsed-width: 64px;
   --dmc-header-mobile-height: 56px;
 
