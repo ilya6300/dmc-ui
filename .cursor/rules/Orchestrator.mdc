@@ -32,7 +32,7 @@ alwaysApply: false
 
 ## 3. Обязательный анализ перед ТЗ
 
-Без правок кода: `src/lib/components/`, barrel `index.js`, контракт (политика стилей: только `style` + `tokens.js`), Storybook, `package.json`, тесты/a11y.
+Без правок кода: `src/lib/components/`, barrel `index.js`, `src/styles/ds/`, `style.css`, контракт (CSS-волна `dmc-*` + тема), Storybook, `package.json`, тесты.
 
 Сопоставь устаревшие символы в коде с **целевыми** именами из контракта; в ТЗ указывай целевые имена, миграцию — отдельным пунктом, если нужна.
 
@@ -56,8 +56,8 @@ alwaysApply: false
 - Пропсы, слоты, матрица состава для Docs.
 
 ### D. Визуальная спецификация
-- Только inline `style` в компонентах; палитра из **`useTheme().colors`** / `themes.js` (литералы в JS); **без** обязательного `styles.css` у потребителя; без `className` на DOM ДС.
-- Компоненты с текстом: в ТЗ явно — **`color: colors.textPrimary`** на корне (или перечислить узлы), вторичный текст — `textSecondary`; запрет на статический `tokens` для theme-aware демо в Docs.
+- CSS-волна: классы `dmc-*` в `src/styles/ds/`, потребитель один раз подключает `@dmc/ui/styles.css`. Проп `style` — через `mergeStyle` последним. Публичный `className` на DOM ДС не добавлять.
+- Тема: литералы в корневом `style.css`, на корне `ThemeProvider` — `data-dmc-theme`. Цвета текста — `useTheme().colors` (`textPrimary`, вторичный текст — `textSecondary`). Статический `tokens` не использовать для theme-aware демо в Docs.
 
 ### E. Ограничения
 - JSX/TSX; разрешённые файлы; миграция имён — если в scope.

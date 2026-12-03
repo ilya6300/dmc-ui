@@ -1,5 +1,6 @@
 export { Box } from "./Box";
 export { Container } from "./Container";
+export { ContainerBorderTitle } from "./ContainerBorderTitle.jsx";
 export { Header, HEADER_STORAGE_KEY } from "./Header";
 export { Layout } from "./Layout";
 export { Main } from "./Main";

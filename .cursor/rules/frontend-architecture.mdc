@@ -1,0 +1,35 @@
+---
+description: Архитектура библиотеки @dmc/ui — компоненты, стили, Storybook и публичный экспорт.
+alwaysApply: true
+---
+
+# Архитектура @dmc/ui
+
+Это пакет компонентов, не приложение. Нет страниц, маршрутов, HTTP-клиента, MobX и axios. Не переноси сюда структуру потребительского приложения.
+
+Контракт именования, стилей, темы и Docs — `Design_System.mdc`. Он выше этого файла.
+
+## Каталоги
+
+- `src/lib/components/` — публичные компоненты (JSX), `ThemeProvider`, токены, размеры.
+- `src/lib/components/index.js` — barrel публичного API.
+- `src/index.js` — точка входа пакета.
+- `src/styles/ds/*.css` — стили компонентов, классы `dmc-*`.
+- `src/styles/dmc-ui.css` — сборка стилей; публичный путь `@dmc/ui/styles.css`.
+- `style.css` в корне пакета — литералы тем `--dmc-color-*` на `[data-dmc-theme]`.
+- `src/stories/` — Storybook: `*.stories.jsx`, `Introduction.mdx`, `docsFragments.js`.
+- Тесты лежат рядом с модулем: `*.test.js`, `*.test.jsx`.
+
+Команды из `package.json`: `npm run build`, `npm run storybook`, `npm run build-storybook`, `npm test`, `npm run test:storybook`.
+
+## Зависимости
+
+Stories и тесты импортируют компоненты. Компоненты не импортируют stories. Стили не знают о приложении-потребителе. Циклических импортов нет.
+
+Новый публичный компонент: файл в `src/lib/components/`, экспорт в barrel, CSS в `src/styles/ds/` и подключение в `dmc-ui.css`, story, строка в таблице `Introduction.mdx`.
+
+## Состояние
+
+Локальное состояние остаётся в компоненте. Общая тема — только `ThemeProvider` и `useTheme()`. Не добавляй store, роутер и контекст приложения.
+
+Потребитель подключает `import "@dmc/ui/styles.css"` один раз у себя. Библиотека не тащит CSS потребителя внутрь компонента.

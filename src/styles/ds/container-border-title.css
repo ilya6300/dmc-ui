@@ -1,0 +1,22 @@
+.dmc-ui-container-border-title {
+  position: relative;
+  box-sizing: border-box;
+  border: 1px solid var(--dmc-color-chip-idle-border);
+  border-top: 1px solid var(--dmc-color-primary);
+  border-radius: 8px;
+  padding: 10px 15px;
+  color: var(--dmc-color-text-primary);
+}
+
+.dmc-ui-container-border-title-label {
+  position: absolute;
+  top: calc(-10px * var(--dmc-font-scale, 1));
+  left: 15px;
+  padding: 0 5px;
+  background-color: var(--dmc-color-background);
+  color: var(--dmc-color-primary);
+  font-size: calc(13px * var(--dmc-font-scale, 1));
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
