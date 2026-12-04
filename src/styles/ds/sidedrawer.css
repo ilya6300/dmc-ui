@@ -32,16 +32,16 @@
 }
 
 .dmc-ui-modal-background[data-animation-background="1"] {
-  animation: dmc-modal-fade-in 400ms ease-out both;
+  animation: dmc-modal-fade-in 240ms ease-out both;
 }
 
 .dmc-ui-modal-background[data-animation-background="2"] {
-  animation: dmc-modal-blur-in 400ms ease-out both;
+  animation: dmc-modal-blur-in 350ms ease-out both;
   backdrop-filter: blur(8px);
 }
 
 .dmc-ui-modal-background[data-animation-background="3"] {
-  animation: dmc-modal-reveal-in 400ms cubic-bezier(.22, 1, .36, 1) both;
+  animation: dmc-modal-reveal-in 420ms cubic-bezier(.22, 1, .36, 1) both;
 }
 
 .dmc-ui-modal-background[data-animation-background="4"] {
