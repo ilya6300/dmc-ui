@@ -30,6 +30,7 @@ export function SideDrawerCloseButton({ onClick, title = "Закрыть", style
 export function SideDrawer({
   open = true,
   onClose,
+  animation_background = 2,
   title,
   titleId,
   toolbar,
@@ -84,9 +85,18 @@ export function SideDrawer({
   }
 
   const headerToolbar = toolbar ?? headerActions;
+  const backgroundAnimation =
+    Number.isInteger(Number(animation_background)) &&
+    Number(animation_background) >= 0 &&
+    Number(animation_background) <= 5
+      ? Number(animation_background)
+      : 2;
 
   const content = (
-    <div className="dmc-ui-modal-background">
+    <div
+      className="dmc-ui-modal-background"
+      data-animation-background={backgroundAnimation}
+    >
       <div
         role="dialog"
         aria-modal="true"

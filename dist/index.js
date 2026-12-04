@@ -1,5 +1,5 @@
 import { jsx as n, jsxs as p, Fragment as me } from "react/jsx-runtime";
-import { createContext as Se, useState as B, useCallback as ne, useMemo as Te, useContext as _e, useEffect as Y, useId as le, useRef as oe } from "react";
+import { createContext as Se, useState as D, useCallback as ne, useMemo as Te, useContext as _e, useEffect as Y, useId as le, useRef as oe } from "react";
 import { createPortal as Ie } from "react-dom";
 const Ee = `/* Литералы бренда и значения по умолчанию (светлая тема) на :root */\r
 \r
@@ -139,7 +139,7 @@ function he(e, r, t = 0) {
   const o = r[c[1]];
   return o === void 0 ? e : he(o, r, t + 1);
 }
-function Oe(e, r = {}) {
+function Ae(e, r = {}) {
   const t = fe(e), c = { ...r, ...t }, o = {};
   for (const [a, l] of Object.entries(Me)) {
     const d = t[a] ?? r[a];
@@ -147,11 +147,11 @@ function Oe(e, r = {}) {
   }
   return o;
 }
-const Ae = /\[data-dmc-theme="([^"]+)"\]\s*\{/g;
+const Oe = /\[data-dmc-theme="([^"]+)"\]\s*\{/g;
 function Le(e) {
   const r = [];
   let t;
-  for (; (t = Ae.exec(e)) !== null; )
+  for (; (t = Oe.exec(e)) !== null; )
     r.push(t[1]);
   return r;
 }
@@ -162,7 +162,7 @@ function ze(e) {
   const r = Pe(e), t = {};
   for (const c of Le(e)) {
     const o = De(e, c);
-    t[c] = Oe(o, r);
+    t[c] = Ae(o, r);
   }
   return t;
 }
@@ -223,7 +223,7 @@ function br({
   onThemeChange: t,
   defaultTheme: c = "light"
 }) {
-  const [o, a] = B(c), l = r !== void 0, d = l ? r : o, h = ne(
+  const [o, a] = D(c), l = r !== void 0, d = l ? r : o, h = ne(
     (f) => {
       const v = typeof f == "function" ? f(d) : f;
       l || a(v), t == null || t(v);
@@ -325,14 +325,14 @@ const Ye = ["xs", "s", "m", "l", "xl"], gr = {
   l: 1.08,
   xl: 1.16
 };
-function P(e) {
+function C(e) {
   return Ye.includes(e) ? e : "m";
 }
 function yr(e) {
-  return ye[P(e)];
+  return ye[C(e)];
 }
 function xr(e, r) {
-  return Math.round(e * ye[P(r)]);
+  return Math.round(e * ye[C(r)]);
 }
 function wr({
   title: e,
@@ -341,7 +341,7 @@ function wr({
   style: c,
   ...o
 }) {
-  const { colors: a } = q(), l = P(t);
+  const { colors: a } = q(), l = C(t);
   return /* @__PURE__ */ p(
     "div",
     {
@@ -409,7 +409,7 @@ function qe({ open: e }) {
     }
   ) });
 }
-function kr({
+function Nr({
   logo: e,
   collapsedLogo: r,
   title: t,
@@ -423,30 +423,30 @@ function kr({
   onCollapsedChange: f,
   storageKey: v = Ke,
   mobileOpen: N,
-  onMobileOpenChange: k,
-  closeOnItemClick: T = !0,
-  collapseLabel: S = "Свернуть меню",
-  expandLabel: I = "Развернуть меню",
-  menuOpenLabel: K = "Открыть меню",
-  menuCloseLabel: R = "Закрыть меню",
-  className: x,
-  style: z,
-  ...F
+  onMobileOpenChange: x,
+  closeOnItemClick: S = !0,
+  collapseLabel: k = "Свернуть меню",
+  expandLabel: E = "Развернуть меню",
+  menuOpenLabel: R = "Открыть меню",
+  menuCloseLabel: K = "Закрыть меню",
+  className: T,
+  style: L,
+  ..._
 }) {
-  const C = h !== void 0, [j, V] = B(
+  const O = h !== void 0, [j, V] = D(
     () => Ge(v, b)
-  ), u = C ? h : j, O = N !== void 0, [G, Q] = B(!1), g = O ? N : G, D = ne(
+  ), u = O ? h : j, P = N !== void 0, [G, Q] = D(!1), g = P ? N : G, A = ne(
     (s) => {
       const m = typeof s == "function" ? s(u) : !!s;
-      C || V(m), Ue(v, m), f == null || f(m);
+      O || V(m), Ue(v, m), f == null || f(m);
     },
-    [u, C, f, v]
-  ), _ = ne(
+    [u, O, f, v]
+  ), I = ne(
     (s) => {
       const m = typeof s == "function" ? s(g) : !!s;
-      O || Q(m), k == null || k(m);
+      P || Q(m), x == null || x(m);
     },
-    [O, g, k]
+    [P, g, x]
   );
   Y(() => {
     if (!g) return;
@@ -457,32 +457,32 @@ function kr({
   }, [g]), Y(() => {
     if (!g) return;
     const s = (m) => {
-      m.key === "Escape" && _(!1);
+      m.key === "Escape" && I(!1);
     };
     return window.addEventListener("keydown", s), () => window.removeEventListener("keydown", s);
-  }, [g, _]);
+  }, [g, I]);
   const H = () => {
-    D(!u);
-  }, E = () => {
-    _(!g);
-  }, A = (s, m) => {
+    A(!u);
+  }, M = () => {
+    I(!g);
+  }, z = (s, m) => {
     var $;
-    ($ = s.onClick) == null || $.call(s, m), T && g && _(!1);
-  }, L = u && !g && r !== void 0 ? r : e !== void 0 ? e : t || c ? /* @__PURE__ */ p("div", { className: "dmc-ui-header__brand", children: [
+    ($ = s.onClick) == null || $.call(s, m), S && g && I(!1);
+  }, F = u && !g && r !== void 0 ? r : e !== void 0 ? e : t || c ? /* @__PURE__ */ p("div", { className: "dmc-ui-header__brand", children: [
     t ? /* @__PURE__ */ n("span", { className: "dmc-ui-header__title", children: t }) : null,
     c ? /* @__PURE__ */ n("span", { className: "dmc-ui-header__subtitle", children: c }) : null
   ] }) : null;
   return /* @__PURE__ */ p(
     "header",
     {
-      className: ce("dmc-ui-header", x),
+      className: ce("dmc-ui-header", T),
       "data-collapsed": u ? "true" : "false",
       "data-mobile-open": g ? "true" : "false",
-      style: y(void 0, z),
-      ...F,
+      style: y(void 0, L),
+      ..._,
       children: [
         /* @__PURE__ */ p("div", { className: "dmc-ui-header__top", children: [
-          L,
+          F,
           o ? /* @__PURE__ */ n("div", { className: "dmc-ui-header__top-actions", children: o }) : null,
           /* @__PURE__ */ n(
             "button",
@@ -490,8 +490,8 @@ function kr({
               type: "button",
               className: "dmc-ui-header__burger",
               "aria-expanded": g,
-              "aria-label": g ? R : K,
-              onClick: E,
+              "aria-label": g ? K : R,
+              onClick: M,
               children: /* @__PURE__ */ n(qe, { open: g })
             }
           )
@@ -507,7 +507,7 @@ function kr({
                 "data-active": s.active ? "true" : void 0,
                 "aria-current": s.active ? "page" : void 0,
                 title: u && !g ? s.label : void 0,
-                onClick: (Z) => A(s, Z),
+                onClick: (Z) => z(s, Z),
                 children: [
                   s.icon ? /* @__PURE__ */ n("span", { className: "dmc-ui-header__item-icon", children: s.icon }) : null,
                   /* @__PURE__ */ n("span", { className: "dmc-ui-header__item-label", children: s.label }),
@@ -527,8 +527,8 @@ function kr({
               type: "button",
               className: "dmc-ui-header__collapse-btn",
               "aria-expanded": !u,
-              "aria-label": u ? I : S,
-              title: u ? I : S,
+              "aria-label": u ? E : k,
+              title: u ? E : k,
               onClick: H,
               children: /* @__PURE__ */ n(Xe, { collapsed: u })
             }
@@ -538,7 +538,7 @@ function kr({
     }
   );
 }
-function Nr({
+function kr({
   header: e,
   outlet: r,
   children: t,
@@ -548,15 +548,15 @@ function Nr({
   animate: l = !1,
   ...d
 }) {
-  const [h, b] = B(!l);
+  const [h, b] = D(!l);
   Y(() => {
     if (!l) return;
     if (typeof window < "u" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       b(!0);
       return;
     }
-    const k = requestAnimationFrame(() => b(!0));
-    return () => cancelAnimationFrame(k);
+    const x = requestAnimationFrame(() => b(!0));
+    return () => cancelAnimationFrame(x);
   }, [l]);
   const f = l ? h ? "entered" : "entering" : void 0, v = r !== void 0 ? r : t;
   return e ? /* @__PURE__ */ p(
@@ -614,7 +614,7 @@ function Tr({
   style: l,
   ...d
 }) {
-  const h = Je(r), b = P(t);
+  const h = Je(r), b = C(t);
   return /* @__PURE__ */ n(
     "button",
     {
@@ -644,7 +644,7 @@ function _r({
   trackStartIcon: b,
   trackEndIcon: f
 }) {
-  const v = P(l);
+  const v = C(l);
   if (t === "text")
     return r ? /* @__PURE__ */ n(
       "span",
@@ -656,8 +656,8 @@ function _r({
         children: /* @__PURE__ */ n("span", { className: "dmc-ui-toggle-label", children: r })
       }
     ) : null;
-  const N = (k) => {
-    k.preventDefault(), !d && (c == null || c(k), o == null || o(!e));
+  const N = (x) => {
+    x.preventDefault(), !d && (c == null || c(x), o == null || o(!e));
   };
   return /* @__PURE__ */ p(
     "button",
@@ -702,19 +702,19 @@ function Ir({
       {
         id: N,
         value: f,
-        onChange: (T) => {
-          const S = T.target.value;
+        onChange: (S) => {
+          const k = S.target.value;
           if (v) {
-            r(S);
+            r(k);
             return;
           }
-          b(S);
+          b(k);
         },
         disabled: o,
         "aria-label": t || "Выбор темы",
         className: "dmc-ui-theme-select-control",
         style: y(void 0, a),
-        children: c.map(({ value: T, label: S }) => /* @__PURE__ */ n("option", { value: T, children: S }, T))
+        children: c.map(({ value: S, label: k }) => /* @__PURE__ */ n("option", { value: S, children: k }, S))
       }
     )
   ] });
@@ -737,7 +737,7 @@ function Er({
   size: h,
   ...b
 }) {
-  const { theme: f } = q(), v = P(h), N = Qe(f, { component: t, darkComponent: c }), k = l != null || d != null, T = k ? l != null || d != null ? { width: l, height: d, display: "block" } : null : {
+  const { theme: f } = q(), v = C(h), N = Qe(f, { component: t, darkComponent: c }), x = l != null || d != null, S = x ? l != null || d != null ? { width: l, height: d, display: "block" } : null : {
     width: "var(--dmc-icon-size)",
     height: "var(--dmc-icon-size)"
   };
@@ -746,25 +746,25 @@ function Er({
       N,
       {
         className: "dmc-ui-icon",
-        "data-dmc-size": k ? void 0 : v,
-        style: y(T, a),
+        "data-dmc-size": x ? void 0 : v,
+        style: y(S, a),
         "aria-hidden": o ? void 0 : !0,
         role: o ? "img" : void 0,
         "aria-label": o || void 0,
         ...b
       }
     );
-  const S = er(f, { src: e, darkSrc: r });
-  return S ? /* @__PURE__ */ n(
+  const k = er(f, { src: e, darkSrc: r });
+  return k ? /* @__PURE__ */ n(
     "img",
     {
-      src: S,
+      src: k,
       alt: o,
       width: l,
       height: d,
       className: "dmc-ui-icon",
-      "data-dmc-size": k ? void 0 : v,
-      style: y(T ?? { display: "block" }, a),
+      "data-dmc-size": x ? void 0 : v,
+      style: y(S ?? { display: "block" }, a),
       ...b
     }
   ) : null;
@@ -814,78 +814,86 @@ function Mr({ onClick: e, title: r = "Закрыть", style: t }) {
 function Br({
   open: e = !0,
   onClose: r,
-  title: t,
-  titleId: c,
-  toolbar: o,
-  headerActions: a,
-  children: l,
-  footer: d,
-  w: h,
-  style: b,
-  layoutStyle: f,
-  rootStyle: v,
-  usePortal: N = !0,
-  closeOnBackdrop: k = !0
+  animation_background: t = 2,
+  title: c,
+  titleId: o,
+  toolbar: a,
+  headerActions: l,
+  children: d,
+  footer: h,
+  w: b,
+  style: f,
+  layoutStyle: v,
+  rootStyle: N,
+  usePortal: x = !0,
+  closeOnBackdrop: S = !0
 }) {
-  const { theme: T } = q(), [S, I] = B(!1);
+  const { theme: k } = q(), [E, R] = D(!1);
   if (Y(() => {
     if (!e) {
-      I(!1);
+      R(!1);
       return;
     }
-    const x = requestAnimationFrame(() => I(!0));
-    return () => cancelAnimationFrame(x);
+    const _ = requestAnimationFrame(() => R(!0));
+    return () => cancelAnimationFrame(_);
   }, [e]), Y(() => {
     if (!e)
       return;
-    const x = document.body.style.overflow;
+    const _ = document.body.style.overflow;
     return document.body.style.overflow = "hidden", () => {
-      document.body.style.overflow = x;
+      document.body.style.overflow = _;
     };
   }, [e]), Y(() => {
     if (!e || !r)
       return;
-    const x = (z) => {
-      z.key === "Escape" && r();
+    const _ = (O) => {
+      O.key === "Escape" && r();
     };
-    return window.addEventListener("keydown", x), () => window.removeEventListener("keydown", x);
+    return window.addEventListener("keydown", _), () => window.removeEventListener("keydown", _);
   }, [e, r]), !e)
     return null;
-  const K = o ?? a, R = /* @__PURE__ */ n("div", { className: "dmc-ui-modal-background", children: /* @__PURE__ */ n(
+  const K = a ?? l, T = Number.isInteger(Number(t)) && Number(t) >= 0 && Number(t) <= 5 ? Number(t) : 2, L = /* @__PURE__ */ n(
     "div",
     {
-      role: "dialog",
-      "aria-modal": "true",
-      "aria-labelledby": c,
-      className: "dmc-ui-drawer",
-      "data-dmc-theme": T,
-      "data-entered": S ? "true" : "false",
-      style: y(h != null ? { width: h } : void 0, v),
-      children: /* @__PURE__ */ p("div", { className: "dmc-ui-drawer-layout", style: f, children: [
-        /* @__PURE__ */ p(
-          "section",
-          {
-            className: "dmc-ui-drawer-body",
-            style: b,
-            "aria-labelledby": c,
-            children: [
-              t ? /* @__PURE__ */ n(
-                rr,
-                {
-                  title: t,
-                  titleId: c,
-                  toolbar: K
-                }
-              ) : null,
-              l
-            ]
-          }
-        ),
-        d ? /* @__PURE__ */ n("div", { className: "dmc-ui-drawer-footer", children: d }) : null
-      ] })
+      className: "dmc-ui-modal-background",
+      "data-animation-background": T,
+      children: /* @__PURE__ */ n(
+        "div",
+        {
+          role: "dialog",
+          "aria-modal": "true",
+          "aria-labelledby": o,
+          className: "dmc-ui-drawer",
+          "data-dmc-theme": k,
+          "data-entered": E ? "true" : "false",
+          style: y(b != null ? { width: b } : void 0, N),
+          children: /* @__PURE__ */ p("div", { className: "dmc-ui-drawer-layout", style: v, children: [
+            /* @__PURE__ */ p(
+              "section",
+              {
+                className: "dmc-ui-drawer-body",
+                style: f,
+                "aria-labelledby": o,
+                children: [
+                  c ? /* @__PURE__ */ n(
+                    rr,
+                    {
+                      title: c,
+                      titleId: o,
+                      toolbar: K
+                    }
+                  ) : null,
+                  d
+                ]
+              }
+            ),
+            h ? /* @__PURE__ */ n("div", { className: "dmc-ui-drawer-footer", children: h }) : null
+          ] })
+        }
+      )
     }
-  ) });
-  return N ? Ie(R, document.body) : R;
+  );
+  return x ? Ie(L, document.body) : L;
 }
 const xe = {
   text: "text",
@@ -904,7 +912,7 @@ function or(e) {
   return Object.hasOwn(xe, e) ? e : "text";
 }
 function de({ digit: e, disabled: r, onPress: t, gridColumn: c }) {
-  const [o, a] = B(!1), l = () => a(!1);
+  const [o, a] = D(!1), l = () => a(!1);
   return /* @__PURE__ */ n(
     "button",
     {
@@ -970,59 +978,59 @@ function Dr({
   style: f,
   inputStyle: v,
   size: N,
-  min: k = 0,
-  max: T,
-  error: S = !1,
-  msg: I,
-  "aria-label": K
+  min: x = 0,
+  max: S,
+  error: k = !1,
+  msg: E,
+  "aria-label": R
 }) {
-  const R = le(), x = b ?? R, z = oe(null), [F, C] = B(!1), j = P(N), V = or(e), u = xe[V], O = tr[V], G = t !== void 0, [Q, g] = B(c ?? ""), D = G ? t ?? "" : Q, _ = a && String(D).length === 0 && !F, H = !!(S && I), E = `${x}-error`, L = [a && r ? `${x}-hint` : null, H ? E : null].filter(Boolean).join(" ") || void 0, s = {
-    maxWidth: O.maxWidth
+  const K = le(), T = b ?? K, L = oe(null), [_, O] = D(!1), j = C(N), V = or(e), u = xe[V], P = tr[V], G = t !== void 0, [Q, g] = D(c ?? ""), A = G ? t ?? "" : Q, I = a && String(A).length === 0 && !_, H = !!(k && E), M = `${T}-error`, F = [a && r ? `${T}-hint` : null, H ? M : null].filter(Boolean).join(" ") || void 0, s = {
+    maxWidth: P.maxWidth
   }, m = {
-    minWidth: O.minWidth,
-    maxWidth: O.maxWidth
+    minWidth: P.minWidth,
+    maxWidth: P.maxWidth
   }, $ = l || d, U = (W) => {
     G || g(W.target.value), o == null || o(W);
   }, X = (W) => {
     d || l || (G || g(W), o == null || o({ target: { value: W, name: h ?? "" } }));
   }, Z = (W) => {
     if ($) return;
-    const i = `${D}${W}`;
+    const i = `${A}${W}`;
     X(i);
   }, J = u === "number" ? {
-    min: k,
-    ...T != null ? { max: T } : {}
+    min: x,
+    ...S != null ? { max: S } : {}
   } : {}, re = /* @__PURE__ */ p("div", { className: "dmc-ui-input-wrap", style: s, children: [
     /* @__PURE__ */ n(
       "input",
       {
-        ref: z,
-        id: x,
+        ref: L,
+        id: T,
         className: "dmc-ui-input-field",
-        "data-focus": F && !l ? "true" : "false",
-        "data-error": S ? "true" : "false",
+        "data-focus": _ && !l ? "true" : "false",
+        "data-error": k ? "true" : "false",
         type: u,
         name: h,
         ...J,
-        value: D,
+        value: A,
         disabled: l,
         readOnly: d,
         placeholder: "",
-        "aria-label": r ? void 0 : K || a,
-        "aria-invalid": S || void 0,
-        "aria-describedby": L,
+        "aria-label": r ? void 0 : R || a,
+        "aria-invalid": k || void 0,
+        "aria-describedby": F,
         style: y(m, v),
         onChange: U,
-        onFocus: () => C(!0),
-        onBlur: () => C(!1)
+        onFocus: () => O(!0),
+        onBlur: () => O(!1)
       }
     ),
-    _ ? /* @__PURE__ */ n("span", { className: "dmc-ui-input-placeholder", "aria-hidden": "true", children: a }) : null
+    I ? /* @__PURE__ */ n("span", { className: "dmc-ui-input-placeholder", "aria-hidden": "true", children: a }) : null
   ] }), te = /* @__PURE__ */ p(me, { children: [
     r ? /* @__PURE__ */ n("span", { className: "dmc-ui-input-caption", children: r }) : null,
-    a && r ? /* @__PURE__ */ n("span", { id: `${x}-hint`, style: { display: "none" }, children: a }) : null,
+    a && r ? /* @__PURE__ */ n("span", { id: `${T}-hint`, style: { display: "none" }, children: a }) : null,
     re,
-    H ? /* @__PURE__ */ n("span", { id: E, className: "dmc-ui-input-error", children: I }) : null
+    H ? /* @__PURE__ */ n("span", { id: M, className: "dmc-ui-input-error", children: E }) : null
   ] });
   return V === "key" ? /* @__PURE__ */ n(
     "div",
@@ -1034,7 +1042,7 @@ function Dr({
         /* @__PURE__ */ n(
           "label",
           {
-            htmlFor: x,
+            htmlFor: T,
             className: "dmc-ui-input-key-column",
             children: te
           }
@@ -1045,7 +1053,7 @@ function Dr({
   ) : /* @__PURE__ */ n(
     "label",
     {
-      htmlFor: x,
+      htmlFor: T,
       className: "dmc-ui-input",
       "data-dmc-size": j,
       style: y(void 0, f),
@@ -1067,7 +1075,7 @@ function lr(e) {
 function ie(e) {
   return e != null && e !== "";
 }
-function Or({
+function Ar({
   options: e = [],
   value: r,
   defaultValue: t,
@@ -1081,17 +1089,17 @@ function Or({
   size: f,
   id: v,
   name: N,
-  "aria-label": k,
-  style: T,
-  ...S
+  "aria-label": x,
+  style: S,
+  ...k
 }) {
-  const { colors: I } = q(), K = P(f), R = le(), x = v ?? R, z = `${x}-label`, F = `${x}-listbox`, C = `${x}-error`, j = oe(null), V = oe(null), u = lr(e), O = r !== void 0, [G, Q] = B(t), g = O ? r : G, D = g != null ? u.findIndex((i) => i.value === g) : -1, _ = D >= 0 ? u[D] : null, [H, E] = B(!1), [A, L] = B(-1), s = !!(d && h), m = H && !l, $ = m && A >= 0 && A < u.length ? `${F}-option-${A}` : void 0;
+  const { colors: E } = q(), R = C(f), K = le(), T = v ?? K, L = `${T}-label`, _ = `${T}-listbox`, O = `${T}-error`, j = oe(null), V = oe(null), u = lr(e), P = r !== void 0, [G, Q] = D(t), g = P ? r : G, A = g != null ? u.findIndex((i) => i.value === g) : -1, I = A >= 0 ? u[A] : null, [H, M] = D(!1), [z, F] = D(-1), s = !!(d && h), m = H && !l, $ = m && z >= 0 && z < u.length ? `${_}-option-${z}` : void 0;
   Y(() => {
-    l && H && E(!1);
+    l && H && M(!1);
   }, [l, H]), Y(() => {
     if (!m) return;
     const i = (w) => {
-      j.current && !j.current.contains(w.target) && E(!1);
+      j.current && !j.current.contains(w.target) && M(!1);
     };
     return document.addEventListener("mousedown", i), () => document.removeEventListener("mousedown", i);
   }, [m]);
@@ -1103,52 +1111,52 @@ function Or({
     if (u.length === 0) return -1;
     if (i < 0 || i >= u.length)
       return w > 0 ? U() : X();
-    let M = i + w;
-    for (; M >= 0 && M < u.length; ) {
-      if (!u[M].disabled) return M;
-      M += w;
+    let B = i + w;
+    for (; B >= 0 && B < u.length; ) {
+      if (!u[B].disabled) return B;
+      B += w;
     }
     return i;
   }, J = (i = 1) => {
     if (l) return;
     let w = -1;
-    D >= 0 && !u[D].disabled ? w = D : w = i < 0 ? X() : U(), L(w), E(!0);
+    A >= 0 && !u[A].disabled ? w = A : w = i < 0 ? X() : U(), F(w), M(!0);
   }, re = (i) => {
     var w;
-    !i || i.disabled || (O || Q(i.value), c == null || c(i.value, i), E(!1), (w = V.current) == null || w.focus());
+    !i || i.disabled || (P || Q(i.value), c == null || c(i.value, i), M(!1), (w = V.current) == null || w.focus());
   }, te = () => {
-    l || (m ? E(!1) : J(1));
+    l || (m ? M(!1) : J(1));
   }, W = (i) => {
     var w;
     if (!l)
       switch (i.key) {
         case "Enter":
         case " ": {
-          i.preventDefault(), m ? A >= 0 && A < u.length ? re(u[A]) : E(!1) : J(1);
+          i.preventDefault(), m ? z >= 0 && z < u.length ? re(u[z]) : M(!1) : J(1);
           break;
         }
         case "ArrowDown": {
-          i.preventDefault(), m ? L((M) => Z(M, 1)) : J(1);
+          i.preventDefault(), m ? F((B) => Z(B, 1)) : J(1);
           break;
         }
         case "ArrowUp": {
-          i.preventDefault(), m ? L((M) => Z(M, -1)) : J(-1);
+          i.preventDefault(), m ? F((B) => Z(B, -1)) : J(-1);
           break;
         }
         case "Home": {
-          m && (i.preventDefault(), L(U()));
+          m && (i.preventDefault(), F(U()));
           break;
         }
         case "End": {
-          m && (i.preventDefault(), L(X()));
+          m && (i.preventDefault(), F(X()));
           break;
         }
         case "Escape": {
-          m && (i.preventDefault(), E(!1), (w = V.current) == null || w.focus());
+          m && (i.preventDefault(), M(!1), (w = V.current) == null || w.focus());
           break;
         }
         case "Tab": {
-          m && E(!1);
+          m && M(!1);
           break;
         }
       }
@@ -1158,20 +1166,20 @@ function Or({
     {
       ref: j,
       className: "dmc-ui-select",
-      "data-dmc-size": K,
+      "data-dmc-size": R,
       "data-open": m ? "true" : "false",
       "data-disabled": l ? "true" : "false",
       "data-error": d ? "true" : "false",
-      style: y({ color: I.textPrimary }, T),
-      ...S,
+      style: y({ color: E.textPrimary }, S),
+      ...k,
       children: [
         o ? /* @__PURE__ */ n(
           "label",
           {
-            id: z,
-            htmlFor: x,
+            id: L,
+            htmlFor: T,
             className: "dmc-ui-select-caption",
-            style: { color: I.textMuted },
+            style: { color: E.textMuted },
             children: o
           }
         ) : null,
@@ -1181,46 +1189,46 @@ function Or({
             "button",
             {
               ref: V,
-              id: x,
+              id: T,
               type: "button",
               className: "dmc-ui-select-trigger",
               role: "combobox",
               "aria-expanded": m,
               "aria-haspopup": "listbox",
-              "aria-controls": F,
+              "aria-controls": _,
               "aria-activedescendant": $,
-              "aria-labelledby": o ? z : void 0,
-              "aria-label": o ? void 0 : k || a || "Выбор значения",
+              "aria-labelledby": o ? L : void 0,
+              "aria-label": o ? void 0 : x || a || "Выбор значения",
               "aria-invalid": d || void 0,
-              "aria-describedby": s ? C : void 0,
+              "aria-describedby": s ? O : void 0,
               disabled: l,
               onClick: te,
               onKeyDown: W,
               children: [
-                /* @__PURE__ */ n("span", { className: "dmc-ui-select-value", children: _ ? /* @__PURE__ */ p(me, { children: [
-                  _.color ? /* @__PURE__ */ n(
+                /* @__PURE__ */ n("span", { className: "dmc-ui-select-value", children: I ? /* @__PURE__ */ p(me, { children: [
+                  I.color ? /* @__PURE__ */ n(
                     "span",
                     {
                       className: "dmc-ui-select-dot",
-                      style: { backgroundColor: _.color },
+                      style: { backgroundColor: I.color },
                       "aria-hidden": "true"
                     }
                   ) : null,
-                  /* @__PURE__ */ n("span", { className: "dmc-ui-select-label", children: _.label }),
-                  ie(_.badge) ? /* @__PURE__ */ n(
+                  /* @__PURE__ */ n("span", { className: "dmc-ui-select-label", children: I.label }),
+                  ie(I.badge) ? /* @__PURE__ */ n(
                     "span",
                     {
                       className: "dmc-ui-select-badge",
-                      "data-colored": _.color ? "true" : void 0,
-                      style: _.color ? { "--dmc-select-badge-color": _.color } : void 0,
-                      children: _.badge
+                      "data-colored": I.color ? "true" : void 0,
+                      style: I.color ? { "--dmc-select-badge-color": I.color } : void 0,
+                      children: I.badge
                     }
                   ) : null
                 ] }) : /* @__PURE__ */ n(
                   "span",
                   {
                     className: "dmc-ui-select-placeholder",
-                    style: { color: I.textMuted },
+                    style: { color: E.textMuted },
                     children: a
                   }
                 ) }),
@@ -1250,36 +1258,36 @@ function Or({
           m ? /* @__PURE__ */ n(
             "ul",
             {
-              id: F,
+              id: _,
               className: "dmc-ui-select-dropdown",
               role: "listbox",
-              "aria-labelledby": o ? z : void 0,
+              "aria-labelledby": o ? L : void 0,
               children: u.length === 0 ? /* @__PURE__ */ n(
                 "li",
                 {
                   className: "dmc-ui-select-empty",
                   role: "presentation",
-                  style: { color: I.textMuted },
+                  style: { color: E.textMuted },
                   children: b
                 }
               ) : u.map((i, w) => {
-                const M = D === w, ke = w === A;
+                const B = A === w, Ne = w === z;
                 return /* @__PURE__ */ p(
                   "li",
                   {
-                    id: `${F}-option-${w}`,
+                    id: `${_}-option-${w}`,
                     role: "option",
                     className: "dmc-ui-select-option",
-                    "aria-selected": M,
+                    "aria-selected": B,
                     "aria-disabled": i.disabled || void 0,
-                    "data-selected": M ? "true" : "false",
-                    "data-active": ke ? "true" : "false",
+                    "data-selected": B ? "true" : "false",
+                    "data-active": Ne ? "true" : "false",
                     "data-disabled": i.disabled ? "true" : "false",
                     onMouseEnter: () => {
-                      i.disabled || L(w);
+                      i.disabled || F(w);
                     },
-                    onMouseDown: (Ne) => {
-                      Ne.preventDefault();
+                    onMouseDown: (ke) => {
+                      ke.preventDefault();
                     },
                     onClick: () => re(i),
                     children: [
@@ -1301,7 +1309,7 @@ function Or({
                           children: i.badge
                         }
                       ) : null,
-                      M ? /* @__PURE__ */ n("span", { className: "dmc-ui-select-check", "aria-hidden": "true", children: "✓" }) : null
+                      B ? /* @__PURE__ */ n("span", { className: "dmc-ui-select-check", "aria-hidden": "true", children: "✓" }) : null
                     ]
                   },
                   String(i.value)
@@ -1310,13 +1318,13 @@ function Or({
             }
           ) : null
         ] }),
-        s ? /* @__PURE__ */ n("span", { id: C, className: "dmc-ui-select-error", children: h }) : null
+        s ? /* @__PURE__ */ n("span", { id: O, className: "dmc-ui-select-error", children: h }) : null
       ]
     }
   );
 }
 function ar({ name: e, active: r, action: t }) {
-  const [c, o] = B(!1), [a, l] = B(!1);
+  const [c, o] = D(!1), [a, l] = D(!1);
   return /* @__PURE__ */ n(
     "button",
     {
@@ -1335,8 +1343,8 @@ function ar({ name: e, active: r, action: t }) {
     }
   );
 }
-function Ar({ items: e, style: r, size: t }) {
-  const c = P(t);
+function Or({ items: e, style: r, size: t }) {
+  const c = C(t);
   return /* @__PURE__ */ n(
     "div",
     {
@@ -1366,7 +1374,7 @@ function dr(e) {
   return Object.hasOwn(we, e) ? e : "span";
 }
 function Lr({ children: e, variant: r = "span", color: t, size: c, style: o }) {
-  const { colors: a } = q(), l = dr(r), { tag: d } = we[l], h = d, b = P(c), f = y(
+  const { colors: a } = q(), l = dr(r), { tag: d } = we[l], h = d, b = C(c), f = y(
     t != null ? { color: t } : { color: a.textPrimary },
     o
   );
@@ -1387,18 +1395,18 @@ export {
   vr as Container,
   wr as ContainerBorderTitle,
   Ke as HEADER_STORAGE_KEY,
-  kr as Header,
+  Nr as Header,
   xe as INPUT_NATIVE_TYPE,
   Er as Icon,
   Dr as Input,
   gr as LEGACY_M_TOKENS,
   fr as LIGHT_GREY,
-  Nr as Layout,
+  kr as Layout,
   mr as MAST_BLUE,
   Sr as Main,
-  Ar as RadioBtn,
+  Or as RadioBtn,
   Ye as SIZE_KEYS,
-  Or as Select,
+  Ar as Select,
   Br as SideDrawer,
   Mr as SideDrawerCloseButton,
   rr as SiteModalHeader,
@@ -1413,7 +1421,7 @@ export {
   y as mergeStyle,
   Qe as resolveIconComponent,
   er as resolveIconSrc,
-  P as resolveSize,
+  C as resolveSize,
   xr as scalePx,
   ee as themes,
   hr as tokens,

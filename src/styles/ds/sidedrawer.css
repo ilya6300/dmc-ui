@@ -31,6 +31,93 @@
   background: #000000b5;
 }
 
+.dmc-ui-modal-background[data-animation-background="1"] {
+  animation: dmc-modal-fade-in 240ms ease-out both;
+}
+
+.dmc-ui-modal-background[data-animation-background="2"] {
+  animation: dmc-modal-blur-in 280ms ease-out both;
+  backdrop-filter: blur(8px);
+}
+
+.dmc-ui-modal-background[data-animation-background="3"] {
+  animation: dmc-modal-reveal-in 420ms cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.dmc-ui-modal-background[data-animation-background="4"] {
+  background:
+    radial-gradient(
+      circle at 75% 25%,
+      rgba(0, 0, 0, 0.25),
+      #000000b5
+    );
+  animation: dmc-modal-gradient-in 400ms ease-out both;
+}
+
+.dmc-ui-modal-background[data-animation-background="5"] {
+  --dmc-modal-reveal-x: 85%;
+  --dmc-modal-reveal-y: 15%;
+
+  animation: dmc-modal-spotlight-in 380ms cubic-bezier(.16, 1, .3, 1) both;
+}
+
+@keyframes dmc-modal-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dmc-modal-blur-in {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(8px);
+  }
+}
+
+@keyframes dmc-modal-reveal-in {
+  from {
+    opacity: 0;
+    clip-path: circle(0 at 85% 15%);
+  }
+  to {
+    opacity: 1;
+    clip-path: circle(150% at 85% 15%);
+  }
+}
+
+@keyframes dmc-modal-gradient-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dmc-modal-spotlight-in {
+  from {
+    opacity: 0;
+    clip-path: circle(0 at var(--dmc-modal-reveal-x) var(--dmc-modal-reveal-y));
+  }
+  to {
+    opacity: 1;
+    clip-path: circle(150% at var(--dmc-modal-reveal-x) var(--dmc-modal-reveal-y));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dmc-ui-modal-background {
+    animation: none !important;
+  }
+}
+
 .dmc-ui-drawer[data-entered="false"] {
   transform: translateX(100%);
   opacity: 0.92;
