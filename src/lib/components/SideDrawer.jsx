@@ -86,34 +86,33 @@ export function SideDrawer({
   const headerToolbar = toolbar ?? headerActions;
 
   const content = (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby={titleId}
-      className="dmc-ui-drawer"
-      data-dmc-theme={theme}
-      data-entered={entered ? "true" : "false"}
-      style={mergeStyle(w != null ? { width: w } : undefined, rootStyle)}
-    >
+    <div className="dmc-ui-modal-background">
       <div
-        className="dmc-ui-drawer-layout"
-        style={layoutStyle}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        className="dmc-ui-drawer"
+        data-dmc-theme={theme}
+        data-entered={entered ? "true" : "false"}
+        style={mergeStyle(w != null ? { width: w } : undefined, rootStyle)}
       >
-        <section
-          className="dmc-ui-drawer-body"
-          style={style}
-          aria-labelledby={titleId}
-        >
-          {title ? (
-            <SiteModalHeader
-              title={title}
-              titleId={titleId}
-              toolbar={headerToolbar}
-            />
-          ) : null}
-          {children}
-        </section>
-        {footer ? <div className="dmc-ui-drawer-footer">{footer}</div> : null}
+        <div className="dmc-ui-drawer-layout" style={layoutStyle}>
+          <section
+            className="dmc-ui-drawer-body"
+            style={style}
+            aria-labelledby={titleId}
+          >
+            {title ? (
+              <SiteModalHeader
+                title={title}
+                titleId={titleId}
+                toolbar={headerToolbar}
+              />
+            ) : null}
+            {children}
+          </section>
+          {footer ? <div className="dmc-ui-drawer-footer">{footer}</div> : null}
+        </div>
       </div>
     </div>
   );

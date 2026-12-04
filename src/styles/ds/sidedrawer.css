@@ -22,6 +22,15 @@
     opacity 0.6s ease;
 }
 
+.dmc-ui-modal-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #000000b5;
+}
+
 .dmc-ui-drawer[data-entered="false"] {
   transform: translateX(100%);
   opacity: 0.92;
@@ -40,6 +49,7 @@
   width: 100%;
   flex: 1;
   min-height: 0;
+  max-height: 55vw;
 }
 
 .dmc-ui-drawer-body {
@@ -108,4 +118,10 @@
   align-items: center;
   gap: 6px;
   flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .dmc-ui-drawer-layout {
+    max-width: none;
+  }
 }
