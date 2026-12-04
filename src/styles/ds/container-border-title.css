@@ -6,6 +6,8 @@
   border-radius: 8px;
   padding: 10px 15px;
   color: var(--dmc-color-text-primary);
+  display: grid;
+  gap: 1vh;
 }
 
 .dmc-ui-container-border-title-label {
