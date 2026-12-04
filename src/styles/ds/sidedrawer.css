@@ -36,7 +36,7 @@
 }
 
 .dmc-ui-modal-background[data-animation-background="2"] {
-  animation: dmc-modal-blur-in 8000ms ease-out both;
+  animation: dmc-modal-blur-in 800ms ease-out both;
   backdrop-filter: blur(8px);
 }
 
