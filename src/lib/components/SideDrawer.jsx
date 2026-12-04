@@ -83,12 +83,6 @@ export function SideDrawer({
     return null;
   }
 
-  const handleBackdropClick = (e) => {
-    if (closeOnBackdrop && onClose && e.target === e.currentTarget) {
-      onClose();
-    }
-  };
-
   const headerToolbar = toolbar ?? headerActions;
 
   const content = (
@@ -99,13 +93,11 @@ export function SideDrawer({
       className="dmc-ui-drawer"
       data-dmc-theme={theme}
       data-entered={entered ? "true" : "false"}
-      onClick={handleBackdropClick}
       style={mergeStyle(w != null ? { width: w } : undefined, rootStyle)}
     >
       <div
         className="dmc-ui-drawer-layout"
         style={layoutStyle}
-        onClick={(e) => e.stopPropagation()}
       >
         <section
           className="dmc-ui-drawer-body"

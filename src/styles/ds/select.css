@@ -1,0 +1,186 @@
+.dmc-ui-select {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 160px;
+  position: relative;
+  font-family: Montserrat, sans-serif;
+  color: var(--dmc-color-input-text-primary);
+}
+
+.dmc-ui-select-caption {
+  font-size: var(--dmc-caption-font-size, 12px);
+  color: var(--dmc-color-input-text-muted);
+}
+
+.dmc-ui-select-control {
+  position: relative;
+  width: 100%;
+}
+
+.dmc-ui-select-trigger {
+  box-sizing: border-box;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dmc-gap, 8px);
+  min-height: var(--dmc-control-min-height, 40px);
+  padding: var(--dmc-control-padding-y, 8px) var(--dmc-control-padding-x, 12px);
+  border: 1px solid var(--dmc-color-border);
+  border-radius: 6px;
+  background-color: var(--dmc-color-surface);
+  color: var(--dmc-color-input-text-primary);
+  font-family: Montserrat, sans-serif;
+  font-size: var(--dmc-control-font-size, 14px);
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+  box-shadow: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.dmc-ui-select-trigger:focus-visible,
+.dmc-ui-select[data-open="true"] .dmc-ui-select-trigger {
+  border-color: var(--dmc-color-primary);
+  box-shadow: var(--dmc-focus-ring);
+}
+
+.dmc-ui-select[data-error="true"] .dmc-ui-select-trigger,
+.dmc-ui-select[data-error="true"] .dmc-ui-select-trigger:focus-visible,
+.dmc-ui-select[data-error="true"][data-open="true"] .dmc-ui-select-trigger {
+  border-color: var(--dmc-color-error);
+  box-shadow: none;
+}
+
+.dmc-ui-select-trigger:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.dmc-ui-select-value {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.dmc-ui-select-label,
+.dmc-ui-select-option-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1 1 auto;
+}
+
+.dmc-ui-select-placeholder {
+  color: var(--dmc-color-input-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dmc-ui-select-arrow {
+  flex-shrink: 0;
+  display: inline-flex;
+  color: var(--dmc-color-input-text-muted);
+  transition: transform 0.2s ease, color 0.15s ease;
+}
+
+.dmc-ui-select[data-open="true"] .dmc-ui-select-arrow {
+  transform: rotate(180deg);
+  color: var(--dmc-color-primary);
+}
+
+.dmc-ui-select-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  box-sizing: border-box;
+  max-height: 240px;
+  overflow-y: auto;
+  border: 1px solid var(--dmc-color-border);
+  border-radius: 6px;
+  background-color: var(--dmc-color-surface);
+  box-shadow: 0 8px 20px var(--dmc-card-shadow-color);
+}
+
+.dmc-ui-select-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: var(--dmc-control-padding-y, 8px) var(--dmc-control-padding-x, 12px);
+  border-radius: 4px;
+  font-size: var(--dmc-control-font-size, 14px);
+  line-height: 1.35;
+  cursor: pointer;
+  color: var(--dmc-color-input-text-primary);
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.dmc-ui-select-option[data-active="true"]:not([data-disabled="true"]),
+.dmc-ui-select-option:hover:not([data-disabled="true"]) {
+  background-color: var(--dmc-color-focus-bg);
+}
+
+.dmc-ui-select-option[data-selected="true"] {
+  background-color: var(--dmc-color-focus-bg);
+  color: var(--dmc-color-primary);
+  font-weight: 500;
+}
+
+.dmc-ui-select-option[data-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.dmc-ui-select-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dmc-ui-select-badge {
+  flex-shrink: 0;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: var(--dmc-caption-font-size, 12px);
+  line-height: 1.4;
+  font-weight: 500;
+  border: 1px solid var(--dmc-color-border);
+  background-color: var(--dmc-color-focus-bg);
+  color: var(--dmc-color-input-text-primary);
+}
+
+.dmc-ui-select-badge[data-colored="true"] {
+  border-color: color-mix(in srgb, var(--dmc-select-badge-color) 40%, transparent);
+  background-color: color-mix(in srgb, var(--dmc-select-badge-color) 14%, transparent);
+  color: var(--dmc-select-badge-color);
+}
+
+.dmc-ui-select-check {
+  flex-shrink: 0;
+  font-size: var(--dmc-caption-font-size, 12px);
+  color: var(--dmc-color-primary);
+}
+
+.dmc-ui-select-empty {
+  padding: var(--dmc-control-padding-y, 8px) var(--dmc-control-padding-x, 12px);
+  text-align: center;
+  font-size: var(--dmc-control-font-size, 14px);
+  color: var(--dmc-color-input-text-muted);
+}
+
+.dmc-ui-select-error {
+  font-size: var(--dmc-caption-font-size, 12px);
+  line-height: 1.35;
+  color: var(--dmc-color-error);
+}

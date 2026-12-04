@@ -1,4 +1,4 @@
-import{r,j as e}from"./iframe-COItZwgH.js";import{R as l,H as c,L as y,B as d,i as m}from"./docsFragments-BEN3_J4z.js";import"./preload-helper-Dp1pzeXC.js";import"./index-CS4ipw7s.js";import"./index-e_fPUTq6.js";const K={title:"Design System/Header",component:c,tags:["autodocs"],parameters:{layout:"fullscreen",docs:{description:{component:`
+import{r,j as e}from"./iframe-VUXb2C2J.js";import{R as l,H as c,L as y,B as d,i as m}from"./docsFragments-CXAQ7HMe.js";import"./preload-helper-Dp1pzeXC.js";import"./index-Zl_89zWD.js";import"./index-C4Sft1B-.js";const K={title:"Design System/Header",component:c,tags:["autodocs"],parameters:{layout:"fullscreen",docs:{description:{component:`
 Навигационный \`Header\` (сайдбар слева на десктопе, верхняя панель с бургером на мобильных).
 
 - На десктопе сворачивается по клику на стрелочку и сохраняет состояние в \`localStorage\` (\`storageKey\`, по умолчанию \`dmc-ui-header-collapsed\`).

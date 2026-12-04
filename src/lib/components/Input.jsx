@@ -10,7 +10,7 @@ export const INPUT_NATIVE_TYPE = {
 };
 
 const WIDTH_BY_SEMANTIC_TYPE = {
-  text: { minWidth: 132, maxWidth: 500 },
+  text: { minWidth: 132 },
   number: { minWidth: 80, maxWidth: 120 },
   key: { minWidth: 80, maxWidth: 120 },
 };

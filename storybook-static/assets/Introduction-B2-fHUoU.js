@@ -1,4 +1,4 @@
-import{j as e}from"./iframe-COItZwgH.js";import{u as c,M as d}from"./blocks-BY_AyVKi.js";import"./preload-helper-Dp1pzeXC.js";import"./index-CS4ipw7s.js";import"./index-e_fPUTq6.js";function r(n){const s={a:"a",code:"code",h1:"h1",h2:"h2",p:"p",pre:"pre",strong:"strong",...c(),...n.components};return e.jsxs(e.Fragment,{children:[e.jsx(d,{title:"Design System/Введение"}),`
+import{j as e}from"./iframe-VUXb2C2J.js";import{u as c,M as d}from"./blocks-DlZq8MPY.js";import"./preload-helper-Dp1pzeXC.js";import"./index-Zl_89zWD.js";import"./index-C4Sft1B-.js";function r(n){const s={a:"a",code:"code",h1:"h1",h2:"h2",p:"p",pre:"pre",strong:"strong",...c(),...n.components};return e.jsxs(e.Fragment,{children:[e.jsx(d,{title:"Design System/Введение"}),`
 `,e.jsx(s.h1,{id:"дизайн-система-dmc",children:"Дизайн-система DMC"}),`
 `,e.jsxs(s.p,{children:["Библиотека ",e.jsx(s.code,{children:"@dmc/ui"}),": импорт компонентов и ",e.jsx(s.strong,{children:"обязательное"})," подключение стилей ",e.jsx(s.code,{children:"@dmc/ui/styles.css"})," в entry приложения."]}),`
 `,e.jsx(s.h2,{id:"быстрый-старт",children:"Быстрый старт"}),`
@@ -47,6 +47,7 @@ const { theme, setTheme, colors } = useTheme();\r
 | `,e.jsx(s.a,{href:"?path=/docs/design-system-icon--docs",children:"Icon"}),` | Иконка (img или SVG-компонент, light/dark) |\r
 | `,e.jsx(s.a,{href:"?path=/docs/design-system-side-drawer--docs",children:"SideDrawer"}),` | Боковая панель |\r
 | `,e.jsx(s.a,{href:"?path=/docs/design-system-input--docs",children:"Input"}),` | Поле ввода (text / number / key) |\r
+| `,e.jsx(s.a,{href:"?path=/docs/design-system-select--docs",children:"Select"}),` | Выпадающий список (одиночный выбор, цветные маркеры и бейджи) |\r
 | `,e.jsx(s.a,{href:"?path=/docs/design-system-text--docs",children:"Text"}),` | Типографика (subt, title, p, li, span) |\r
 | `,e.jsx(s.a,{href:"?path=/docs/design-system-radio-btn--docs",children:"RadioBtn"})," | Группа chip-кнопок (выбор варианта) |"]}),`
-`,e.jsxs(s.p,{children:["Палитры: литералы в ",e.jsx(s.code,{children:"style.css"}),"; в JS — ",e.jsx(s.code,{children:"themes"}),", ",e.jsx(s.code,{children:"getThemeColors"})," (парсятся из того же файла); legacy-снимок: ",e.jsx(s.code,{children:"tokens"})," (только light)."]})]})}function m(n={}){const{wrapper:s}={...c(),...n.components};return s?e.jsx(s,{...n,children:e.jsx(r,{...n})}):r(n)}export{m as default};
+`,e.jsxs(s.p,{children:["Палитры: литералы в ",e.jsx(s.code,{children:"style.css"}),"; в JS — ",e.jsx(s.code,{children:"themes"}),", ",e.jsx(s.code,{children:"getThemeColors"})," (парсятся из того же файла); legacy-снимок: ",e.jsx(s.code,{children:"tokens"})," (только light)."]})]})}function a(n={}){const{wrapper:s}={...c(),...n.components};return s?e.jsx(s,{...n,children:e.jsx(r,{...n})}):r(n)}export{a as default};

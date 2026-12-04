@@ -574,6 +574,95 @@
       ],
       "import": "import { Main, RadioBtn } from '@dmc/ui';"
     },
+    "design-system-select": {
+      "id": "design-system-select",
+      "name": "Select",
+      "path": "./src/stories/Select.stories.jsx",
+      "jsDocTags": {
+        "type": [
+          "{import('@storybook/react-vite').Meta}"
+        ]
+      },
+      "description": "",
+      "reactDocgen": {
+        "description": "Выпадающий список (одиночный выбор) с поддержкой цветных маркеров и бейджей опций.",
+        "methods": [],
+        "displayName": "Select",
+        "definedInFile": "C:\\Frontend\\dmc-ui\\src\\lib\\components\\Select.jsx",
+        "actualName": "Select",
+        "exportName": "Select",
+        "props": {
+          "options": {
+            "defaultValue": {
+              "value": "[]",
+              "computed": false
+            },
+            "required": false
+          },
+          "placeholder": {
+            "defaultValue": {
+              "value": "\"Выберите значение\"",
+              "computed": false
+            },
+            "required": false
+          },
+          "disabled": {
+            "defaultValue": {
+              "value": "false",
+              "computed": false
+            },
+            "required": false
+          },
+          "error": {
+            "defaultValue": {
+              "value": "false",
+              "computed": false
+            },
+            "required": false
+          },
+          "emptyText": {
+            "defaultValue": {
+              "value": "\"Нет вариантов\"",
+              "computed": false
+            },
+            "required": false
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "design-system-select--default",
+          "name": "Основной (controlled)",
+          "snippet": "const Default = () => {\r\n    const [val, setVal] = useState(\"in_progress\");\r\n\r\n    return (\r\n        <div style={{ maxWidth: 320 }}>\r\n            <Select\r\n                size=\"m\"\r\n                placeholder=\"Выберите статус\"\r\n                options={[\r\n                  { value: \"new\", label: \"Новый\", color: \"#2196f3\", badge: \"NEW\" },\r\n                  { value: \"in_progress\", label: \"В работе\", color: \"#f59e0b\", badge: \"SLA 2ч\" },\r\n                  { value: \"done\", label: \"Завершён\", color: \"#22c55e\" },\r\n                  { value: \"archived\", label: \"Архив\", color: \"#94a3b8\", badge: \"OLD\", disabled: true },\r\n                ]}\r\n                label=\"Статус обращения\"\r\n                value={val}\r\n                onChange={(nextValue) => setVal(nextValue)} />\r\n        </div>\r\n    );\r\n};"
+        },
+        {
+          "id": "design-system-select--minimal",
+          "name": "Минимальный",
+          "snippet": "const Minimal = () => <div style={{ maxWidth: 260 }}>\r\n    <Select\r\n        size=\"m\"\r\n        placeholder=\"Выберите вариант\"\r\n        options={[\"Вариант 1\", \"Вариант 2\", \"Вариант 3\"]} />\r\n</div>;"
+        },
+        {
+          "id": "design-system-select--colorful-options",
+          "name": "Цветные маркеры и бейджи",
+          "snippet": "const ColorfulOptions = () => (\r\n  <div style={{ maxWidth: 340 }}>\r\n    <Select\r\n      label=\"Приоритет\"\r\n      defaultValue=\"high\"\r\n      options={[\r\n        { value: \"critical\", label: \"Критичный\", color: \"#ef4444\", badge: \"P1\" },\r\n        { value: \"high\", label: \"Высокий\", color: \"#f59e0b\", badge: \"P2\" },\r\n        { value: \"normal\", label: \"Обычный\", color: \"#2196f3\", badge: \"P3\" },\r\n        { value: \"low\", label: \"Низкий\", color: \"#22c55e\" },\r\n        { value: \"frozen\", label: \"Заморожен\", color: \"#94a3b8\", badge: \"LOCK\", disabled: true },\r\n      ]}\r\n    />\r\n  </div>\r\n);"
+        },
+        {
+          "id": "design-system-select--states",
+          "name": "Состояния",
+          "snippet": "const States = () => (\r\n  <div style={{ display: \"grid\", gridTemplateColumns: \"repeat(auto-fit, minmax(220px, 1fr))\", gap: 20 }}>\r\n    <Select\r\n      label=\"Ошибка валидации\"\r\n      options={STATUS_OPTIONS}\r\n      placeholder=\"Выберите статус\"\r\n      error\r\n      msg=\"Обязательное поле\"\r\n    />\r\n    <Select\r\n      label=\"Недоступно (disabled)\"\r\n      options={STATUS_OPTIONS}\r\n      defaultValue=\"new\"\r\n      disabled\r\n    />\r\n    <Select\r\n      label=\"Пустой список\"\r\n      options={[]}\r\n      placeholder=\"Нет элементов\"\r\n      emptyText=\"Список пуст\"\r\n    />\r\n    <Select\r\n      label=\"Длинный список (скролл)\"\r\n      options={LONG_OPTIONS}\r\n      defaultValue=\"item-3\"\r\n    />\r\n  </div>\r\n);"
+        },
+        {
+          "id": "design-system-select--size-scale",
+          "name": "Размеры",
+          "snippet": "const SizeScale = () => (\r\n  <div style={{ display: \"flex\", flexDirection: \"column\", gap: 16, maxWidth: 320 }}>\r\n    {SIZE_KEYS.map((size) => (\r\n      <Select\r\n        key={size}\r\n        size={size}\r\n        label={`size=${size}`}\r\n        defaultValue=\"new\"\r\n        options={STATUS_OPTIONS}\r\n      />\r\n    ))}\r\n  </div>\r\n);"
+        },
+        {
+          "id": "design-system-select--themes",
+          "name": "Темы",
+          "snippet": "const Themes = () => (\r\n  <div style={{ display: \"flex\", flexDirection: \"column\", gap: 20 }}>\r\n    {[\"light\", \"dark\", \"gray\"].map((themeName) => (\r\n      <ThemeProvider key={themeName} theme={themeName}>\r\n        <Main style={{ padding: 20, borderRadius: 8, minHeight: 240 }}>\r\n          <div style={{ display: \"flex\", flexDirection: \"column\", gap: 8, maxWidth: 320 }}>\r\n            <ThemedLabel>Тема: {themeName}</ThemedLabel>\r\n            <Select\r\n              label=\"Статус\"\r\n              defaultValue=\"in_progress\"\r\n              options={STATUS_OPTIONS}\r\n            />\r\n          </div>\r\n        </Main>\r\n      </ThemeProvider>\r\n    ))}\r\n  </div>\r\n);"
+        }
+      ],
+      "import": "import { Main, Select, ThemeProvider } from '@dmc/ui';"
+    },
     "design-system-sidedrawer": {
       "id": "design-system-sidedrawer",
       "name": "SideDrawer",
@@ -806,6 +895,6 @@
   },
   "meta": {
     "docgen": "react-docgen",
-    "durationMs": 524
+    "durationMs": 435
   }
 }

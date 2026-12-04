@@ -1,4 +1,4 @@
-import{j as e}from"./iframe-COItZwgH.js";import{R as h,L as n,M as p,B as x,H as g,i as D}from"./docsFragments-BEN3_J4z.js";import"./preload-helper-Dp1pzeXC.js";import"./index-CS4ipw7s.js";import"./index-e_fPUTq6.js";const j={title:"Design System/Layout",component:n,tags:["autodocs"],parameters:{layout:"fullscreen",docs:{description:{component:`
+import{j as e}from"./iframe-VUXb2C2J.js";import{R as h,L as n,M as p,B as x,H as g,i as D}from"./docsFragments-CXAQ7HMe.js";import"./preload-helper-Dp1pzeXC.js";import"./index-Zl_89zWD.js";import"./index-C4Sft1B-.js";const j={title:"Design System/Layout",component:n,tags:["autodocs"],parameters:{layout:"fullscreen",docs:{description:{component:`
 Колонка контента: flex-колонка, отступы \`0 2% 4%\`, при монтировании — сдвиг справа (0.6s), как legacy \`animation_move_list\`.
 
 ${h}
