@@ -1,7 +1,6 @@
 /** Метрики из style.css (:root) и scale.css — read-only для useTheme. */
 
-import scaleCss from "virtual:dmc-scale-css";
-import styleCss from "virtual:dmc-style-css";
+import { scaleCss, styleCss } from "./theme-css-modules";
 import {
   parseRootMetrics,
   parseScaleSizes,

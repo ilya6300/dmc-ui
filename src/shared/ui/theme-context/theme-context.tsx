@@ -16,6 +16,7 @@ import {
   type SizeScale,
 } from "./metrics";
 import { getThemeColors, type ThemeChoice, type ThemeColors, type ThemeName } from "./themes";
+import { FeedbackHost } from "../../feedback/feedback-host";
 import { buildRootCssVars } from "./themeCssVars";
 
 type ThemeUpdate = ThemeChoice | ((current: ThemeChoice) => ThemeChoice);
@@ -157,6 +158,7 @@ export function ThemeProvider({
     <ThemeContext.Provider value={value}>
       <div className="dmc-root" data-dmc-theme={theme} style={rootStyle}>
         {children}
+        <FeedbackHost />
       </div>
     </ThemeContext.Provider>
   );

@@ -1,4 +1,5 @@
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
+import { cls } from "../../lib";
 import { mergeStyle } from "../theme-context/tokens";
 
 const MAIN_STYLE: CSSProperties = {

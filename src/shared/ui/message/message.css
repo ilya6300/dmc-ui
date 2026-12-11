@@ -1,0 +1,69 @@
+.dmc-message {
+  --dmc-message-ink: var(--dmc-color-primary);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--dmc-border-radius, 8px);
+  background: var(--dmc-color-surface);
+  color: var(--dmc-color-text-primary);
+  border: 1px solid color-mix(in srgb, var(--dmc-color-text-primary) 12%, transparent);
+  border-inline-start: 4px solid var(--dmc-message-ink);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  pointer-events: auto;
+}
+
+.dmc-message[data-color="primary"] {
+  --dmc-message-ink: var(--dmc-color-primary);
+}
+.dmc-message[data-color="secondary"] {
+  --dmc-message-ink: var(--dmc-color-secondary);
+}
+.dmc-message[data-color="success"] {
+  --dmc-message-ink: var(--dmc-color-success);
+}
+.dmc-message[data-color="warning"] {
+  --dmc-message-ink: var(--dmc-color-warning);
+}
+.dmc-message[data-color="error"] {
+  --dmc-message-ink: var(--dmc-color-error);
+}
+
+.dmc-message__icon {
+  flex-shrink: 0;
+  display: flex;
+  color: var(--dmc-message-ink);
+}
+
+.dmc-message__content {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dmc-message--with-progress {
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 11px;
+}
+
+.dmc-message__progress-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.dmc-message__progress-bar {
+  height: 100%;
+  background: var(--dmc-message-ink);
+  transition: width 0.05s linear;
+}

@@ -77,13 +77,13 @@ export function MarkupTable({
       {...rest}
       className={cls(
         "dmc-markup-table",
-        striped && "dmc-markup-table--striped",
-        hover && "dmc-markup-table--hover",
-        dense && "dmc-markup-table--dense",
-        flags.row && "dmc-markup-table--row-border",
-        flags.col && "dmc-markup-table--col-border",
-        flags.outer && "dmc-markup-table--border",
-        showTitle && "dmc-markup-table--show-title",
+        striped ? "dmc-markup-table--striped" : undefined,
+        hover ? "dmc-markup-table--hover" : undefined,
+        dense ? "dmc-markup-table--dense" : undefined,
+        flags.row ? "dmc-markup-table--row-border" : undefined,
+        flags.col ? "dmc-markup-table--col-border" : undefined,
+        flags.outer ? "dmc-markup-table--border" : undefined,
+        showTitle ? "dmc-markup-table--show-title" : undefined,
         className,
       )}
       data-dmc-size={resolveSize(size)}

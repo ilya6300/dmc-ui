@@ -4,13 +4,42 @@ import { cls } from "../../lib";
 import "./button.css";
 
 export type ButtonVariant = "filled" | "outline" | "tonal" | "text" | "plain" | "link";
+/** Значения `variant` из legacy API (`primary`, `error`, `outline`, `green`). */
+export type ButtonLegacyVariant = "primary" | "green";
+export type ButtonVariantProp = ButtonVariant | ButtonLegacyVariant | "error";
 export type ButtonColor = "primary" | "error" | "warning" | "secondary" | "success";
 export type ButtonSize = "s" | "m" | "l";
 export type ButtonShape = "default" | "round" | "rounded" | "square";
 
+const LEGACY_VARIANT_MAP: Record<
+  ButtonLegacyVariant | "error",
+  { variant: ButtonVariant; color: ButtonColor }
+> = {
+  primary: { variant: "filled", color: "primary" },
+  error: { variant: "filled", color: "error" },
+  green: { variant: "filled", color: "success" },
+};
+
+function resolveButtonAppearance(
+  variantProp: ButtonVariantProp | undefined,
+  colorProp: ButtonColor,
+): { variant: ButtonVariant; color: ButtonColor } {
+  if (variantProp == null) {
+    return { variant: "filled", color: colorProp };
+  }
+  const legacy = LEGACY_VARIANT_MAP[variantProp as keyof typeof LEGACY_VARIANT_MAP];
+  if (legacy) {
+    return { variant: legacy.variant, color: legacy.color };
+  }
+  if (variantProp === "outline") {
+    return { variant: "outline", color: colorProp };
+  }
+  return { variant: variantProp as ButtonVariant, color: colorProp };
+}
+
 export type ButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "color" | "type"> & {
   children?: ReactNode;
-  variant?: ButtonVariant;
+  variant?: ButtonVariantProp;
   color?: ButtonColor;
   size?: ButtonSize;
   shape?: ButtonShape;
@@ -29,8 +58,8 @@ export type ButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "color" 
 /** Кнопка на Unstyled и Sections. Цвета и состояния — в button.css, токены `--dmc-button-`. */
 export function Button({
   children,
-  variant = "filled",
-  color = "primary",
+  variant: variantProp = "filled",
+  color: colorProp = "primary",
   size = "m",
   shape = "default",
   block = false,
@@ -46,6 +75,7 @@ export function Button({
   className,
   ...rest
 }: ButtonProps) {
+  const { variant, color } = resolveButtonAppearance(variantProp, colorProp);
   const locked = disabled || loading;
   const iconOnly = !children && !!leftSection !== !!rightSection;
   const compact = iconOnly || shape === "round";

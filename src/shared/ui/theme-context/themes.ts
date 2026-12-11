@@ -1,6 +1,6 @@
 /** Палитры тем для useTheme().colors — парсятся из style.css. */
 
-import styleCss from "virtual:dmc-style-css";
+import { styleCss } from "./theme-css-modules";
 import { parseThemesFromCss } from "./parseStyleCss";
 
 const CARD_SHADOW_OFFSET_Y = 4;

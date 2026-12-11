@@ -1,0 +1,116 @@
+.dmc-feedback-host {
+  position: fixed;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.dmc-feedback-host > * {
+  pointer-events: auto;
+}
+
+.dmc-feedback-host--from-bottom {
+  flex-direction: column-reverse;
+}
+
+.dmc-feedback-host--notification {
+  width: min(360px, 90vw);
+  align-items: stretch;
+}
+
+.dmc-feedback-host--notification.dmc-feedback-host--top,
+.dmc-feedback-host--notification.dmc-feedback-host--bottom,
+.dmc-feedback-host--notification.dmc-feedback-host--center {
+  width: min(480px, 96vw);
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  align-items: stretch;
+}
+
+.dmc-feedback-host--notification.dmc-feedback-host--center {
+  top: 50%;
+  bottom: auto;
+  transform: translate(-50%, -50%);
+}
+
+.dmc-feedback-host--topLeft {
+  left: 24px;
+  right: auto;
+}
+
+.dmc-feedback-host--topRight {
+  right: 24px;
+  left: auto;
+}
+
+.dmc-feedback-host--bottomLeft {
+  left: 24px;
+  right: auto;
+}
+
+.dmc-feedback-host--bottomRight {
+  right: 24px;
+  left: auto;
+}
+
+.dmc-feedback-host--centerLeft {
+  left: 24px;
+  right: auto;
+  top: 50%;
+  bottom: auto;
+  transform: translateY(-50%);
+}
+
+.dmc-feedback-host--centerRight {
+  right: 24px;
+  left: auto;
+  top: 50%;
+  bottom: auto;
+  transform: translateY(-50%);
+}
+
+.dmc-feedback-host--message {
+  width: min(400px, 92vw);
+  align-items: center;
+}
+
+.dmc-feedback-host--message-top,
+.dmc-feedback-host--message-bottom,
+.dmc-feedback-host--message-center {
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+}
+
+.dmc-feedback-host--message-center {
+  top: 50%;
+  bottom: auto;
+  transform: translate(-50%, -50%);
+}
+
+.dmc-feedback-host--message-centerLeft {
+  left: 24px;
+  right: auto;
+  top: 50%;
+  bottom: auto;
+  transform: translateY(-50%);
+}
+
+.dmc-feedback-host--message-centerRight {
+  right: 24px;
+  left: auto;
+  top: 50%;
+  bottom: auto;
+  transform: translateY(-50%);
+}
+
+.dmc-feedback-host--message .dmc-message {
+  width: 100%;
+}
+
+.dmc-feedback-host--notification .dmc-notification {
+  width: 100%;
+}

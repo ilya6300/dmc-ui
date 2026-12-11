@@ -52,6 +52,22 @@ describe("Button", () => {
     view.unmount();
   });
 
+  it("maps legacy variant primary to filled primary", () => {
+    const view = mount(<Button variant="primary">Legacy</Button>);
+    const button = view.container.querySelector("button");
+    expect(button?.className).toContain("dmc-button--filled");
+    expect(button?.getAttribute("data-color")).toBe("primary");
+    view.unmount();
+  });
+
+  it("maps legacy variant green to filled success", () => {
+    const view = mount(<Button variant="green">OK</Button>);
+    const button = view.container.querySelector("button");
+    expect(button?.className).toContain("dmc-button--filled");
+    expect(button?.getAttribute("data-color")).toBe("success");
+    view.unmount();
+  });
+
   it("does not call onClick when disabled or loading", () => {
     const onClick = vi.fn();
     const view = mount(

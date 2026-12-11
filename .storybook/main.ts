@@ -1,5 +1,6 @@
 import type { StorybookConfig } from "@storybook/react-vite";
-import { styleCssPlugin } from "../styleCssPlugin.ts";
+import { mergeConfig } from "vite";
+import viteConfig from "../vite.config.ts";
 
 const config: StorybookConfig = {
   stories: ["../src/**/*.mdx", "../src/**/*.stories.@(ts|tsx)"],
@@ -12,8 +13,7 @@ const config: StorybookConfig = {
   ],
   framework: "@storybook/react-vite",
   async viteFinal(config) {
-    config.plugins = [...(config.plugins ?? []), styleCssPlugin()];
-    return config;
+    return mergeConfig(config, viteConfig);
   },
 };
 

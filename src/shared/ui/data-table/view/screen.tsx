@@ -787,7 +787,9 @@ export function DataTableView<T extends object>(model: DataTableViewModel<T>) {
         className={cls(
           "dmc-data-table__th",
           segment.source.align ? `dmc-data-table__align-${segment.source.align}` : undefined,
-          dragOver?.kind === "segment" && dragOver.id === segment.id && "dmc-data-table__th--drop",
+          dragOver?.kind === "segment" && dragOver.id === segment.id
+            ? "dmc-data-table__th--drop"
+            : undefined,
         )}
         style={segment.kind === "group" ? undefined : { width: widths[segment.leaves[0]?.field ?? ""] ?? segment.source.width }}
       >
@@ -854,7 +856,11 @@ export function DataTableView<T extends object>(model: DataTableViewModel<T>) {
         className={cls(
           "dmc-data-table__th",
           leaf.source.align ? `dmc-data-table__align-${leaf.source.align}` : undefined,
-          dragOver?.kind === "field" && dragOver.segmentId === segment.id && dragOver.field === leaf.field && "dmc-data-table__th--drop",
+          dragOver?.kind === "field" &&
+            dragOver.segmentId === segment.id &&
+            dragOver.field === leaf.field
+            ? "dmc-data-table__th--drop"
+            : undefined,
         )}
         style={{ width: widths[leaf.field] ?? leaf.source.width }}
       >

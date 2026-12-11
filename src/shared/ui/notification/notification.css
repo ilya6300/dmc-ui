@@ -1,0 +1,94 @@
+.dmc-notification {
+  --dmc-notification-ink: var(--dmc-color-primary);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--dmc-border-radius, 8px);
+  background: var(--dmc-color-surface);
+  color: var(--dmc-color-text-primary);
+  border: 1px solid color-mix(in srgb, var(--dmc-color-text-primary) 12%, transparent);
+  border-inline-start: 4px solid var(--dmc-notification-ink);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  pointer-events: auto;
+}
+
+.dmc-notification[data-color="primary"] {
+  --dmc-notification-ink: var(--dmc-color-primary);
+}
+.dmc-notification[data-color="secondary"] {
+  --dmc-notification-ink: var(--dmc-color-secondary);
+}
+.dmc-notification[data-color="success"] {
+  --dmc-notification-ink: var(--dmc-color-success);
+}
+.dmc-notification[data-color="warning"] {
+  --dmc-notification-ink: var(--dmc-color-warning);
+}
+.dmc-notification[data-color="error"] {
+  --dmc-notification-ink: var(--dmc-color-error);
+}
+
+.dmc-notification__icon {
+  flex-shrink: 0;
+  display: flex;
+  color: var(--dmc-notification-ink);
+}
+
+.dmc-notification__body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.dmc-notification__title {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.dmc-notification__description {
+  font-size: 13px;
+  line-height: 1.4;
+  opacity: 0.88;
+  margin-top: 4px;
+}
+
+.dmc-notification__title:empty + .dmc-notification__description {
+  margin-top: 0;
+}
+
+.dmc-notification__action {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.dmc-notification__close {
+  flex-shrink: 0;
+  margin: -4px -6px 0 0;
+}
+
+.dmc-notification--with-progress {
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 14px;
+}
+
+.dmc-notification__progress-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.dmc-notification__progress-bar {
+  height: 100%;
+  background: var(--dmc-notification-ink);
+  transition: width 0.05s linear;
+}

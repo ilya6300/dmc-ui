@@ -26,7 +26,7 @@ const meta = {
         component: `
 Боковая панель — стили только в компоненте.
 
-**Состав:** обязательные — контент (\`children\`); опциональные — \`open\`, \`onClose\`, \`title\`, \`titleId\`, \`toolbar\` / \`headerActions\`, \`footer\`, \`w\` (ширина панели, CSS-строка), \`usePortal\`, \`closeOnBackdrop\`, \`style\`, \`layoutStyle\`, \`rootStyle\`.
+**Состав:** обязательные — контент (\`children\`); опциональные — \`open\`, \`onClose\`, \`animation_background\` / \`animationBackground\` (0–5), \`title\`, \`titleId\`, \`toolbar\` / \`headerActions\`, \`footer\`, \`w\` (ширина панели, CSS-строка), \`usePortal\`, \`closeOnBackdrop\`, \`style\`, \`layoutStyle\`, \`rootStyle\`.
 
 ${ROOT_NOTE}
 
