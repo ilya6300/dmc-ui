@@ -1,7 +1,6 @@
 import { forwardRef, type CSSProperties, type HTMLAttributes, type ReactNode, type TdHTMLAttributes, type ThHTMLAttributes } from "react";
 import { Unstyled } from "../../internal";
-import { cls } from "../../lib";
-import { mergeStyle } from "../theme-context/tokens";
+import { cls, mergeStyle } from "../../lib";
 
 type Align = "start" | "center" | "end";
 

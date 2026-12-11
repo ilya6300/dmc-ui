@@ -1,10 +1,9 @@
 import { useEffect, useState, type CSSProperties, type MouseEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { cls } from "../../lib";
-import { SiteModalHeader } from "./site-modal-header";
 import { useTheme } from "../theme-context";
-import { mergeStyle } from "../theme-context/tokens";
+import { mergeStyle } from "../../lib";
 import "./side-drawer.css";
+import { SiteModalHeader } from "./site-modal-header";
 
 const CLOSE_BTN_BASE: CSSProperties = {
   display: "inline-flex",

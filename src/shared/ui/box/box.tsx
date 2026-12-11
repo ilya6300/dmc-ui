@@ -1,6 +1,6 @@
 import type { CSSProperties, ElementType, HTMLAttributes, ReactNode } from "react";
 import { Unstyled } from "../../internal";
-import { mergeStyle } from "../theme-context/tokens";
+import { mergeStyle } from "../../lib";
 
 export type BoxProps = Omit<HTMLAttributes<HTMLDivElement>, "title"> & {
   children?: ReactNode;

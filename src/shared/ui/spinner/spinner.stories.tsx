@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { CSSProperties } from "react";
-import { Main } from "../main";
-import { useTheme } from "../theme-context";
 import { importBlock, ROOT_NOTE } from "../../../stories/docsFragments";
+import { useTheme } from "../theme-context";
+import { Main } from "../main";
 import {
   Spinner,
   SpinnerClock,

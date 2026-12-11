@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { CSSProperties } from "react";
-import { Alert, type AlertColor, type AlertVariant } from "./alert";
-import { Button } from "../button/button";
 import { importBlock, ROOT_NOTE } from "../../../stories/docsFragments";
 import { useTheme } from "../theme-context";
+import { Button } from "../button/button";
+import { Alert, type AlertColor, type AlertVariant } from "./alert";
 
 const COLORS: AlertColor[] = ["primary", "secondary", "success", "warning", "error"];
 const VARIANTS: AlertVariant[] = ["tonal", "outline", "filled"];

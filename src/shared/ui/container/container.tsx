@@ -1,6 +1,6 @@
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 import { Unstyled, type Align, type Justify } from "../../internal";
-import { mergeStyle } from "../theme-context/tokens";
+import { mergeStyle } from "../../lib";
 
 export type ContainerFlex =
   | "start"

@@ -1,7 +1,6 @@
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
-import { cls } from "../../lib";
 import { useTheme } from "../theme-context";
-import { mergeStyle } from "../theme-context/tokens";
+import { cls, mergeStyle } from "../../lib";
 import { useLayoutAnimateContext } from "./layout-context";
 import { LAYOUT_CONTENT_STYLE, useEnterMotion } from "./layout-motion";
 import type { LayoutPartComponent } from "./layout-utils";

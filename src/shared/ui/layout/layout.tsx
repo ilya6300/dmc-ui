@@ -1,6 +1,5 @@
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
-import { cls } from "../../lib";
-import { mergeStyle } from "../theme-context/tokens";
+import { cls, mergeStyle } from "../../lib";
 import { LayoutAnimateContext } from "./layout-context";
 import { LAYOUT_CONTENT_STYLE, useEnterMotion } from "./layout-motion";
 import { LayoutContent, LayoutFooter, LayoutHeader } from "./layout-parts";
@@ -169,3 +168,4 @@ export const Layout = Object.assign(LayoutComponent, {
 export type { LayoutContentProps, LayoutFooterProps, LayoutHeaderProps } from "./layout-parts";
 export type { LayoutSiderCollapseType, LayoutSiderProps } from "./layout-sider";
 export type { LayoutBreakpoint, LayoutPartName } from "./layout-utils";
+

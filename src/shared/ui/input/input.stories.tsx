@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { CSSProperties } from "react";
-import { Input, Main, type InputProps, type InputColor } from "../../../index";
+import { Input, Main, type InputColor, type InputProps } from "../../../index";
 import { importBlock, ROOT_NOTE } from "../../../stories/docsFragments";
 import { useTheme } from "../theme-context";
 

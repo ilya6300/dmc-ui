@@ -1,8 +1,7 @@
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
-import { cls } from "../../lib";
-import { useTheme } from "../theme-context";
-import { resolveSize, type SizeName } from "../theme-context/sizes";
-import { mergeStyle } from "../theme-context/tokens";
+import { resolveSize, useTheme, type SizeName } from "../theme-context";
+import { cls, mergeStyle } from "../../lib";
+import "./markup-table.css";
 import {
   MarkupTableCaption,
   MarkupTableCellTitle,
@@ -16,7 +15,6 @@ import {
   MarkupTableThead,
   MarkupTableTr,
 } from "./parts";
-import "./markup-table.css";
 
 export type MarkupTableBorders = "none" | "rows" | "columns" | "all";
 export type MarkupTableLayout = "auto" | "fixed";

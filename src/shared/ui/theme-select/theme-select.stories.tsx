@@ -11,13 +11,13 @@ const meta = {
     docs: {
       description: {
         component: `
-Выбор темы: системная, светлая, тёмная и серая. Uncontrolled — через \`ThemeProvider\`; controlled: \`theme\` и \`onThemeChange\`.
+Выбор темы: системная, светлая, тёмная и серая. Смена всегда через \`useTheme().setTheme\` → store; \`ThemeProvider\` синхронизирует DOM и при необходимости вызывает \`onThemeChange\`.
 
 ${ROOT_NOTE}
 
 ${importBlock("ThemeProvider", "ThemeSelect", "Main", "Box")}
 
-**Состав:** опционально \`label\` (по умолчанию «Тема»); controlled — \`theme\` и \`onThemeChange\`; \`options\`, \`style\`, \`disabled\`, \`id\`.
+**Состав:** опционально \`label\` (по умолчанию «Тема»); \`options\`, \`style\`, \`disabled\`, \`id\`. Controlled-режим — только на \`ThemeProvider\` (\`theme\`, \`onThemeChange\`), не на селекте.
 
 \`\`\`jsx
 <ThemeProvider>
@@ -28,13 +28,13 @@ ${importBlock("ThemeProvider", "ThemeSelect", "Main", "Box")}
 </ThemeProvider>
 \`\`\`
 
-Controlled (состояние темы в приложении):
+Controlled (состояние темы в приложении — на провайдере):
 
 \`\`\`jsx
 const [theme, setTheme] = useState("light");
 
 <ThemeProvider theme={theme} onThemeChange={setTheme}>
-  <ThemeSelect theme={theme} onThemeChange={setTheme} />
+  <ThemeSelect />
 </ThemeProvider>
 \`\`\`
 
@@ -54,8 +54,6 @@ Override цветов (метрики \`--dmc-spacing\` и т.п. из JS не �
       description: "Подпись над списком. Пустая строка скрывает её; доступное имя остаётся.",
     },
     disabled: { control: "boolean" },
-    theme: { control: false },
-    onThemeChange: { control: false },
     options: { control: false },
   },
 } satisfies Meta<typeof ThemeSelect>;
@@ -99,7 +97,7 @@ function ControlledDemo() {
   return (
     <ThemeProvider theme={theme} onThemeChange={setTheme}>
       <Main style={{ padding: 24 }}>
-        <ThemeSelect theme={theme} onThemeChange={setTheme} />
+        <ThemeSelect />
         <p style={{ marginTop: 12 }}>Тема: {theme}</p>
       </Main>
     </ThemeProvider>
@@ -113,7 +111,7 @@ export const Controlled: Story = {
         code: `const [theme, setTheme] = useState("light");
 
 <ThemeProvider theme={theme} onThemeChange={setTheme}>
-  <ThemeSelect theme={theme} onThemeChange={setTheme} />
+  <ThemeSelect />
 </ThemeProvider>`,
       },
     },

@@ -1,7 +1,6 @@
 import { useId, type CSSProperties, type ChangeEvent } from "react";
-import { useTheme } from "../theme-context";
-import { THEME_OPTIONS, type ThemeChoice } from "../theme-context/themes";
-import { mergeStyle } from "../theme-context/tokens";
+import { THEME_OPTIONS, useTheme, type ThemeChoice } from "../theme-context";
+import { mergeStyle } from "../../lib";
 
 const SELECT_BASE: CSSProperties = {
   fontSize: 13,
@@ -21,8 +20,6 @@ export type ThemeOption = {
 };
 
 export type ThemeSelectProps = {
-  theme?: ThemeChoice;
-  onThemeChange?: (theme: ThemeChoice) => void;
   label?: string;
   options?: ThemeOption[];
   disabled?: boolean;
@@ -31,27 +28,17 @@ export type ThemeSelectProps = {
 };
 
 export function ThemeSelect({
-  theme: themeProp,
-  onThemeChange,
   label = "Тема",
   options = THEME_OPTIONS,
   disabled = false,
   style,
   id: idProp,
 }: ThemeSelectProps) {
-  const generatedId = useId();
   const { preference, setTheme, colors } = useTheme();
-  const theme = themeProp ?? preference;
-  const isControlled = themeProp !== undefined && onThemeChange !== undefined;
-  const selectId = idProp ?? generatedId;
+  const selectId = idProp ?? useId();
 
   const handleChange = (event: ChangeEvent<HTMLSelectElement>) => {
-    const next = event.target.value as ThemeChoice;
-    if (isControlled) {
-      onThemeChange(next);
-      return;
-    }
-    setTheme(next);
+    setTheme(event.target.value as ThemeChoice);
   };
 
   const selectStyle = mergeStyle(
@@ -78,7 +65,7 @@ export function ThemeSelect({
       {label ? <span style={{ fontSize: 12, color: colors.textSecondary }}>{label}</span> : null}
       <select
         id={selectId}
-        value={theme}
+        value={preference}
         onChange={handleChange}
         disabled={disabled}
         aria-label={label || "Выбор темы"}

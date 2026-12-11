@@ -8,9 +8,8 @@ import {
   type MouseEvent,
   type ReactNode,
 } from "react";
-import { cls } from "../../lib";
 import { useTheme } from "../theme-context";
-import { mergeStyle } from "../theme-context/tokens";
+import { cls, mergeStyle } from "../../lib";
 import {
   getBreakpointMinWidth,
   normalizeWidth,

@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ReactNode } from "react";
 import { importBlock, ROOT_NOTE } from "../../../stories/docsFragments";
+import type { SizeName } from "../theme-context";
 import { MarkupTable, type MarkupTableBorders } from "./markup-table";
-import type { SizeName } from "../theme-context/sizes";
 
 const SIZES: SizeName[] = ["xs", "s", "m", "l", "xl"];
 const BORDERS: MarkupTableBorders[] = ["none", "rows", "columns", "all"];

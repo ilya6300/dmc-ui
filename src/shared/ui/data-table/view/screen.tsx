@@ -1,9 +1,8 @@
 import { Fragment, useMemo, type DragEvent as ReactDragEvent, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
-import { Button } from "../../button";
+import { cls, mergeStyle } from "../../../lib";
 import { Box } from "../../box";
+import { Button } from "../../button";
 import { MarkupTable, type MarkupTableProps } from "../../markup-table";
-import { cls } from "../../../lib";
-import { mergeStyle } from "../../theme-context/tokens";
 import { cellText, headerText, segmentSpan } from "../columns";
 import { groupedIndentPx, groupedInlineLayout, leafNodes, nextSortRules, resolveGroupedPresentation, type GroupedInlineLayout } from "../pipeline";
 import type {

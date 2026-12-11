@@ -4,26 +4,26 @@ import {
   useRef,
   useState,
   type CSSProperties,
-  type PointerEvent as ReactPointerEvent,
   type ReactNode,
+  type PointerEvent as ReactPointerEvent,
 } from "react";
-import type { MarkupTableProps } from "../markup-table";
 import { useTheme } from "../theme-context";
+import type { MarkupTableProps } from "../markup-table";
 import {
+  applyColumnResizePair,
   breakpointQuery,
   collectLeaves,
   collectSegments,
   dataColumnsSpan,
   dataSegmentsWithoutActions,
   DataTableColumn,
+  MIN_COLUMN_WIDTH,
   orderSegments,
-  applyColumnResizePair,
   partitionActionLeaves,
   presentSegments,
   readColumns,
-  MIN_COLUMN_WIDTH,
 } from "./columns";
-import { DataTableView } from "./view/screen";
+import "./data-table.css";
 import { filterRows, groupNodes, leafNodes, paginateRows, sortRows, toCsv, windowRows } from "./pipeline";
 import { createTableStorage, readStored, type DataTableStorage } from "./storage";
 import type {
@@ -38,7 +38,7 @@ import type {
   DataTableRowEvents,
   DataTableSortRule,
 } from "./types";
-import "./data-table.css";
+import { DataTableView } from "./view/screen";
 
 const ROW_HEIGHT = 40;
 

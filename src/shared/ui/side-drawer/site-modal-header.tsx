@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { useTheme } from "../theme-context";
-import { mergeStyle } from "../theme-context/tokens";
+import { mergeStyle } from "../../lib";
 
 const HEADER_STYLE: CSSProperties = {
   display: "flex",

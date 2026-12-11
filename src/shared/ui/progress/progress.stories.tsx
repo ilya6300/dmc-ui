@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { CSSProperties, ReactNode } from "react";
 import { importBlock, ROOT_NOTE } from "../../../stories/docsFragments";
-import { Main } from "../main";
 import { useTheme } from "../theme-context";
+import { Main } from "../main";
 import { Progress, ProgressBar, ProgressCircle, type ProgressProps } from "./index";
 
 function ExampleRow({ elem, code }: { elem: ReactNode; code: string }) {

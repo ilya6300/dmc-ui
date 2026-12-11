@@ -1,6 +1,5 @@
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
-import { cls } from "../../lib";
-import { mergeStyle } from "../theme-context/tokens";
+import { mergeStyle } from "../../lib";
 
 const MAIN_STYLE: CSSProperties = {
   minHeight: "100%",

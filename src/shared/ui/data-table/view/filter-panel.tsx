@@ -1,8 +1,8 @@
 import { useLayoutEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { useTheme } from "../../theme-context";
 import { Button } from "../../button";
 import { Input } from "../../input";
-import { useTheme } from "../../theme-context";
 import { headerText } from "../columns";
 import { compareDraft } from "../pipeline";
 import type { DataTableCompareOp, DataTableFilter, DataTableFilterDropdownProps, DataTableFilterValue, DataTableLeaf } from "../types";

@@ -3,9 +3,8 @@ import { FeedbackProgressBar } from "../../feedback/internal/feedback-progress-b
 import { FeedbackSemanticIcon } from "../../feedback/internal/feedback-semantic-icon";
 import type { FeedbackSemanticColor } from "../../feedback/internal/semantic-color";
 import { useFeedbackTimer } from "../../feedback/internal/use-feedback-timer";
-import { cls } from "../../lib";
+import { cls, mergeStyle } from "../../lib";
 import { Spinner } from "../spinner/spinner";
-import { mergeStyle } from "../theme-context/tokens";
 import "./alert.css";
 
 export type AlertColor = FeedbackSemanticColor;

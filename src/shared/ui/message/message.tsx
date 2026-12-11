@@ -1,12 +1,11 @@
 import { useCallback, type CSSProperties, type ReactNode } from "react";
 import { FeedbackProgressBar } from "../../feedback/internal/feedback-progress-bar";
-import { useFeedbackStackContext } from "../../feedback/internal/feedback-stack-context";
 import { FeedbackSemanticIcon } from "../../feedback/internal/feedback-semantic-icon";
+import { useFeedbackStackContext } from "../../feedback/internal/feedback-stack-context";
 import type { FeedbackSemanticColor } from "../../feedback/internal/semantic-color";
 import { useFeedbackTimer } from "../../feedback/internal/use-feedback-timer";
-import { cls } from "../../lib";
+import { cls, mergeStyle } from "../../lib";
 import { Spinner } from "../spinner/spinner";
-import { mergeStyle } from "../theme-context/tokens";
 import "./message.css";
 
 export type MessageProps = {
