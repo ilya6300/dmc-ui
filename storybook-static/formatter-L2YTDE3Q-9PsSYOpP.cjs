@@ -1,1 +1,0 @@
-"use strict";Object.defineProperty(exports,Symbol.toStringTag,{value:"Module"});const i=require("./blocks-CUM4_JGH.cjs"),r=require("./iframe-Ccff-vFe.cjs");var o=r.__toESM$1(i.require_memoizerific(),1),a=(0,o.default)(2)(async(t,e)=>t===!1?e:r.dedent(e));exports.formatter=a;

@@ -13,7 +13,11 @@ const config: StorybookConfig = {
   ],
   framework: "@storybook/react-vite",
   async viteFinal(config) {
-    return mergeConfig(config, viteConfig);
+    // Только define и alias — полный viteConfig дублирует @vitejs/plugin-react и ломает preview.
+    return mergeConfig(config, {
+      define: viteConfig.define,
+      resolve: viteConfig.resolve,
+    });
   },
 };
 
