@@ -9,6 +9,12 @@
   inset: 0;
   background: rgba(0, 0, 0, 0.45);
   pointer-events: auto;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.dmc-modal-mask--visible {
+  opacity: 1;
 }
 
 .dmc-modal-wrap {
@@ -29,6 +35,8 @@
 }
 
 .dmc-modal-panel {
+  --dmc-modal-dx: 0px;
+  --dmc-modal-dy: 0px;
   position: relative;
   pointer-events: auto;
   display: flex;
@@ -39,26 +47,29 @@
   box-shadow: 0 0 10px 1px #00000070;
   box-sizing: border-box;
   outline: none;
+  transform-origin: center center;
+  opacity: 0;
+  transform: translate(var(--dmc-modal-dx), var(--dmc-modal-dy)) scale(0.05);
+  transition: transform 0.4s ease, opacity 0.4s ease;
 }
 
-.dmc-modal-panel--enter {
-  animation: dmc-modal-in 0.2s ease;
+.dmc-modal-panel--visible {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dmc-modal-panel--enter {
-    animation: none;
+  .dmc-modal-mask {
+    transition: opacity 0.2s ease;
   }
-}
 
-@keyframes dmc-modal-in {
-  from {
-    opacity: 0.85;
-    transform: translateY(-8px) scale(0.98);
+  .dmc-modal-panel {
+    transform: none;
+    transition: opacity 0.2s ease;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
+
+  .dmc-modal-panel--visible {
+    transform: none;
   }
 }
 

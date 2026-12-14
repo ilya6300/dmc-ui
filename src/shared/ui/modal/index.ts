@@ -1,5 +1,5 @@
 export { Modal } from "./modal";
-export type { ModalProps, ModalResize, ModalResizeEdge } from "./modal";
+export type { ModalAnchor, ModalOriginPoint, ModalProps, ModalResize, ModalResizeEdge } from "./modal";
 export {
   ALL_RESIZE_EDGES,
   MODAL_MIN_HEIGHT,

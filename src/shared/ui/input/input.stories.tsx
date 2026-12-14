@@ -108,7 +108,7 @@ ${importBlock("Input", "Main")}
 
 **Состав:** опционально \`label\`, \`placeholder\`, \`type\` (\`text\` | \`number\` | \`key\`), \`color\` (\`primary\` | \`secondary\` | \`success\` | \`error\` | \`warning\`), \`size\` (\`xs\`–\`xl\`, по умолчанию \`m\`), \`value\` / \`defaultValue\`, \`onChange\`, \`disabled\`, \`readOnly\`, \`required\`, \`error\`, \`msg\`, \`hint\`, \`hideHint\`, \`hideMessage\`, \`leftSection\` / \`rightSection\`, \`before\` / \`after\`, флаги \`outline\` / \`filled\` / \`underlined\` / \`square\` / \`stackLabel\` / \`dense\`, \`style\`, \`inputStyle\`.
 
-По умолчанию (все флаги \`false\`) — без рамки и без фона. \`outline\` — рамка; \`filled\` — заливка фона; \`underlined\` — нижняя линия.
+По умолчанию (все флаги \`false\`) — без рамки и без фона. \`outline\` — рамка; \`filled\` — заливка фона; \`underlined\` — нижняя линия. \`dense\` — компактная высота как у Button size \`m\` (36px).
 
 Для \`number\` и \`key\`: по умолчанию \`min={0}\`; \`max\` опционален; \`step\` (по умолчанию 1) задаёт шаг стрелок/колеса. \`wheel\` включает изменение значения колесом мыши в фокусе. У \`key\` скрыты native-стрелки, клавиатура появляется при фокусе поверх разметки (\`position: absolute\`); нажатие вызывает \`onChange\` (в том числе в controlled-режиме).
 
@@ -160,7 +160,10 @@ ${importBlock("Input", "Main")}
     },
     square: { control: "boolean" },
     stackLabel: { control: "boolean" },
-    dense: { control: "boolean" },
+    dense: {
+      control: "boolean",
+      description: "Компактная высота как у Button size m (36px).",
+    },
     step: {
       control: "number",
       description: "Шаг для number/key и для wheel. По умолчанию 1.",

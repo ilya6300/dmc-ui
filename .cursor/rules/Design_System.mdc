@@ -150,6 +150,7 @@ Storybook: группа каталога — **`Design System`** (или `Compon
 - `resize`: `false` | `true` | ребро | массив рёбер (`n`/`s`/`e`/`w`/`ne`/`nw`/`se`/`sw`), по умолчанию `false`.
 - `draggable`: перетаскивание за заголовок, по умолчанию `false`.
 - Футер формы: кнопки «Сохранить» / «Применить» / «Отменить» по `onSave` / `onApply` / `onCancel`.
+- Анимация появления/исчезновения от `anchor` (центр элемента) или курсора (точка при открытии; закрытие — туда же); `transform` + `transition` (как SideDrawer), при `prefers-reduced-motion` — только opacity.
 - Imperative: `modal.confirm` / `info` / `success` / `error` / `warning` / `destroy` через FeedbackHost.
 
 ## Toggle

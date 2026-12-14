@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Button, Main, Modal, modal, useTheme } from "../../../index";
 import { importBlock, ROOT_NOTE } from "../../../stories/docsFragments";
 
@@ -14,7 +14,9 @@ const meta = {
         component: `
 Центрированный диалог: маска, Escape, scroll lock; опционально resize/drag и автофутер формы.
 
-**Состав:** для демо достаточно \`open\` + \`children\`. Опционально — \`title\`, \`onClose\`, \`footer\`, \`onSave\` / \`onApply\` / \`onCancel\`, \`resize\`, \`draggable\`, \`mask\` / \`maskClosable\` / \`keyboard\`, \`width\` / \`height\`, \`destroyOnClose\`, \`confirmLoading\`, \`style\` / \`bodyStyle\` / \`maskStyle\` / \`wrapStyle\`. Можно заменить футер слотом \`footer\`.
+Анимация открытия/закрытия (\`transform\` + \`transition\`, как SideDrawer): по умолчанию от курсора при открытии (закрытие — туда же); если задан \`anchor\` — от центра элемента. Без курсора / вне окна — верхняя середина. При \`prefers-reduced-motion\` — только opacity.
+
+**Состав:** для демо достаточно \`open\` + \`children\`. Опционально — \`title\`, \`onClose\`, \`footer\`, \`onSave\` / \`onApply\` / \`onCancel\`, \`resize\`, \`draggable\`, \`anchor\`, \`mask\` / \`maskClosable\` / \`keyboard\`, \`width\` / \`height\`, \`destroyOnClose\`, \`confirmLoading\`, \`style\` / \`bodyStyle\` / \`maskStyle\` / \`wrapStyle\`. Можно заменить футер слотом \`footer\`.
 
 Imperative API: \`modal.confirm\` / \`info\` / \`success\` / \`error\` / \`warning\` / \`open\` / \`destroy\` (нужен \`ThemeProvider\` / FeedbackHost).
 
@@ -47,6 +49,10 @@ ${importBlock("Modal", "modal", "Button", "Main")}
     zIndex: { description: "z-index корня (выше SideDrawer)." },
     resize: { description: "false | true | ребро | массив рёбер." },
     draggable: { description: "Перетаскивание за заголовок." },
+    anchor: {
+      control: false,
+      description: "Ref или Element — начальная точка анимации (центр). Без него — курсор.",
+    },
     children: { control: false },
   },
 } satisfies Meta<typeof Modal>;
@@ -146,6 +152,55 @@ export const Draggable: Story = {
         {!open ? <OpenButton label="Открыть" onClick={() => setOpen(true)} /> : null}
         <Modal open={open} title="Перетащите заголовок" onClose={() => setOpen(false)} draggable>
           <p style={{ margin: 0, color: colors.textSecondary }}>Drag за область заголовка.</p>
+        </Modal>
+      </Main>
+    );
+  },
+};
+
+export const FromCursor: Story = {
+  name: "From cursor",
+  render: function FromCursorStory() {
+    const { colors } = useTheme();
+    const [open, setOpen] = useState(false);
+    return (
+      <Main style={{ padding: 24, minHeight: 360 }}>
+        <Button type="button" onClick={() => setOpen(true)}>
+          Открыть (от курсора)
+        </Button>
+        <Modal open={open} title="От курсора" onClose={() => setOpen(false)} destroyOnClose>
+          <p style={{ margin: 0, color: colors.textSecondary }}>
+            Появление и закрытие анимируются из точки клика и обратно.
+          </p>
+        </Modal>
+      </Main>
+    );
+  },
+};
+
+export const FromAnchor: Story = {
+  name: "From anchor",
+  render: function FromAnchorStory() {
+    const { colors } = useTheme();
+    const anchorRef = useRef<HTMLSpanElement>(null);
+    const [open, setOpen] = useState(false);
+    return (
+      <Main style={{ padding: 24, minHeight: 360 }}>
+        <span ref={anchorRef} style={{ display: "inline-block" }}>
+          <Button type="button" onClick={() => setOpen(true)}>
+            Открыть от кнопки
+          </Button>
+        </span>
+        <Modal
+          open={open}
+          anchor={anchorRef}
+          title="От кнопки"
+          onClose={() => setOpen(false)}
+          destroyOnClose
+        >
+          <p style={{ margin: 0, color: colors.textSecondary }}>
+            Origin — центр кнопки (`anchor`), закрытие туда же.
+          </p>
         </Modal>
       </Main>
     );

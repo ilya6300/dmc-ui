@@ -32,9 +32,11 @@
   border-radius: 0;
 }
 
+/* Компактная высота как у Button size m */
 .dmc-input--dense {
-  --dmc-input-min-height: 32px;
-  --dmc-input-padding-y: 6px;
+  --dmc-input-min-height: 36px;
+  --dmc-input-padding-y: 8px;
+  --dmc-input-padding-x: 12px;
 }
 
 .dmc-input--disabled {
@@ -224,8 +226,8 @@
 }
 
 .dmc-input--dense:has(.dmc-input__label) .dmc-input__native {
-  padding-top: calc(var(--dmc-input-caption-size) + 6px);
-  padding-bottom: 4px;
+  padding-top: calc(var(--dmc-input-caption-size) + 2px);
+  padding-bottom: 2px;
 }
 
 .dmc-input--stack-label .dmc-input__native {
@@ -258,7 +260,7 @@
 .dmc-input__native:not(:placeholder-shown) ~ .dmc-input__label,
 .dmc-input--stack-label .dmc-input__label,
 .dmc-input__label--float {
-  top: 6px;
+  top: 2px;
   transform: none;
   font-size: var(--dmc-input-caption-size);
 }
