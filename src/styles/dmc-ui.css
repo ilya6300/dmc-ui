@@ -5,4 +5,5 @@
 @import "../shared/ui/radio-btn/radio-btn.css";
 @import "../shared/ui/icon/icon.css";
 @import "../shared/ui/text/text.css";
+@import "../shared/ui/theme-select/theme-select.css";
 @import "./tokens.css";

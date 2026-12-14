@@ -1,18 +1,7 @@
 import { useId, type CSSProperties, type ChangeEvent } from "react";
-import { THEME_OPTIONS, useTheme, type ThemeChoice } from "../theme-context";
 import { mergeStyle } from "../../lib";
-
-const SELECT_BASE: CSSProperties = {
-  fontSize: 13,
-  lineHeight: 1.35,
-  minHeight: 37,
-  padding: "7px 28px 7px 11px",
-  borderRadius: 6,
-  borderWidth: 1,
-  borderStyle: "solid",
-  cursor: "pointer",
-  maxWidth: "100%",
-};
+import { THEME_OPTIONS, useTheme, type ThemeChoice } from "../theme-context";
+import "./theme-select.css";
 
 export type ThemeOption = {
   value: ThemeChoice;
@@ -20,6 +9,8 @@ export type ThemeOption = {
 };
 
 export type ThemeSelectProps = {
+  theme?: ThemeChoice;
+  onThemeChange?: (theme: ThemeChoice) => void;
   label?: string;
   options?: ThemeOption[];
   disabled?: boolean;
@@ -28,48 +19,39 @@ export type ThemeSelectProps = {
 };
 
 export function ThemeSelect({
+  theme: themeProp,
+  onThemeChange,
   label = "Тема",
   options = THEME_OPTIONS,
   disabled = false,
   style,
   id: idProp,
 }: ThemeSelectProps) {
-  const { preference, setTheme, colors } = useTheme();
+  const { theme: storeTheme, setTheme } = useTheme();
+  const theme = themeProp ?? storeTheme;
+  const isControlled = themeProp !== undefined && onThemeChange !== undefined;
   const selectId = idProp ?? useId();
 
   const handleChange = (event: ChangeEvent<HTMLSelectElement>) => {
-    setTheme(event.target.value as ThemeChoice);
+    const next = event.target.value as ThemeChoice;
+    if (isControlled) {
+      onThemeChange(next);
+      return;
+    }
+    setTheme(next);
   };
 
-  const selectStyle = mergeStyle(
-    SELECT_BASE,
-    {
-      color: colors.textPrimary,
-      backgroundColor: colors.surface,
-      borderColor: colors.border,
-    },
-    style,
-  );
-
   return (
-    <label
-      htmlFor={selectId}
-      style={{
-        display: "inline-flex",
-        flexDirection: "column",
-        gap: 4,
-        color: colors.textPrimary,
-        fontSize: 13,
-      }}
-    >
-      {label ? <span style={{ fontSize: 12, color: colors.textSecondary }}>{label}</span> : null}
+    <label htmlFor={selectId} className="dmc-theme-select">
+      {label ? <span className="dmc-theme-select-label">{label}</span> : null}
       <select
         id={selectId}
-        value={preference}
+        value={theme}
         onChange={handleChange}
         disabled={disabled}
         aria-label={label || "Выбор темы"}
-        style={selectStyle}
+        className="dmc-theme-select-control"
+        style={mergeStyle(style)}
       >
         {options.map(({ value, label: optionLabel }) => (
           <option key={value} value={value}>

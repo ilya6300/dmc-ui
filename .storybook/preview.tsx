@@ -41,12 +41,11 @@ const preview: Preview = {
   globalTypes: {
     theme: {
       name: "Theme",
-      description: "Светлая / тёмная / серая / системная тема",
+      description: "Светлая / тёмная / серая тема",
       defaultValue: "light",
       toolbar: {
         icon: "circlehollow",
         items: [
-          { value: "system", title: "System" },
           { value: "light", title: "Light" },
           { value: "dark", title: "Dark" },
           { value: "gray", title: "Gray" },

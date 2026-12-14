@@ -6,30 +6,23 @@ describe("themeStore", () => {
     themeStore.resetForTests();
   });
 
-  it("starts with light resolved theme", () => {
-    const value = themeStore.getSnapshot();
-    expect(value.theme).toBe("light");
-    expect(value.preference).toBe("light");
+  it("starts with light theme", () => {
+    expect(themeStore.getSnapshot().theme).toBe("light");
   });
 
-  it("updates preference when uncontrolled", () => {
+  it("updates theme when uncontrolled", () => {
     themeStore.syncController({ defaultTheme: "light" });
     themeStore.incProvider();
-    const value = themeStore.getSnapshot();
-    value.setTheme("dark");
-    expect(themeStore.getSnapshot().preference).toBe("dark");
+    themeStore.getSnapshot().setTheme("dark");
     expect(themeStore.getSnapshot().theme).toBe("dark");
     themeStore.decProvider();
   });
 
-  it("controlled mode delegates preference to props", () => {
-    themeStore.syncController({ theme: "light", onThemeChange: vi.fn() });
+  it("controlled mode keeps the prop theme and calls onThemeChange", () => {
+    const onThemeChange = vi.fn();
+    themeStore.syncController({ theme: "light", onThemeChange });
     themeStore.getSnapshot().setTheme("dark");
-    expect(themeStore.getSnapshot().preference).toBe("light");
-  });
-
-  it("merges color override into snapshot value", () => {
-    themeStore.syncController({ colors: { primary: "blue" } });
-    expect(themeStore.getSnapshot().colors.primary).toBe("blue");
+    expect(onThemeChange).toHaveBeenCalledWith("dark");
+    expect(themeStore.getSnapshot().theme).toBe("light");
   });
 });

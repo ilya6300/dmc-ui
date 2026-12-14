@@ -1,26 +1,22 @@
 import { buildThemeSnapshot, type ThemeStoreSnapshot } from "../internal/theme/snapshot";
-import { COLOR_SCHEME_QUERY, readSystemTheme, sameColorOverride } from "../internal/theme/resolve-theme";
-import type { ThemeChoice, ThemeColors } from "../internal/theme/themes";
+import type { ThemeName } from "../internal/theme/themes";
 import type { ThemeContextValue, ThemeUpdate } from "./theme-types";
 
 type Listener = () => void;
 
 type ThemeController = {
   controlled: boolean;
-  onThemeChange?: (choice: ThemeChoice) => void;
+  onThemeChange?: (theme: ThemeName) => void;
 };
 
 type SyncControllerOptions = {
-  theme?: ThemeChoice;
-  defaultTheme?: ThemeChoice;
-  onThemeChange?: (choice: ThemeChoice) => void;
-  colors?: Partial<ThemeColors>;
+  theme?: ThemeName;
+  defaultTheme?: ThemeName;
+  onThemeChange?: (theme: ThemeName) => void;
 };
 
 const initialSnapshot = (): ThemeStoreSnapshot => ({
-  preference: "light",
-  systemTheme: readSystemTheme(),
-  colorOverride: undefined,
+  theme: "light",
 });
 
 let snapshot: ThemeStoreSnapshot = initialSnapshot();
@@ -31,10 +27,6 @@ const listeners = new Set<Listener>();
 let uncontrolledDefaultApplied = false;
 let providerCount = 0;
 
-let systemListenerRefs = 0;
-let systemMediaQuery: MediaQueryList | null = null;
-let systemHandler: (() => void) | null = null;
-
 function emit() {
   cachedValue = null;
   for (const listener of listeners) {
@@ -42,44 +34,17 @@ function emit() {
   }
 }
 
-function attachSystemMediaListener() {
-  if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
-    return;
-  }
-  if (systemMediaQuery) {
-    return;
-  }
-  systemMediaQuery = window.matchMedia(COLOR_SCHEME_QUERY);
-  systemHandler = () => {
-    const next = systemMediaQuery!.matches ? "dark" : "light";
-    if (snapshot.systemTheme !== next) {
-      snapshot = { ...snapshot, systemTheme: next };
-      emit();
-    }
-  };
-  systemHandler();
-  systemMediaQuery.addEventListener("change", systemHandler);
-}
-
-function detachSystemMediaListener() {
-  if (systemMediaQuery && systemHandler) {
-    systemMediaQuery.removeEventListener("change", systemHandler);
-  }
-  systemMediaQuery = null;
-  systemHandler = null;
-}
-
-function setPreferenceInternal(next: ThemeUpdate) {
-  const value = typeof next === "function" ? next(snapshot.preference) : next;
-  if (!controller.controlled && snapshot.preference !== value) {
-    snapshot = { ...snapshot, preference: value };
+function setThemeInternal(next: ThemeUpdate) {
+  const value = typeof next === "function" ? next(snapshot.theme) : next;
+  if (!controller.controlled && snapshot.theme !== value) {
+    snapshot = { theme: value };
     emit();
   }
   controller.onThemeChange?.(value);
 }
 
 const stableSetTheme: ThemeContextValue["setTheme"] = (next) => {
-  setPreferenceInternal(next);
+  setThemeInternal(next);
 };
 
 function resetStoreDefaults() {
@@ -109,9 +74,6 @@ export const themeStore = {
   getServerSnapshot(): ThemeContextValue {
     return getBuiltSnapshot();
   },
-  getColorOverride(): Partial<ThemeColors> | undefined {
-    return snapshot.colorOverride;
-  },
   syncController(options: SyncControllerOptions) {
     const isControlled = options.theme !== undefined;
     controller = {
@@ -122,39 +84,19 @@ export const themeStore = {
     let changed = false;
 
     if (isControlled) {
-      if (snapshot.preference !== options.theme) {
-        snapshot = { ...snapshot, preference: options.theme! };
+      if (snapshot.theme !== options.theme) {
+        snapshot = { theme: options.theme! };
         changed = true;
       }
       uncontrolledDefaultApplied = true;
     } else if (!uncontrolledDefaultApplied) {
-      snapshot = { ...snapshot, preference: options.defaultTheme ?? "light" };
+      snapshot = { theme: options.defaultTheme ?? "light" };
       uncontrolledDefaultApplied = true;
-      changed = true;
-    }
-
-    if (!sameColorOverride(snapshot.colorOverride, options.colors)) {
-      snapshot = { ...snapshot, colorOverride: options.colors };
       changed = true;
     }
 
     if (changed) {
       emit();
-    }
-  },
-  ensureSystemListener() {
-    systemListenerRefs += 1;
-    if (systemListenerRefs === 1) {
-      attachSystemMediaListener();
-    }
-  },
-  releaseSystemListener() {
-    if (systemListenerRefs <= 0) {
-      return;
-    }
-    systemListenerRefs -= 1;
-    if (systemListenerRefs === 0) {
-      detachSystemMediaListener();
     }
   },
   incProvider() {
@@ -166,16 +108,12 @@ export const themeStore = {
     }
     providerCount -= 1;
     if (providerCount === 0) {
-      systemListenerRefs = 0;
-      detachSystemMediaListener();
       resetStoreDefaults();
       emit();
     }
   },
   /** Только для unit-тестов. */
   resetForTests() {
-    systemListenerRefs = 0;
-    detachSystemMediaListener();
     providerCount = 0;
     resetStoreDefaults();
     emit();

@@ -5,9 +5,9 @@ import { themeStore } from "../../context/theme";
 import { ThemeProvider, useTheme, type ThemeChoice } from "../theme-context";
 import { ThemeSelect } from "./theme-select";
 
-function PreferenceProbe({ onRead }: { onRead: (preference: ThemeChoice) => void }) {
-  const { preference } = useTheme();
-  onRead(preference);
+function ThemeProbe({ onRead }: { onRead: (theme: ThemeChoice) => void }) {
+  const { theme } = useTheme();
+  onRead(theme);
   return null;
 }
 
@@ -27,41 +27,37 @@ describe("ThemeSelect", () => {
     themeStore.resetForTests();
   });
 
-  it("updates store preference when provider is uncontrolled", () => {
-    let preference: ThemeChoice | undefined;
+  it("updates store theme when provider is uncontrolled", () => {
+    let theme: ThemeChoice | undefined;
     const container = document.createElement("div");
     const root = createRoot(container);
     act(() => {
       root.render(
         <ThemeProvider>
           <ThemeSelect label="Тема" />
-          <PreferenceProbe
-            onRead={(p) => {
-              preference = p;
+          <ThemeProbe
+            onRead={(next) => {
+              theme = next;
             }}
           />
         </ThemeProvider>,
       );
     });
     changeSelectTo(container, "gray");
-    expect(preference).toBe("gray");
-    expect(themeStore.getSnapshot().preference).toBe("gray");
+    expect(theme).toBe("gray");
+    expect(themeStore.getSnapshot().theme).toBe("gray");
     act(() => {
       root.unmount();
     });
   });
 
-  it("calls ThemeProvider onThemeChange via setTheme when controlled", () => {
+  it("calls onThemeChange when the select is controlled", () => {
     const onThemeChange = vi.fn();
     function ControlledTree() {
       const [theme, setTheme] = useState<ThemeChoice>("light");
-      const handleChange = (next: ThemeChoice) => {
-        onThemeChange(next);
-        setTheme(next);
-      };
       return (
-        <ThemeProvider theme={theme} onThemeChange={handleChange}>
-          <ThemeSelect label="Тема" />
+        <ThemeProvider theme={theme} onThemeChange={setTheme}>
+          <ThemeSelect theme={theme} onThemeChange={onThemeChange} label="Тема" />
         </ThemeProvider>
       );
     }
@@ -72,7 +68,7 @@ describe("ThemeSelect", () => {
     });
     changeSelectTo(container, "gray");
     expect(onThemeChange).toHaveBeenCalledWith("gray");
-    expect(themeStore.getSnapshot().preference).toBe("gray");
+    expect(themeStore.getSnapshot().theme).toBe("light");
     act(() => {
       root.unmount();
     });

@@ -3,8 +3,8 @@ import { createRoot } from "react-dom/client";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { themeStore } from "../../context/theme";
 import type { ThemeContextValue } from "../../context/theme";
-import { useTheme } from "../use-theme";
 import { ThemeProvider } from "../../ui/theme-context";
+import { useTheme } from "../use-theme";
 
 function Probe({ onRead }: { onRead: (ctx: ThemeContextValue) => void }) {
   const ctx = useTheme();
@@ -32,8 +32,6 @@ describe("useTheme", () => {
     });
     expect(snapshot?.theme).toBe("light");
     expect(snapshot?.colors.background).toBe("#ffffff");
-    expect(snapshot?.spacing.m).toBe("16px");
-    expect(snapshot?.sizes.m.controlMinHeight).toBe("40px");
     act(() => {
       root.unmount();
     });
@@ -59,87 +57,27 @@ describe("useTheme", () => {
       setTheme?.("dark");
     });
     expect(onThemeChange).toHaveBeenCalledWith("dark");
+    expect(themeStore.getSnapshot().theme).toBe("light");
     act(() => {
       root.unmount();
     });
   });
 
-  it("applies colors override to CSS vars and useTheme", () => {
-    let snapshot: ThemeContextValue | undefined;
+  it("sets data-dmc-theme from the store", () => {
     const container = document.createElement("div");
     const root = createRoot(container);
     act(() => {
       root.render(
-        <ThemeProvider colors={{ primary: "red" }}>
-          <Probe
-            onRead={(c) => {
-              snapshot = c;
-            }}
-          />
-        </ThemeProvider>,
-      );
-    });
-    const host = container.querySelector(".dmc-root") as HTMLElement;
-    expect(host.style.getPropertyValue("--dmc-color-primary")).toBe("red");
-    expect(snapshot?.colors.primary).toBe("red");
-    act(() => {
-      root.unmount();
-    });
-  });
-
-  it("exposes read-only spacing from CSS without override prop", () => {
-    let snapshot: ThemeContextValue | undefined;
-    const container = document.createElement("div");
-    const root = createRoot(container);
-    act(() => {
-      root.render(
-        <ThemeProvider>
-          <Probe
-            onRead={(c) => {
-              snapshot = c;
-            }}
-          />
-        </ThemeProvider>,
-      );
-    });
-    const host = container.querySelector(".dmc-root") as HTMLElement;
-    expect(host.style.getPropertyValue("--dmc-spacing")).toBe("");
-    expect(snapshot?.spacing.m).toBe("16px");
-    expect(snapshot?.spacing.xs).toBe("8px");
-    act(() => {
-      root.unmount();
-    });
-  });
-
-  it("resolves system preference to the OS color scheme", () => {
-    vi.stubGlobal("matchMedia", () => ({
-      matches: true,
-      media: "(prefers-color-scheme: dark)",
-      addEventListener: () => {},
-      removeEventListener: () => {},
-    }));
-
-    let snapshot: ThemeContextValue | undefined;
-    const container = document.createElement("div");
-    const root = createRoot(container);
-    act(() => {
-      root.render(
-        <ThemeProvider defaultTheme="system">
-          <Probe
-            onRead={(ctx) => {
-              snapshot = ctx;
-            }}
-          />
+        <ThemeProvider defaultTheme="dark">
+          <Probe onRead={() => {}} />
         </ThemeProvider>,
       );
     });
     const host = container.querySelector(".dmc-root") as HTMLElement;
     expect(host.getAttribute("data-dmc-theme")).toBe("dark");
-    expect(snapshot?.preference).toBe("system");
-    expect(snapshot?.theme).toBe("dark");
+    expect(host.style.getPropertyValue("--dmc-color-primary")).toBe("");
     act(() => {
       root.unmount();
     });
-    vi.unstubAllGlobals();
   });
 });

@@ -11,7 +11,6 @@ describe("themes from style.css", () => {
   const css = readFileSync(styleCssPath, "utf8");
 
   for (const { value: themeId } of THEME_OPTIONS) {
-    if (themeId === "system") continue;
     it(`${themeId} palette matches style.css block`, () => {
       const fromCss = parseThemeBlock(extractThemeBlock(css, themeId));
       const fromThemes = themes[themeId];
