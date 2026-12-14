@@ -177,4 +177,41 @@ describe("Input", () => {
     expect(onChange).not.toHaveBeenCalled();
     view.unmount();
   });
+
+  it("applies square class and zero field radius", () => {
+    const view = mount(<Input square label="Код" defaultValue="" />);
+    const root = view.container.querySelector(".dmc-input");
+    const field = view.container.querySelector(".dmc-input__field") as HTMLElement | null;
+    expect(root?.className).toContain("dmc-input--square");
+    expect(field?.style.borderRadius).toBe("0px");
+    view.unmount();
+  });
+
+  it("applies square to key shell for keypad panel and buttons", () => {
+    const view = mount(<Input type="key" square label="Код" defaultValue="" />);
+    const shell = view.container.querySelector(".dmc-input--key-shell");
+    expect(shell?.className).toContain("dmc-input--square");
+    focusInput(view.container);
+    expect(view.container.querySelector(".dmc-input__keypad")).not.toBeNull();
+    expect(view.container.querySelector(".dmc-input__keypad-btn")).not.toBeNull();
+    view.unmount();
+  });
+
+  it("default has no outline/filled/underlined modifiers", () => {
+    const view = mount(<Input label="Имя" defaultValue="" />);
+    const root = view.container.querySelector(".dmc-input");
+    expect(root?.className).not.toContain("dmc-input--outline");
+    expect(root?.className).not.toContain("dmc-input--filled");
+    expect(root?.className).not.toContain("dmc-input--underlined");
+    view.unmount();
+  });
+
+  it("applies outline/filled/underlined classes", () => {
+    const view = mount(<Input outline filled underlined label="Имя" defaultValue="" />);
+    const root = view.container.querySelector(".dmc-input");
+    expect(root?.className).toContain("dmc-input--outline");
+    expect(root?.className).toContain("dmc-input--filled");
+    expect(root?.className).toContain("dmc-input--underlined");
+    view.unmount();
+  });
 });

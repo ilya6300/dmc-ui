@@ -20,6 +20,7 @@ alwaysApply: true
 | `Button` | Кнопки |
 | `Toggle` | Переключатель |
 | `SideDrawer` | Боковая панель |
+| `Modal` | Центрированный диалог (маска, resize/drag, form-футер, `modal.*`) |
 | `Input` | Поле ввода |
 | `SoftList` | Таблица-список (header / body / row) |
 
@@ -140,6 +141,16 @@ Storybook: группа каталога — **`Design System`** (или `Compon
 - Въезд справа: `transform` + `transition`, без CSS keyframes в пакете для компонента.
 
 Уточнять до изменений: ширину, Escape, overlay, scroll lock, focus, адаптив, `prefers-reduced-motion`.
+
+## Modal
+
+Центрированный диалог (`src/shared/ui/modal/`).
+
+- Маска, Escape, scroll lock; портал в `document.body`.
+- `resize`: `false` | `true` | ребро | массив рёбер (`n`/`s`/`e`/`w`/`ne`/`nw`/`se`/`sw`), по умолчанию `false`.
+- `draggable`: перетаскивание за заголовок, по умолчанию `false`.
+- Футер формы: кнопки «Сохранить» / «Применить» / «Отменить» по `onSave` / `onApply` / `onCancel`.
+- Imperative: `modal.confirm` / `info` / `success` / `error` / `warning` / `destroy` через FeedbackHost.
 
 ## Toggle
 

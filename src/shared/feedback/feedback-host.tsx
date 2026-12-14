@@ -10,6 +10,7 @@ import {
 } from "../context/feedback";
 import { FeedbackStackContext } from "./internal/feedback-stack-context";
 import { Message } from "../ui/message/message";
+import { StaticModalHost } from "../ui/modal/static-modal-host";
 import { Notification } from "../ui/notification/notification";
 import {
   feedbackStackOffsetStyle,
@@ -123,6 +124,7 @@ export function FeedbackHost() {
           offsetStyle={feedbackStackOffsetStyle(placement, config.message)}
         />
       ))}
+      <StaticModalHost />
     </>
   );
 }

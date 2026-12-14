@@ -14,9 +14,9 @@ const COLORS: Array<InputColor | "default"> = [
 ];
 
 const VARIANTS: Array<{ key: string; label: string; props: Record<string, boolean> }> = [
-  { key: "standard", label: "standart", props: {} },
-  { key: "filled", label: "filled", props: { filled: true } },
+  { key: "default", label: "default", props: {} },
   { key: "outline", label: "outline", props: { outline: true } },
+  { key: "filled", label: "filled", props: { filled: true } },
   { key: "underlined", label: "underlined", props: { underlined: true } },
 ];
 
@@ -25,7 +25,8 @@ function VariantsTable({
   dense,
   disabled,
   type,
-}: Pick<InputProps, "size" | "dense" | "disabled" | "type">) {
+  square,
+}: Pick<InputProps, "size" | "dense" | "disabled" | "type" | "square">) {
   const { colors } = useTheme();
 
   const border = `1px solid ${colors.border}`;
@@ -69,6 +70,7 @@ function VariantsTable({
                     color={color === "default" ? undefined : color}
                     dense={dense}
                     disabled={disabled}
+                    square={square}
                     label="Label"
                     placeholder="Placeholder"
                     defaultValue=""
@@ -106,6 +108,8 @@ ${importBlock("Input", "Main")}
 
 **Состав:** опционально \`label\`, \`placeholder\`, \`type\` (\`text\` | \`number\` | \`key\`), \`color\` (\`primary\` | \`secondary\` | \`success\` | \`error\` | \`warning\`), \`size\` (\`xs\`–\`xl\`, по умолчанию \`m\`), \`value\` / \`defaultValue\`, \`onChange\`, \`disabled\`, \`readOnly\`, \`required\`, \`error\`, \`msg\`, \`hint\`, \`hideHint\`, \`hideMessage\`, \`leftSection\` / \`rightSection\`, \`before\` / \`after\`, флаги \`outline\` / \`filled\` / \`underlined\` / \`square\` / \`stackLabel\` / \`dense\`, \`style\`, \`inputStyle\`.
 
+По умолчанию (все флаги \`false\`) — без рамки и без фона. \`outline\` — рамка; \`filled\` — заливка фона; \`underlined\` — нижняя линия.
+
 Для \`number\` и \`key\`: по умолчанию \`min={0}\`; \`max\` опционален; \`step\` (по умолчанию 1) задаёт шаг стрелок/колеса. \`wheel\` включает изменение значения колесом мыши в фокусе. У \`key\` скрыты native-стрелки, клавиатура появляется при фокусе поверх разметки (\`position: absolute\`); нажатие вызывает \`onChange\` (в том числе в controlled-режиме).
 
 \`\`\`jsx
@@ -142,9 +146,18 @@ ${importBlock("Input", "Main")}
       description: "Сообщение об ошибке; видно при error.",
     },
     hint: { control: "text", description: "Подсказка под полем." },
-    outline: { control: "boolean" },
-    filled: { control: "boolean" },
-    underlined: { control: "boolean" },
+    outline: {
+      control: "boolean",
+      description: "Рамка поля. По умолчанию false — без рамки.",
+    },
+    filled: {
+      control: "boolean",
+      description: "Заливка фона. По умолчанию false — без фона.",
+    },
+    underlined: {
+      control: "boolean",
+      description: "Нижняя линия вместо полной рамки.",
+    },
     square: { control: "boolean" },
     stackLabel: { control: "boolean" },
     dense: { control: "boolean" },
@@ -183,6 +196,7 @@ export const VariantsMatrix: Story = {
     size: "m",
     dense: false,
     disabled: false,
+    square: false,
   },
   render: (args) => (
     <VariantsTable
@@ -190,6 +204,7 @@ export const VariantsMatrix: Story = {
       size={args.size}
       dense={args.dense}
       disabled={args.disabled}
+      square={args.square}
     />
   ),
 };

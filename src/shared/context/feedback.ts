@@ -9,6 +9,8 @@ import type {
   FeedbackConfigSnapshot,
   MessageConfig,
   MessagePlacement,
+  ModalStaticConfig,
+  ModalStaticType,
   NotificationConfig,
   NotificationPlacement,
 } from "../feedback/types";
@@ -16,7 +18,7 @@ import type { MessageInput } from "../ui/message/message";
 import type { NotificationInput } from "../ui/notification/notification";
 
 type Listener = () => void;
-export type FeedbackChannel = "notification" | "message";
+export type FeedbackChannel = "notification" | "message" | "modal";
 
 export type NotificationPushOptions = {
   placement?: NotificationPlacement;
@@ -40,13 +42,23 @@ export type StoredMessageItem = MessageInput & {
   _key?: string;
 };
 
+export type StoredModalItem = ModalStaticConfig & {
+  _modalId: number;
+  _key?: string;
+  _type: ModalStaticType;
+  _confirmLoading?: boolean;
+};
+
 const EMPTY_NOTIFICATIONS: readonly StoredNotificationItem[] = [];
 const EMPTY_MESSAGES: readonly StoredMessageItem[] = [];
+const EMPTY_MODALS: readonly StoredModalItem[] = [];
 
 let notificationList: StoredNotificationItem[] = [];
 let messageList: StoredMessageItem[] = [];
+let modalList: StoredModalItem[] = [];
 let messageIdx = 0;
 let hostReady = false;
+const modalKeyIndex = new Map<string, number>();
 
 let feedbackConfig: FeedbackConfigSnapshot = createDefaultFeedbackConfig();
 
@@ -114,6 +126,26 @@ function removeMessageById(messageId: number) {
   invokeOnClose(item);
   messageList = messageList.filter((entry) => entry._messageId !== messageId);
   emit("message");
+}
+
+function detachModalKey(item: StoredModalItem | undefined) {
+  if (!item?._key) {
+    return;
+  }
+  const mapped = modalKeyIndex.get(item._key);
+  if (mapped === item._modalId) {
+    modalKeyIndex.delete(item._key);
+  }
+}
+
+function removeModalById(modalId: number) {
+  const item = modalList.find((entry) => entry._modalId === modalId);
+  if (!item) {
+    return;
+  }
+  detachModalKey(item);
+  modalList = modalList.filter((entry) => entry._modalId !== modalId);
+  emit("modal");
 }
 
 function trimNotificationMaxCount() {
@@ -256,11 +288,65 @@ export const feedbackStore = {
   getMessageSnapshot(): readonly StoredMessageItem[] {
     return messageList;
   },
+  getModalSnapshot(): readonly StoredModalItem[] {
+    return modalList;
+  },
   setHostReady(ready: boolean) {
     hostReady = ready;
   },
   isHostReady() {
     return hostReady;
+  },
+  showModal(input: ModalStaticConfig & { type?: ModalStaticType }) {
+    warnMissingFeedbackHost("modal");
+    const key = input.key;
+    if (key) {
+      const existingId = modalKeyIndex.get(key);
+      if (existingId != null) {
+        removeModalById(existingId);
+      }
+    }
+    const item: StoredModalItem = {
+      ...input,
+      _modalId: nextId(),
+      _key: key,
+      _type: input.type ?? "open",
+      _confirmLoading: false,
+    };
+    if (key) {
+      modalKeyIndex.set(key, item._modalId);
+    }
+    modalList = [...modalList, item];
+    emit("modal");
+    return item._modalId;
+  },
+  updateModal(modalId: number, patch: Partial<ModalStaticConfig> & { _confirmLoading?: boolean }) {
+    const index = modalList.findIndex((entry) => entry._modalId === modalId);
+    if (index < 0) {
+      return;
+    }
+    const prev = modalList[index]!;
+    const next = { ...prev, ...patch, _modalId: prev._modalId, _key: prev._key, _type: prev._type };
+    modalList = [...modalList.slice(0, index), next, ...modalList.slice(index + 1)];
+    emit("modal");
+  },
+  removeModal(modalId: number) {
+    if (modalList.every((item) => item._modalId !== modalId)) {
+      return;
+    }
+    removeModalById(modalId);
+  },
+  destroyModal(key?: string) {
+    if (key == null) {
+      modalList = [];
+      modalKeyIndex.clear();
+      emit("modal");
+      return;
+    }
+    const id = modalKeyIndex.get(key);
+    if (id != null) {
+      removeModalById(id);
+    }
   },
   pushNotification(input: NotificationInput, options?: NotificationPushOptions) {
     warnMissingFeedbackHost("notification");
@@ -369,13 +455,16 @@ export const feedbackStore = {
   resetForTests() {
     notificationList = [];
     messageList = [];
+    modalList = [];
     messageIdx = 0;
     hostReady = false;
     notificationKeyIndex.clear();
     messageKeyIndex.clear();
+    modalKeyIndex.clear();
     feedbackConfig = createDefaultFeedbackConfig();
     emit("notification");
     emit("message");
+    emit("modal");
     emitConfig();
   },
 };
@@ -397,6 +486,16 @@ export function useFeedbackMessage() {
   );
   const getSnapshot = useCallback(() => feedbackStore.getMessageSnapshot(), []);
   const getServerSnapshot = useCallback(() => EMPTY_MESSAGES, []);
+  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+}
+
+export function useFeedbackModals() {
+  const subscribe = useCallback(
+    (listener: Listener) => feedbackStore.subscribe("modal", listener),
+    [],
+  );
+  const getSnapshot = useCallback(() => feedbackStore.getModalSnapshot(), []);
+  const getServerSnapshot = useCallback(() => EMPTY_MODALS, []);
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }
 

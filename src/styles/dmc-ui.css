@@ -6,4 +6,5 @@
 @import "../shared/ui/icon/icon.css";
 @import "../shared/ui/text/text.css";
 @import "../shared/ui/theme-select/theme-select.css";
+@import "../shared/ui/modal/modal.css";
 @import "./tokens.css";

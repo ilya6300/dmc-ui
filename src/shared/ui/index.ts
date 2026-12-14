@@ -9,6 +9,7 @@ export * from "./layout";
 export * from "./main";
 export * from "./markup-table";
 export * from "./message";
+export * from "./modal";
 export * from "./notification";
 export * from "./progress";
 export * from "./radio-btn";

@@ -85,3 +85,21 @@ export type FeedbackConfigSnapshot = {
   notification: Required<Pick<NotificationConfig, "placement">> & NotificationConfig;
   message: Required<Pick<MessageConfig, "placement" | "maxCount">> & MessageConfig;
 };
+
+export type ModalStaticType = "confirm" | "info" | "success" | "error" | "warning" | "open";
+
+export type ModalStaticConfig = {
+  title?: ReactNode;
+  content?: ReactNode;
+  onOk?: () => void | Promise<void>;
+  onCancel?: () => void;
+  okText?: string;
+  cancelText?: string;
+  width?: number | string;
+  /** Показать Cancel (для confirm — true по умолчанию). */
+  okCancel?: boolean;
+  maskClosable?: boolean;
+  keyboard?: boolean;
+  zIndex?: number;
+  key?: string;
+};

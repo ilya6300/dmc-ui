@@ -9,8 +9,8 @@ import {
   type ReactNode,
 } from "react";
 import { Sections, Unstyled } from "../../internal";
-import { resolveSize, type SizeName } from "../theme-context";
 import { cls, mergeStyle } from "../../lib";
+import { resolveSize, type SizeName } from "../theme-context";
 import "./input.css";
 
 /** Семантика пропа `type` → нативный `input.type`. */
@@ -22,12 +22,6 @@ export const INPUT_NATIVE_TYPE = {
 
 export type InputType = keyof typeof INPUT_NATIVE_TYPE;
 export type InputColor = "primary" | "secondary" | "success" | "error" | "warning";
-
-const WIDTH_BY_SEMANTIC_TYPE: Record<InputType, { minWidth: number; maxWidth: number }> = {
-  text: { minWidth: 132, maxWidth: 500 },
-  number: { minWidth: 80, maxWidth: 120 },
-  key: { minWidth: 80, maxWidth: 120 },
-};
 
 const KEYPAD_ROWS = [
   ["7", "8", "9"],
@@ -254,7 +248,6 @@ export function Input({
 
   const semanticType = resolveSemanticType(type);
   const nativeType = INPUT_NATIVE_TYPE[semanticType];
-  const widths = WIDTH_BY_SEMANTIC_TYPE[semanticType];
 
   const isControlled = value !== undefined;
   const [internalValue, setInternalValue] = useState<string | number>(defaultValue ?? "");
@@ -382,6 +375,7 @@ export function Input({
       )}
       noWrap
       noPadding
+      square={square}
       align="center"
       justify="start"
       bodyClass="dmc-input__control"
@@ -391,7 +385,11 @@ export function Input({
       rightSection={
         rightSection ? <span className="dmc-input__section">{rightSection}</span> : undefined
       }
-      style={{ padding: 0, borderRadius: "inherit", maxWidth: widths.maxWidth, gap: 0 }}
+      style={{
+        padding: 0,
+        gap: 0,
+        borderRadius: square ? 0 : "var(--dmc-input-radius)",
+      }}
     >
       <Unstyled
         as="input"
@@ -410,10 +408,6 @@ export function Input({
         aria-invalid={error || undefined}
         aria-describedby={ariaDescribedBy}
         style={mergeStyle(
-          {
-            minWidth: widths.minWidth,
-            maxWidth: widths.maxWidth,
-          },
           inputStyle,
         )}
         onChange={handleInputChange}
@@ -476,7 +470,7 @@ export function Input({
       pos="relative"
       className={rootClassName}
       data-dmc-size={resolvedSize}
-      style={mergeStyle({ maxWidth: widths.maxWidth }, semanticType === "key" ? undefined : style)}
+      style={mergeStyle(semanticType === "key" ? undefined : style)}
     >
       {body}
     </Unstyled>
@@ -517,7 +511,7 @@ export function Input({
     return (
       <div
         ref={keyShellRef}
-        className="dmc-input--key-shell"
+        className={cls("dmc-input--key-shell", square ? "dmc-input--square" : undefined)}
         data-dmc-size={resolvedSize}
         style={mergeStyle(style)}
       >
