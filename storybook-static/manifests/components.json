@@ -688,6 +688,13 @@
             },
             "required": false
           },
+          "animation_background": {
+            "defaultValue": {
+              "value": "2",
+              "computed": false
+            },
+            "required": false
+          },
           "usePortal": {
             "defaultValue": {
               "value": "true",
@@ -724,6 +731,36 @@
           "id": "design-system-sidedrawer--custom-width",
           "name": "Ширина (w)",
           "snippet": "const CustomWidth = () => (\r\n  <Main style={{ padding: 24, minHeight: 200 }}>\r\n    <SideDrawer open usePortal={false} w=\"360px\" title=\"Узкая панель\">\r\n      <div style={bodyStyle}>\r\n        <p style={muted}>Ширина задана через w=&quot;360px&quot;.</p>\r\n      </div>\r\n    </SideDrawer>\r\n  </Main>\r\n);"
+        },
+        {
+          "id": "design-system-sidedrawer--no-background-animation",
+          "name": "Фон 0 — без анимации",
+          "snippet": "const NoBackgroundAnimation = () => <DrawerDemo animation_background={0} />;"
+        },
+        {
+          "id": "design-system-sidedrawer--fade-background",
+          "name": "Фон 1 — Fade",
+          "snippet": "const FadeBackground = () => <DrawerDemo animation_background={1} />;"
+        },
+        {
+          "id": "design-system-sidedrawer--blur-fade-background",
+          "name": "Фон 2 — Blur + Fade",
+          "snippet": "const BlurFadeBackground = () => <DrawerDemo animation_background={2} />;"
+        },
+        {
+          "id": "design-system-sidedrawer--reveal-background",
+          "name": "Фон 3 — Radial Reveal",
+          "snippet": "const RevealBackground = () => <DrawerDemo animation_background={3} />;"
+        },
+        {
+          "id": "design-system-sidedrawer--gradient-background",
+          "name": "Фон 4 — Gradient",
+          "snippet": "const GradientBackground = () => <DrawerDemo animation_background={4} />;"
+        },
+        {
+          "id": "design-system-sidedrawer--spotlight-background",
+          "name": "Фон 5 — Spotlight",
+          "snippet": "const SpotlightBackground = () => <DrawerDemo animation_background={5} />;"
         }
       ],
       "import": "import { Main, SideDrawer, SideDrawerCloseButton } from '@dmc/ui';"
@@ -895,6 +932,6 @@
   },
   "meta": {
     "docgen": "react-docgen",
-    "durationMs": 435
+    "durationMs": 501
   }
 }

@@ -1,4 +1,4 @@
-import{j as e}from"./iframe-VUXb2C2J.js";import{u as c,M as d}from"./blocks-DlZq8MPY.js";import"./preload-helper-Dp1pzeXC.js";import"./index-Zl_89zWD.js";import"./index-C4Sft1B-.js";function r(n){const s={a:"a",code:"code",h1:"h1",h2:"h2",p:"p",pre:"pre",strong:"strong",...c(),...n.components};return e.jsxs(e.Fragment,{children:[e.jsx(d,{title:"Design System/Введение"}),`
+import{j as e}from"./iframe-r1BZ0RGm.js";import{u as c,M as d}from"./blocks-C3rmKmr1.js";import"./preload-helper-Dp1pzeXC.js";import"./index-D1C5kMBb.js";import"./index-X_rHwyxM.js";function r(n){const s={a:"a",code:"code",h1:"h1",h2:"h2",p:"p",pre:"pre",strong:"strong",...c(),...n.components};return e.jsxs(e.Fragment,{children:[e.jsx(d,{title:"Design System/Введение"}),`
 `,e.jsx(s.h1,{id:"дизайн-система-dmc",children:"Дизайн-система DMC"}),`
 `,e.jsxs(s.p,{children:["Библиотека ",e.jsx(s.code,{children:"@dmc/ui"}),": импорт компонентов и ",e.jsx(s.strong,{children:"обязательное"})," подключение стилей ",e.jsx(s.code,{children:"@dmc/ui/styles.css"})," в entry приложения."]}),`
 `,e.jsx(s.h2,{id:"быстрый-старт",children:"Быстрый старт"}),`

@@ -620,13 +620,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">15 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">15/15 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/15 without API description</a><span class="filter-pill ok" aria-disabled="true">57 stories ok</span><a class="filter-pill ok" data-k="docs" href="#filter-docs">2 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">15 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">15/15 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/15 without API description</a><span class="filter-pill ok" aria-disabled="true">63 stories ok</span><a class="filter-pill ok" data-k="docs" href="#filter-docs">2 docs ok</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note info" style="margin-bottom: 16px;">
-            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>0.4s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
+            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>0.5s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
             <pre><code>typescript: {
   reactDocgen: 'react-docgen-typescript',
 }</code></pre>
@@ -2214,9 +2214,9 @@ placeholder?: any = &quot;Выберите значение&quot;</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> SideDrawer</h2>
       <div class="badges">
-        <label for="c-11-design-system-sidedrawer-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-11-design-system-sidedrawer-props" class="badge ok as-toggle">4 prop types</label>
         <label for="c-11-design-system-sidedrawer-info" class="badge info as-toggle">1 info</label>
-        <label for="c-11-design-system-sidedrawer-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-11-design-system-sidedrawer-stories" class="badge ok as-toggle">10 stories</label>
         
         
       </div>
@@ -2250,11 +2250,13 @@ placeholder?: any = &quot;Выберите значение&quot;</code></pre>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-docgen)</small></span>
-              <span class="badge ok">3 prop types</span>
+              <span class="badge ok">4 prop types</span>
             </div>
             <pre><code>Component: src\lib\components\SideDrawer.jsx::SideDrawer</code></pre>
             <pre><code>Props:</code></pre>
-            <pre><code>closeOnBackdrop?: any = true
+            <pre><code>animation_background?: any = 2
+
+closeOnBackdrop?: any = true
 
 open?: any = true
 
@@ -2326,6 +2328,66 @@ usePortal?: any = true</code></pre>
     &lt;/SideDrawer&gt;
   &lt;/Main&gt;
 );</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Фон 0 — без анимации</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const NoBackgroundAnimation = () =&gt; &lt;DrawerDemo animation_background={0} /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Фон 1 — Fade</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const FadeBackground = () =&gt; &lt;DrawerDemo animation_background={1} /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Фон 2 — Blur + Fade</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const BlurFadeBackground = () =&gt; &lt;DrawerDemo animation_background={2} /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Фон 3 — Radial Reveal</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const RevealBackground = () =&gt; &lt;DrawerDemo animation_background={3} /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Фон 4 — Gradient</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const GradientBackground = () =&gt; &lt;DrawerDemo animation_background={4} /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Фон 5 — Spotlight</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const SpotlightBackground = () =&gt; &lt;DrawerDemo animation_background={5} /&gt;;</code></pre>
               
             </div>
         </div>
