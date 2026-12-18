@@ -620,13 +620,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">11 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">11/11 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">2/11 without API description</a><span class="filter-pill ok" aria-disabled="true">35 stories ok</span><a class="filter-pill ok" data-k="docs" href="#filter-docs">2 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">15 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">15/15 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/15 without API description</a><span class="filter-pill ok" aria-disabled="true">63 stories ok</span><a class="filter-pill ok" data-k="docs" href="#filter-docs">2 docs ok</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note info" style="margin-bottom: 16px;">
-            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>0.9s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
+            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>0.5s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
             <pre><code>typescript: {
   reactDocgen: 'react-docgen-typescript',
 }</code></pre>
@@ -689,7 +689,7 @@
               <span class="ex-name">Prop types <small>(react-docgen)</small></span>
               <span class="badge ok">1 prop type</span>
             </div>
-            <pre><code>Component: src\lib\components\cc-v4\Box.jsx::Box</code></pre>
+            <pre><code>Component: src\lib\components\Box.jsx::Box</code></pre>
             <pre><code>Props:</code></pre>
             <pre><code>shadow?: any = 12</code></pre>
           </div>
@@ -763,6 +763,160 @@
   </div>
 </article>
 <article
+  id="design-system-button"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Button">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Button</h2>
+      <div class="badges">
+        <label for="c-1-design-system-button-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-1-design-system-button-info" class="badge info as-toggle">1 info</label>
+        <label for="c-1-design-system-button-stories" class="badge ok as-toggle">5 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/stories/Button.stories.jsx">design-system-button · ./src/stories/Button.stories.jsx</div>
+    
+    
+    <div class="kv"><span class="chip">type: {import(&#39;@storybook/react-vite&#39;).Meta}</span></div>
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-1-design-system-button-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-1-design-system-button-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-1-design-system-button-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-docgen)</small></span>
+              <span class="badge ok">3 prop types</span>
+            </div>
+            <pre><code>Component: src\lib\components\Button.jsx::Button</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>disabled?: any = false
+
+type?: any = &quot;button&quot;
+
+variant?: any = &quot;primary&quot;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Button, Main } from '@dmc/ui';
+import { fn } from 'storybook/test';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Сгенерировать</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; &lt;Button variant=&quot;primary&quot; onClick={fn()}&gt;Сгенерировать&lt;/Button&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Минимальный</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Minimal = () =&gt; &lt;Button variant=&quot;primary&quot; onClick={fn()}&gt;OK&lt;/Button&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Варианты</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Variants = () =&gt; (
+  &lt;div style={{ display: &quot;flex&quot;, flexWrap: &quot;wrap&quot;, gap: 12, alignItems: &quot;center&quot; }}&gt;
+    &lt;Button variant=&quot;primary&quot; onClick={logClick}&gt;
+      Primary
+    &lt;/Button&gt;
+    &lt;Button variant=&quot;error&quot; onClick={logClick}&gt;
+      Error
+    &lt;/Button&gt;
+    &lt;Button variant=&quot;outline&quot; onClick={logClick}&gt;
+      Outline
+    &lt;/Button&gt;
+    &lt;Button variant=&quot;green&quot; onClick={logClick}&gt;
+      Green
+    &lt;/Button&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Размеры</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const SizeScale = () =&gt; (
+  &lt;div style={{ display: &quot;flex&quot;, flexDirection: &quot;column&quot;, gap: 12, alignItems: &quot;flex-start&quot; }}&gt;
+    {SIZE_KEYS.map((size) =&gt; (
+      &lt;Button key={size} size={size} variant=&quot;primary&quot; onClick={logClick}&gt;
+        Кнопка {size}
+      &lt;/Button&gt;
+    ))}
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Disabled</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Disabled = () =&gt; &lt;Button variant=&quot;primary&quot; onClick={fn()} disabled&gt;Недоступно&lt;/Button&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="design-system-container"
   class="card 
   no-error
@@ -777,9 +931,9 @@
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Container</h2>
       <div class="badges">
-        <label for="c-1-design-system-container-props" class="badge ok as-toggle">4 prop types</label>
-        <label for="c-1-design-system-container-info" class="badge info as-toggle">1 info</label>
-        <label for="c-1-design-system-container-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-2-design-system-container-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-2-design-system-container-info" class="badge info as-toggle">1 info</label>
+        <label for="c-2-design-system-container-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -792,11 +946,11 @@
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-1-design-system-container-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-1-design-system-container-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-2-design-system-container-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-2-design-system-container-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-1-design-system-container-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-2-design-system-container-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -815,7 +969,7 @@
               <span class="ex-name">Prop types <small>(react-docgen)</small></span>
               <span class="badge ok">4 prop types</span>
             </div>
-            <pre><code>Component: src\lib\components\cc-v4\Container.jsx::Container</code></pre>
+            <pre><code>Component: src\lib\components\Container.jsx::Container</code></pre>
             <pre><code>Props:</code></pre>
             <pre><code>align?: any = &quot;stretch&quot;
 
@@ -900,6 +1054,261 @@ justify?: any = &quot;start&quot;</code></pre>
   </div>
 </article>
 <article
+  id="design-system-containerbordertitle"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  missing-api
+  no-doc-error"
+  role="listitem"
+  aria-label="ContainerBorderTitle">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> ContainerBorderTitle</h2>
+      <div class="badges">
+        <span class="badge">no API description</span>
+        <label for="c-3-design-system-containerbordertitle-info" class="badge info as-toggle">1 info</label>
+        <label for="c-3-design-system-containerbordertitle-stories" class="badge ok as-toggle">4 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/stories/ContainerBorderTitle.stories.jsx">design-system-containerbordertitle · ./src/stories/ContainerBorderTitle.stories.jsx</div>
+    
+    
+    <div class="kv"><span class="chip">type: {import(&#39;@storybook/react-vite&#39;).Meta}</span></div>
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-3-design-system-containerbordertitle-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-3-design-system-containerbordertitle-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { ContainerBorderTitle, Main, ThemeProvider } from '@dmc/ui';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">С заголовком</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; &lt;ContainerBorderTitle size=&quot;m&quot; title=&quot;Основные настройки&quot;&gt;
+    &lt;ThemedText&gt;Содержимое контейнера с заголовком поверх верхней границы.&lt;/ThemedText&gt;
+&lt;/ContainerBorderTitle&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Минимальный (без title)</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Minimal = () =&gt; (
+  &lt;ContainerBorderTitle&gt;
+    &lt;ThemedText secondary&gt;Контейнер без заголовка — верхняя граница сплошная.&lt;/ThemedText&gt;
+  &lt;/ContainerBorderTitle&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Размеры</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const SizeScale = () =&gt; (
+  &lt;div style={{ display: &quot;flex&quot;, flexDirection: &quot;column&quot;, gap: 20 }}&gt;
+    {SIZE_KEYS.map((size) =&gt; (
+      &lt;ContainerBorderTitle key={size} size={size} title={`Размер ${size}`}&gt;
+        &lt;ThemedText&gt;Контент для size=&quot;{size}&quot;.&lt;/ThemedText&gt;
+      &lt;/ContainerBorderTitle&gt;
+    ))}
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Темы</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Themes = () =&gt; (
+  &lt;div style={{ display: &quot;flex&quot;, flexDirection: &quot;column&quot;, gap: 20 }}&gt;
+    {[&quot;light&quot;, &quot;dark&quot;, &quot;gray&quot;].map((themeName) =&gt; (
+      &lt;ThemeProvider key={themeName} theme={themeName}&gt;
+        &lt;Main style={{ padding: 20, borderRadius: 8 }}&gt;
+          &lt;ContainerBorderTitle title={`Тема: ${themeName}`}&gt;
+            &lt;ThemedText&gt;
+              Фон заголовка и цвета границ адаптируются под тему {themeName}.
+            &lt;/ThemedText&gt;
+          &lt;/ContainerBorderTitle&gt;
+        &lt;/Main&gt;
+      &lt;/ThemeProvider&gt;
+    ))}
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="design-system-header"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Header">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Header</h2>
+      <div class="badges">
+        <label for="c-4-design-system-header-props" class="badge ok as-toggle">7 prop types</label>
+        <label for="c-4-design-system-header-info" class="badge info as-toggle">1 info</label>
+        <label for="c-4-design-system-header-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/stories/Header.stories.jsx">design-system-header · ./src/stories/Header.stories.jsx</div>
+    
+    
+    <div class="kv"><span class="chip">type: {import(&#39;@storybook/react-vite&#39;).Meta}</span></div>
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-4-design-system-header-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-4-design-system-header-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-4-design-system-header-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-docgen)</small></span>
+              <span class="badge ok">7 prop types</span>
+            </div>
+            <pre><code>Component: src\lib\components\Header.jsx::Header</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>closeOnItemClick?: any = true
+
+collapseLabel?: any = &quot;Свернуть меню&quot;
+
+defaultCollapsed?: any = false
+
+expandLabel?: any = &quot;Развернуть меню&quot;
+
+menuCloseLabel?: any = &quot;Закрыть меню&quot;
+
+menuOpenLabel?: any = &quot;Открыть меню&quot;
+
+storageKey?: any = &quot;dmc-ui-header-collapsed&quot;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Box, Header, Layout } from '@dmc/ui';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">В составе Layout</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; {
+  const [activeKey, setActiveKey] = useState(&quot;section-1&quot;);
+  const items = [
+    { key: &quot;section-1&quot;, label: &quot;Раздел 1&quot;, active: activeKey === &quot;section-1&quot;, onClick: () =&gt; setActiveKey(&quot;section-1&quot;) },
+    { key: &quot;section-2&quot;, label: &quot;Раздел 2&quot;, active: activeKey === &quot;section-2&quot;, onClick: () =&gt; setActiveKey(&quot;section-2&quot;) },
+    { key: &quot;section-3&quot;, label: &quot;Раздел 3&quot;, active: activeKey === &quot;section-3&quot;, onClick: () =&gt; setActiveKey(&quot;section-3&quot;) },
+  ];
+
+  return (
+    &lt;Layout
+      header={
+        &lt;Header
+          title=&quot;DMC&quot;
+          subtitle=&quot;личный кабинет&quot;
+          items={items}
+          footer={&lt;div style={{ opacity: 0.8 }}&gt;Пользователь&lt;/div&gt;}
+        /&gt;
+      }
+    &gt;
+      &lt;Box title=&quot;Контент (Outlet)&quot;&gt;
+        Выбранный раздел: &lt;strong&gt;{activeKey}&lt;/strong&gt;
+      &lt;/Box&gt;
+    &lt;/Layout&gt;
+  );
+};</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="design-system-icon"
   class="card 
   no-error
@@ -914,9 +1323,9 @@ justify?: any = &quot;start&quot;</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Icon</h2>
       <div class="badges">
-        <label for="c-2-design-system-icon-props" class="badge ok as-toggle">1 prop type</label>
-        <label for="c-2-design-system-icon-info" class="badge info as-toggle">1 info</label>
-        <label for="c-2-design-system-icon-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-5-design-system-icon-props" class="badge ok as-toggle">1 prop type</label>
+        <label for="c-5-design-system-icon-info" class="badge info as-toggle">1 info</label>
+        <label for="c-5-design-system-icon-stories" class="badge ok as-toggle">5 stories</label>
         
         
       </div>
@@ -929,11 +1338,11 @@ justify?: any = &quot;start&quot;</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-2-design-system-icon-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-2-design-system-icon-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-5-design-system-icon-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-5-design-system-icon-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-2-design-system-icon-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-5-design-system-icon-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -952,7 +1361,7 @@ justify?: any = &quot;start&quot;</code></pre>
               <span class="ex-name">Prop types <small>(react-docgen)</small></span>
               <span class="badge ok">1 prop type</span>
             </div>
-            <pre><code>Component: src\lib\components\cc-v4\Icon.jsx::Icon</code></pre>
+            <pre><code>Component: src\lib\components\Icon.jsx::Icon</code></pre>
             <pre><code>Props:</code></pre>
             <pre><code>alt?: any = &quot;&quot;</code></pre>
           </div>
@@ -966,7 +1375,7 @@ justify?: any = &quot;start&quot;</code></pre>
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { Icon, Main, ThemeToggle } from '@dmc/ui';</code></pre>
+                <pre><code>import { Icon, Main, ThemeSelect } from '@dmc/ui';</code></pre>
               </div>
           
           
@@ -977,15 +1386,13 @@ justify?: any = &quot;start&quot;</code></pre>
               </div>
               
               
-              <pre><code>const ImagePair = () =&gt; (
-  &lt;Icon
+              <pre><code>const ImagePair = () =&gt; &lt;Icon
+    size=&quot;m&quot;
     src=&quot;https://placehold.co/32x32/2196f3/ffffff?text=L&quot;
     darkSrc=&quot;https://placehold.co/32x32/2196f3/121212?text=D&quot;
     alt=&quot;Демо&quot;
     width={32}
-    height={32}
-  /&gt;
-);</code></pre>
+    height={32} /&gt;;</code></pre>
               
             </div>
             <div class="note ok">
@@ -995,14 +1402,12 @@ justify?: any = &quot;start&quot;</code></pre>
               </div>
               
               
-              <pre><code>const ImageFallback = () =&gt; (
-  &lt;Icon
+              <pre><code>const ImageFallback = () =&gt; &lt;Icon
+    size=&quot;m&quot;
     src=&quot;https://placehold.co/32x32/2196f3/ffffff?text=1&quot;
     alt=&quot;Одна картинка&quot;
     width={32}
-    height={32}
-  /&gt;
-);</code></pre>
+    height={32} /&gt;;</code></pre>
               
             </div>
             <div class="note ok">
@@ -1012,13 +1417,13 @@ justify?: any = &quot;start&quot;</code></pre>
               </div>
               
               
-              <pre><code>const ComponentPair = () =&gt; (
-  &lt;Icon
+              <pre><code>const ComponentPair = () =&gt; &lt;Icon
+    size=&quot;m&quot;
+    style={{ color: &quot;#2196f3&quot; }}
     component={SunIcon}
     darkComponent={MoonIcon}
-    style={{ color: &quot;#2196f3&quot; }}
-  /&gt;
-);</code></pre>
+    width={undefined}
+    height={undefined} /&gt;;</code></pre>
               
             </div>
             <div class="note ok">
@@ -1028,13 +1433,27 @@ justify?: any = &quot;start&quot;</code></pre>
               </div>
               
               
-              <pre><code>const Minimal = () =&gt; (
-  &lt;Icon
-    src=&quot;https://placehold.co/24x24/000000/ffffff?text=i&quot;
-    alt=&quot;&quot;
-    width={24}
-    height={24}
-  /&gt;
+              <pre><code>const Minimal = () =&gt; &lt;Icon size=&quot;m&quot; src=&quot;https://placehold.co/48x48/2196f3/ffffff?text=i&quot; alt=&quot;Демо&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Размеры</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const SizeScale = () =&gt; (
+  &lt;div style={{ display: &quot;flex&quot;, alignItems: &quot;center&quot;, gap: 12 }}&gt;
+    {SIZE_KEYS.map((size) =&gt; (
+      &lt;Icon
+        key={size}
+        size={size}
+        component={SunIcon}
+        style={{ color: &quot;#2196f3&quot; }}
+      /&gt;
+    ))}
+  &lt;/div&gt;
 );</code></pre>
               
             </div>
@@ -1058,9 +1477,9 @@ justify?: any = &quot;start&quot;</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Input</h2>
       <div class="badges">
-        <label for="c-3-design-system-input-props" class="badge ok as-toggle">5 prop types</label>
-        <label for="c-3-design-system-input-info" class="badge info as-toggle">1 info</label>
-        <label for="c-3-design-system-input-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-6-design-system-input-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-6-design-system-input-info" class="badge info as-toggle">1 info</label>
+        <label for="c-6-design-system-input-stories" class="badge ok as-toggle">6 stories</label>
         
         
       </div>
@@ -1073,11 +1492,11 @@ justify?: any = &quot;start&quot;</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-3-design-system-input-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-3-design-system-input-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-6-design-system-input-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-6-design-system-input-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-3-design-system-input-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-6-design-system-input-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1096,7 +1515,7 @@ justify?: any = &quot;start&quot;</code></pre>
               <span class="ex-name">Prop types <small>(react-docgen)</small></span>
               <span class="badge ok">5 prop types</span>
             </div>
-            <pre><code>Component: src\lib\components\cc-v4\Input.jsx::Input</code></pre>
+            <pre><code>Component: src\lib\components\Input.jsx::Input</code></pre>
             <pre><code>Props:</code></pre>
             <pre><code>disabled?: any = false
 
@@ -1129,7 +1548,7 @@ type?: any = &quot;text&quot;</code></pre>
               </div>
               
               
-              <pre><code>const TextWithLabel = () =&gt; &lt;Input type=&quot;text&quot; label=&quot;Название&quot; placeholder=&quot;...&quot; defaultValue=&quot;&quot; /&gt;;</code></pre>
+              <pre><code>const TextWithLabel = () =&gt; &lt;Input size=&quot;m&quot; type=&quot;text&quot; label=&quot;Название&quot; placeholder=&quot;...&quot; defaultValue=&quot;&quot; /&gt;;</code></pre>
               
             </div>
             <div class="note ok">
@@ -1139,7 +1558,7 @@ type?: any = &quot;text&quot;</code></pre>
               </div>
               
               
-              <pre><code>const NumberField = () =&gt; &lt;Input type=&quot;number&quot; label=&quot;Количество&quot; placeholder=&quot;0&quot; defaultValue=&quot;&quot; /&gt;;</code></pre>
+              <pre><code>const NumberField = () =&gt; &lt;Input size=&quot;m&quot; type=&quot;number&quot; label=&quot;Количество&quot; placeholder=&quot;0&quot; defaultValue=&quot;&quot; /&gt;;</code></pre>
               
             </div>
             <div class="note ok">
@@ -1149,7 +1568,7 @@ type?: any = &quot;text&quot;</code></pre>
               </div>
               
               
-              <pre><code>const KeyWithKeypad = () =&gt; &lt;Input type=&quot;key&quot; label=&quot;Версия&quot; placeholder=&quot;...&quot; defaultValue=&quot;&quot; /&gt;;</code></pre>
+              <pre><code>const KeyWithKeypad = () =&gt; &lt;Input size=&quot;m&quot; type=&quot;key&quot; label=&quot;Версия&quot; placeholder=&quot;...&quot; defaultValue=&quot;&quot; /&gt;;</code></pre>
               
             </div>
             <div class="note ok">
@@ -1159,7 +1578,23 @@ type?: any = &quot;text&quot;</code></pre>
               </div>
               
               
-              <pre><code>const Minimal = () =&gt; &lt;Input placeholder=&quot;...&quot; /&gt;;</code></pre>
+              <pre><code>const Minimal = () =&gt; &lt;Input size=&quot;m&quot; placeholder=&quot;...&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Размеры</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const SizeScale = () =&gt; (
+  &lt;div style={{ display: &quot;flex&quot;, flexDirection: &quot;column&quot;, gap: 16 }}&gt;
+    {SIZE_KEYS.map((size) =&gt; (
+      &lt;Input key={size} size={size} label={`size=${size}`} placeholder=&quot;...&quot; /&gt;
+    ))}
+  &lt;/div&gt;
+);</code></pre>
               
             </div>
             <div class="note ok">
@@ -1170,6 +1605,7 @@ type?: any = &quot;text&quot;</code></pre>
               
               
               <pre><code>const WithValidationError = () =&gt; &lt;Input
+    size=&quot;m&quot;
     type=&quot;text&quot;
     label=&quot;Email&quot;
     placeholder=&quot;user@example.com&quot;
@@ -1198,9 +1634,9 @@ type?: any = &quot;text&quot;</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Layout</h2>
       <div class="badges">
-        <label for="c-4-design-system-layout-props" class="badge ok as-toggle">1 prop type</label>
-        <label for="c-4-design-system-layout-info" class="badge info as-toggle">1 info</label>
-        <label for="c-4-design-system-layout-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-7-design-system-layout-props" class="badge ok as-toggle">1 prop type</label>
+        <label for="c-7-design-system-layout-info" class="badge info as-toggle">1 info</label>
+        <label for="c-7-design-system-layout-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -1213,11 +1649,11 @@ type?: any = &quot;text&quot;</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-4-design-system-layout-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-4-design-system-layout-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-7-design-system-layout-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-7-design-system-layout-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-4-design-system-layout-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-7-design-system-layout-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1236,7 +1672,7 @@ type?: any = &quot;text&quot;</code></pre>
               <span class="ex-name">Prop types <small>(react-docgen)</small></span>
               <span class="badge ok">1 prop type</span>
             </div>
-            <pre><code>Component: src\lib\components\cc-v4\Layout.jsx::Layout</code></pre>
+            <pre><code>Component: src\lib\components\Layout.jsx::Layout</code></pre>
             <pre><code>Props:</code></pre>
             <pre><code>animate?: any = false</code></pre>
           </div>
@@ -1250,7 +1686,7 @@ type?: any = &quot;text&quot;</code></pre>
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { Box, Layout, Main } from '@dmc/ui';</code></pre>
+                <pre><code>import { Box, Header, Layout, Main } from '@dmc/ui';</code></pre>
               </div>
           
           
@@ -1286,6 +1722,30 @@ type?: any = &quot;text&quot;</code></pre>
 );</code></pre>
               
             </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">С Header и Outlet</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const WithHeaderAndOutlet = () =&gt; (
+  &lt;Layout
+    header={
+      &lt;Header
+        title=&quot;DMC&quot;
+        subtitle=&quot;личный кабинет&quot;
+        items={[
+          { key: &quot;home&quot;, label: &quot;Главная&quot;, active: true },
+          { key: &quot;settings&quot;, label: &quot;Настройки&quot; },
+        ]}
+      /&gt;
+    }
+    outlet={&lt;Box title=&quot;Outlet&quot;&gt;Основное содержимое страницы&lt;/Box&gt;}
+  /&gt;
+);</code></pre>
+              
+            </div>
         </div>
     
     
@@ -1307,8 +1767,8 @@ type?: any = &quot;text&quot;</code></pre>
       <h2><span class="status-dot dot-ok"></span> Main</h2>
       <div class="badges">
         <span class="badge">no API description</span>
-        <label for="c-5-design-system-main-info" class="badge info as-toggle">1 info</label>
-        <label for="c-5-design-system-main-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-8-design-system-main-info" class="badge info as-toggle">1 info</label>
+        <label for="c-8-design-system-main-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -1321,8 +1781,8 @@ type?: any = &quot;text&quot;</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-5-design-system-main-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-5-design-system-main-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-8-design-system-main-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-8-design-system-main-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -1404,8 +1864,8 @@ type?: any = &quot;text&quot;</code></pre>
       <h2><span class="status-dot dot-ok"></span> RadioBtn</h2>
       <div class="badges">
         <span class="badge">no API description</span>
-        <label for="c-6-design-system-radiobtn-info" class="badge info as-toggle">1 info</label>
-        <label for="c-6-design-system-radiobtn-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-9-design-system-radiobtn-info" class="badge info as-toggle">1 info</label>
+        <label for="c-9-design-system-radiobtn-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -1418,8 +1878,8 @@ type?: any = &quot;text&quot;</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-6-design-system-radiobtn-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-6-design-system-radiobtn-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-9-design-system-radiobtn-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-9-design-system-radiobtn-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -1444,7 +1904,7 @@ type?: any = &quot;text&quot;</code></pre>
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { Main, RadioBtn, ThemeProvider } from '@dmc/ui';</code></pre>
+                <pre><code>import { Main, RadioBtn } from '@dmc/ui';</code></pre>
               </div>
           
           
@@ -1455,7 +1915,7 @@ type?: any = &quot;text&quot;</code></pre>
               </div>
               
               
-              <pre><code>const Comparison = () =&gt; &lt;ComparisonDemo /&gt;;</code></pre>
+              <pre><code>const Comparison = () =&gt; &lt;ComparisonDemo size=&quot;m&quot; /&gt;;</code></pre>
               
             </div>
             <div class="note ok">
@@ -1466,10 +1926,272 @@ type?: any = &quot;text&quot;</code></pre>
               
               
               <pre><code>const Minimal = () =&gt; &lt;RadioBtn
+    size=&quot;m&quot;
     items={[
       { name: &quot;A&quot;, active: true, action: () =&gt; {} },
       { name: &quot;B&quot;, active: false, action: () =&gt; {} },
     ]} /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Размеры</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const SizeScale = () =&gt; (
+  &lt;div style={{ display: &quot;flex&quot;, flexDirection: &quot;column&quot;, gap: 16 }}&gt;
+    {SIZE_KEYS.map((size) =&gt; (
+      &lt;RadioBtn
+        key={size}
+        size={size}
+        items={[
+          { name: `${size}-1`, active: true, action: () =&gt; {} },
+          { name: `${size}-2`, active: false, action: () =&gt; {} },
+        ]}
+      /&gt;
+    ))}
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="design-system-select"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Select">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Select</h2>
+      <div class="badges">
+        <label for="c-10-design-system-select-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-10-design-system-select-info" class="badge info as-toggle">1 info</label>
+        <label for="c-10-design-system-select-stories" class="badge ok as-toggle">6 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/stories/Select.stories.jsx">design-system-select · ./src/stories/Select.stories.jsx</div>
+    
+    
+    <div class="kv"><span class="chip">type: {import(&#39;@storybook/react-vite&#39;).Meta}</span></div>
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-10-design-system-select-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-10-design-system-select-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-10-design-system-select-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-docgen)</small></span>
+              <span class="badge ok">5 prop types</span>
+            </div>
+            <pre><code>Component: src\lib\components\Select.jsx::Select</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>disabled?: any = false
+
+emptyText?: any = &quot;Нет вариантов&quot;
+
+error?: any = false
+
+options?: any = []
+
+placeholder?: any = &quot;Выберите значение&quot;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Main, Select, ThemeProvider } from '@dmc/ui';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Основной (controlled)</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; {
+    const [val, setVal] = useState(&quot;in_progress&quot;);
+
+    return (
+        &lt;div style={{ maxWidth: 320 }}&gt;
+            &lt;Select
+                size=&quot;m&quot;
+                placeholder=&quot;Выберите статус&quot;
+                options={[
+                  { value: &quot;new&quot;, label: &quot;Новый&quot;, color: &quot;#2196f3&quot;, badge: &quot;NEW&quot; },
+                  { value: &quot;in_progress&quot;, label: &quot;В работе&quot;, color: &quot;#f59e0b&quot;, badge: &quot;SLA 2ч&quot; },
+                  { value: &quot;done&quot;, label: &quot;Завершён&quot;, color: &quot;#22c55e&quot; },
+                  { value: &quot;archived&quot;, label: &quot;Архив&quot;, color: &quot;#94a3b8&quot;, badge: &quot;OLD&quot;, disabled: true },
+                ]}
+                label=&quot;Статус обращения&quot;
+                value={val}
+                onChange={(nextValue) =&gt; setVal(nextValue)} /&gt;
+        &lt;/div&gt;
+    );
+};</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Минимальный</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Minimal = () =&gt; &lt;div style={{ maxWidth: 260 }}&gt;
+    &lt;Select
+        size=&quot;m&quot;
+        placeholder=&quot;Выберите вариант&quot;
+        options={[&quot;Вариант 1&quot;, &quot;Вариант 2&quot;, &quot;Вариант 3&quot;]} /&gt;
+&lt;/div&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Цветные маркеры и бейджи</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const ColorfulOptions = () =&gt; (
+  &lt;div style={{ maxWidth: 340 }}&gt;
+    &lt;Select
+      label=&quot;Приоритет&quot;
+      defaultValue=&quot;high&quot;
+      options={[
+        { value: &quot;critical&quot;, label: &quot;Критичный&quot;, color: &quot;#ef4444&quot;, badge: &quot;P1&quot; },
+        { value: &quot;high&quot;, label: &quot;Высокий&quot;, color: &quot;#f59e0b&quot;, badge: &quot;P2&quot; },
+        { value: &quot;normal&quot;, label: &quot;Обычный&quot;, color: &quot;#2196f3&quot;, badge: &quot;P3&quot; },
+        { value: &quot;low&quot;, label: &quot;Низкий&quot;, color: &quot;#22c55e&quot; },
+        { value: &quot;frozen&quot;, label: &quot;Заморожен&quot;, color: &quot;#94a3b8&quot;, badge: &quot;LOCK&quot;, disabled: true },
+      ]}
+    /&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Состояния</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const States = () =&gt; (
+  &lt;div style={{ display: &quot;grid&quot;, gridTemplateColumns: &quot;repeat(auto-fit, minmax(220px, 1fr))&quot;, gap: 20 }}&gt;
+    &lt;Select
+      label=&quot;Ошибка валидации&quot;
+      options={STATUS_OPTIONS}
+      placeholder=&quot;Выберите статус&quot;
+      error
+      msg=&quot;Обязательное поле&quot;
+    /&gt;
+    &lt;Select
+      label=&quot;Недоступно (disabled)&quot;
+      options={STATUS_OPTIONS}
+      defaultValue=&quot;new&quot;
+      disabled
+    /&gt;
+    &lt;Select
+      label=&quot;Пустой список&quot;
+      options={[]}
+      placeholder=&quot;Нет элементов&quot;
+      emptyText=&quot;Список пуст&quot;
+    /&gt;
+    &lt;Select
+      label=&quot;Длинный список (скролл)&quot;
+      options={LONG_OPTIONS}
+      defaultValue=&quot;item-3&quot;
+    /&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Размеры</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const SizeScale = () =&gt; (
+  &lt;div style={{ display: &quot;flex&quot;, flexDirection: &quot;column&quot;, gap: 16, maxWidth: 320 }}&gt;
+    {SIZE_KEYS.map((size) =&gt; (
+      &lt;Select
+        key={size}
+        size={size}
+        label={`size=${size}`}
+        defaultValue=&quot;new&quot;
+        options={STATUS_OPTIONS}
+      /&gt;
+    ))}
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Темы</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Themes = () =&gt; (
+  &lt;div style={{ display: &quot;flex&quot;, flexDirection: &quot;column&quot;, gap: 20 }}&gt;
+    {[&quot;light&quot;, &quot;dark&quot;, &quot;gray&quot;].map((themeName) =&gt; (
+      &lt;ThemeProvider key={themeName} theme={themeName}&gt;
+        &lt;Main style={{ padding: 20, borderRadius: 8, minHeight: 240 }}&gt;
+          &lt;div style={{ display: &quot;flex&quot;, flexDirection: &quot;column&quot;, gap: 8, maxWidth: 320 }}&gt;
+            &lt;ThemedLabel&gt;Тема: {themeName}&lt;/ThemedLabel&gt;
+            &lt;Select
+              label=&quot;Статус&quot;
+              defaultValue=&quot;in_progress&quot;
+              options={STATUS_OPTIONS}
+            /&gt;
+          &lt;/div&gt;
+        &lt;/Main&gt;
+      &lt;/ThemeProvider&gt;
+    ))}
+  &lt;/div&gt;
+);</code></pre>
               
             </div>
         </div>
@@ -1492,9 +2214,9 @@ type?: any = &quot;text&quot;</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> SideDrawer</h2>
       <div class="badges">
-        <label for="c-7-design-system-sidedrawer-props" class="badge ok as-toggle">3 prop types</label>
-        <label for="c-7-design-system-sidedrawer-info" class="badge info as-toggle">1 info</label>
-        <label for="c-7-design-system-sidedrawer-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-11-design-system-sidedrawer-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-11-design-system-sidedrawer-info" class="badge info as-toggle">1 info</label>
+        <label for="c-11-design-system-sidedrawer-stories" class="badge ok as-toggle">10 stories</label>
         
         
       </div>
@@ -1507,11 +2229,11 @@ type?: any = &quot;text&quot;</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-7-design-system-sidedrawer-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-7-design-system-sidedrawer-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-11-design-system-sidedrawer-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-11-design-system-sidedrawer-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-7-design-system-sidedrawer-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-11-design-system-sidedrawer-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1528,11 +2250,13 @@ type?: any = &quot;text&quot;</code></pre>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-docgen)</small></span>
-              <span class="badge ok">3 prop types</span>
+              <span class="badge ok">4 prop types</span>
             </div>
-            <pre><code>Component: src\lib\components\cc-v4\SideDrawer.jsx::SideDrawer</code></pre>
+            <pre><code>Component: src\lib\components\SideDrawer.jsx::SideDrawer</code></pre>
             <pre><code>Props:</code></pre>
-            <pre><code>closeOnBackdrop?: any = true
+            <pre><code>animation_background?: any = 2
+
+closeOnBackdrop?: any = true
 
 open?: any = true
 
@@ -1606,6 +2330,66 @@ usePortal?: any = true</code></pre>
 );</code></pre>
               
             </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Фон 0 — без анимации</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const NoBackgroundAnimation = () =&gt; &lt;DrawerDemo animation_background={0} /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Фон 1 — Fade</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const FadeBackground = () =&gt; &lt;DrawerDemo animation_background={1} /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Фон 2 — Blur + Fade</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const BlurFadeBackground = () =&gt; &lt;DrawerDemo animation_background={2} /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Фон 3 — Radial Reveal</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const RevealBackground = () =&gt; &lt;DrawerDemo animation_background={3} /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Фон 4 — Gradient</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const GradientBackground = () =&gt; &lt;DrawerDemo animation_background={4} /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Фон 5 — Spotlight</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const SpotlightBackground = () =&gt; &lt;DrawerDemo animation_background={5} /&gt;;</code></pre>
+              
+            </div>
         </div>
     
     
@@ -1626,9 +2410,9 @@ usePortal?: any = true</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Text</h2>
       <div class="badges">
-        <label for="c-8-design-system-text-props" class="badge ok as-toggle">1 prop type</label>
-        <label for="c-8-design-system-text-info" class="badge info as-toggle">1 info</label>
-        <label for="c-8-design-system-text-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-12-design-system-text-props" class="badge ok as-toggle">1 prop type</label>
+        <label for="c-12-design-system-text-info" class="badge info as-toggle">1 info</label>
+        <label for="c-12-design-system-text-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -1641,11 +2425,11 @@ usePortal?: any = true</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-8-design-system-text-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-8-design-system-text-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-12-design-system-text-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-12-design-system-text-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-8-design-system-text-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-12-design-system-text-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1664,7 +2448,7 @@ usePortal?: any = true</code></pre>
               <span class="ex-name">Prop types <small>(react-docgen)</small></span>
               <span class="badge ok">1 prop type</span>
             </div>
-            <pre><code>Component: src\lib\components\cc-v4\Text.jsx::Text</code></pre>
+            <pre><code>Component: src\lib\components\Text.jsx::Text</code></pre>
             <pre><code>Props:</code></pre>
             <pre><code>variant?: any = &quot;span&quot;</code></pre>
           </div>
@@ -1699,7 +2483,25 @@ usePortal?: any = true</code></pre>
               </div>
               
               
-              <pre><code>const Minimal = () =&gt; &lt;Text&gt;Текст по умолчанию (span)&lt;/Text&gt;;</code></pre>
+              <pre><code>const Minimal = () =&gt; &lt;Text size=&quot;m&quot;&gt;Текст по умолчанию (span)&lt;/Text&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Размеры</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const SizeScale = () =&gt; (
+  &lt;div style={{ display: &quot;flex&quot;, flexDirection: &quot;column&quot;, gap: 8 }}&gt;
+    {SIZE_KEYS.map((size) =&gt; (
+      &lt;Text key={size} size={size} variant=&quot;p&quot;&gt;
+        size={size} — абзац
+      &lt;/Text&gt;
+    ))}
+  &lt;/div&gt;
+);</code></pre>
               
             </div>
         </div>
@@ -1708,7 +2510,7 @@ usePortal?: any = true</code></pre>
   </div>
 </article>
 <article
-  id="design-system-themetoggle"
+  id="design-system-themeselect"
   class="card 
   no-error
   has-info
@@ -1717,19 +2519,19 @@ usePortal?: any = true</code></pre>
   
   no-doc-error"
   role="listitem"
-  aria-label="ThemeToggle">
+  aria-label="ThemeSelect">
   <div class="head">
     <div class="title">
-      <h2><span class="status-dot dot-ok"></span> ThemeToggle</h2>
+      <h2><span class="status-dot dot-ok"></span> ThemeSelect</h2>
       <div class="badges">
-        <label for="c-9-design-system-themetoggle-props" class="badge ok as-toggle">2 prop types</label>
-        <label for="c-9-design-system-themetoggle-info" class="badge info as-toggle">1 info</label>
-        <label for="c-9-design-system-themetoggle-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-13-design-system-themeselect-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-13-design-system-themeselect-info" class="badge info as-toggle">1 info</label>
+        <label for="c-13-design-system-themeselect-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
     </div>
-    <div class="meta" title="./src/stories/ThemeToggle.stories.jsx">design-system-themetoggle · ./src/stories/ThemeToggle.stories.jsx</div>
+    <div class="meta" title="./src/stories/ThemeSelect.stories.jsx">design-system-themeselect · ./src/stories/ThemeSelect.stories.jsx</div>
     
     
     <div class="kv"><span class="chip">type: {import(&#39;@storybook/react-vite&#39;).Meta}</span></div>
@@ -1737,11 +2539,11 @@ usePortal?: any = true</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-9-design-system-themetoggle-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-9-design-system-themetoggle-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-13-design-system-themeselect-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-13-design-system-themeselect-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-9-design-system-themetoggle-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-13-design-system-themeselect-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1758,13 +2560,19 @@ usePortal?: any = true</code></pre>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-docgen)</small></span>
-              <span class="badge ok">2 prop types</span>
+              <span class="badge ok">3 prop types</span>
             </div>
-            <pre><code>Component: src\lib\components\cc-v4\ThemeToggle.jsx::ThemeToggle</code></pre>
+            <pre><code>Component: src\lib\components\ThemeSelect.jsx::ThemeSelect</code></pre>
             <pre><code>Props:</code></pre>
             <pre><code>disabled?: any = false
 
-label?: any = &quot;Тёмная тема&quot;</code></pre>
+label?: any = &quot;Тема&quot;
+
+options?: any = [
+  { value: &quot;light&quot;, label: &quot;Светлая&quot; },
+  { value: &quot;dark&quot;, label: &quot;Тёмная&quot; },
+  { value: &quot;gray&quot;, label: &quot;Серая&quot; },
+]</code></pre>
           </div>
         </div>
     
@@ -1776,7 +2584,7 @@ label?: any = &quot;Тёмная тема&quot;</code></pre>
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { Box, Main, ThemeProvider, ThemeToggle } from '@dmc/ui';</code></pre>
+                <pre><code>import { Box, Main, ThemeProvider, ThemeSelect } from '@dmc/ui';</code></pre>
               </div>
           
           
@@ -1789,9 +2597,9 @@ label?: any = &quot;Тёмная тема&quot;</code></pre>
               
               <pre><code>const WithPreview = () =&gt; (
   &lt;Main style={{ padding: 24 }}&gt;
-    &lt;ThemeToggle /&gt;
+    &lt;ThemeSelect /&gt;
     &lt;Box title=&quot;Карточка&quot; style={{ marginTop: 16 }}&gt;
-      Контент меняет оформление при смене темы в toolbar или переключателе.
+      Контент меняет оформление при смене темы в toolbar или в списке.
     &lt;/Box&gt;
   &lt;/Main&gt;
 );</code></pre>
@@ -1804,7 +2612,7 @@ label?: any = &quot;Тёмная тема&quot;</code></pre>
               </div>
               
               
-              <pre><code>const Minimal = () =&gt; &lt;ThemeToggle label=&quot;&quot; /&gt;;</code></pre>
+              <pre><code>const Minimal = () =&gt; &lt;ThemeSelect label=&quot;&quot; /&gt;;</code></pre>
               
             </div>
             <div class="note ok">
@@ -1837,9 +2645,9 @@ label?: any = &quot;Тёмная тема&quot;</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Toggle</h2>
       <div class="badges">
-        <label for="c-10-design-system-toggle-props" class="badge ok as-toggle">2 prop types</label>
-        <label for="c-10-design-system-toggle-info" class="badge info as-toggle">1 info</label>
-        <label for="c-10-design-system-toggle-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-14-design-system-toggle-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-14-design-system-toggle-info" class="badge info as-toggle">1 info</label>
+        <label for="c-14-design-system-toggle-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -1852,11 +2660,11 @@ label?: any = &quot;Тёмная тема&quot;</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-10-design-system-toggle-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-10-design-system-toggle-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-14-design-system-toggle-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-14-design-system-toggle-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-10-design-system-toggle-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-14-design-system-toggle-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1875,7 +2683,7 @@ label?: any = &quot;Тёмная тема&quot;</code></pre>
               <span class="ex-name">Prop types <small>(react-docgen)</small></span>
               <span class="badge ok">2 prop types</span>
             </div>
-            <pre><code>Component: src\lib\components\cc-v4\Toggle.jsx::Toggle</code></pre>
+            <pre><code>Component: src\lib\components\Toggle.jsx::Toggle</code></pre>
             <pre><code>Props:</code></pre>
             <pre><code>disabled?: any = false
 
@@ -1902,7 +2710,22 @@ variant?: any = &quot;switch&quot;</code></pre>
               </div>
               
               
-              <pre><code>const WithLabel = () =&gt; &lt;Toggle active label=&quot;Мои&quot; /&gt;;</code></pre>
+              <pre><code>function WithLabel(args) {
+    const [, updateArgs] = useArgs();
+    const { variant = &quot;switch&quot; } = args;
+
+    return (
+        &lt;Toggle
+            size=&quot;m&quot;
+            active
+            label=&quot;Мои&quot;
+            onChange={
+              variant === &quot;text&quot;
+                ? args.onChange
+                : (next) =&gt; updateArgs({ active: next })
+            } /&gt;
+    );
+}</code></pre>
               
             </div>
             <div class="note ok">
@@ -1912,7 +2735,21 @@ variant?: any = &quot;switch&quot;</code></pre>
               </div>
               
               
-              <pre><code>const SwitchOnly = () =&gt; &lt;Toggle active={false} /&gt;;</code></pre>
+              <pre><code>function SwitchOnly(args) {
+    const [, updateArgs] = useArgs();
+    const { variant = &quot;switch&quot; } = args;
+
+    return (
+        &lt;Toggle
+            size=&quot;m&quot;
+            active={false}
+            onChange={
+              variant === &quot;text&quot;
+                ? args.onChange
+                : (next) =&gt; updateArgs({ active: next })
+            } /&gt;
+    );
+}</code></pre>
               
             </div>
             <div class="note ok">
@@ -1922,7 +2759,38 @@ variant?: any = &quot;switch&quot;</code></pre>
               </div>
               
               
-              <pre><code>const TextOnly = () =&gt; &lt;Toggle variant=&quot;text&quot; label=&quot;Подпись без переключателя&quot; /&gt;;</code></pre>
+              <pre><code>function TextOnly(args) {
+    const [, updateArgs] = useArgs();
+    const { variant = &quot;switch&quot; } = args;
+
+    return (
+        &lt;Toggle
+            size=&quot;m&quot;
+            variant=&quot;text&quot;
+            label=&quot;Подпись без переключателя&quot;
+            onChange={
+              variant === &quot;text&quot;
+                ? args.onChange
+                : (next) =&gt; updateArgs({ active: next })
+            } /&gt;
+    );
+}</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Размеры</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const SizeScale = () =&gt; (
+  &lt;div style={{ display: &quot;flex&quot;, flexDirection: &quot;column&quot;, gap: 12 }}&gt;
+    {SIZE_KEYS.map((size) =&gt; (
+      &lt;Toggle key={size} size={size} active label={`size=${size}`} onChange={() =&gt; {}} /&gt;
+    ))}
+  &lt;/div&gt;
+);</code></pre>
               
             </div>
         </div>
@@ -1948,7 +2816,7 @@ variant?: any = &quot;switch&quot;</code></pre>
       </div>
     </div>
     <div class="meta" title="./src/stories/Introduction.mdx">design-system-введение--docs · ./src/stories/Introduction.mdx</div>
-    <div># Дизайн-система DMC Библиотека `@dmc/ui`: **только импорт компонентов**, без отдельного C...</div>
+    <div># Дизайн-система DMC Библиотека `@dmc/ui`: импорт компонентов и **обязательное** подключен...</div>
   </div>
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
@@ -1966,7 +2834,7 @@ variant?: any = &quot;switch&quot;</code></pre>
 
 # Дизайн-система DMC
 
-Библиотека `@dmc/ui`: **только импорт компонентов**, без отдельного CSS. Оформление — inline-стили внутри пакета.
+Библиотека `@dmc/ui`: импорт компонентов и **обязательное** подключение стилей `@dmc/ui/styles.css` в entry приложения.
 
 ## Быстрый старт
 
@@ -1975,13 +2843,14 @@ npm install github:ilya6300/dmc-ui
 ```
 
 ```jsx
-import { Main, Box, ThemeProvider, ThemeToggle } from &quot;@dmc/ui&quot;;
+import &quot;@dmc/ui/styles.css&quot;;
+import { Main, Box, ThemeProvider, ThemeSelect } from &quot;@dmc/ui&quot;;
 
 export function Page() {
   return (
     &lt;ThemeProvider&gt;
       &lt;Main style={{ minHeight: &quot;100vh&quot;, padding: 24 }}&gt;
-        &lt;ThemeToggle /&gt;
+        &lt;ThemeSelect /&gt;
         &lt;Box title=&quot;Раздел&quot;&gt;…&lt;/Box&gt;
       &lt;/Main&gt;
     &lt;/ThemeProvider&gt;
@@ -1997,7 +2866,7 @@ export function Page() {
 import { useTheme, themes } from &quot;@dmc/ui&quot;;
 
 const { theme, setTheme, colors } = useTheme();
-// colors — актуальная палитра; themes.light / themes.dark — справочник
+// colors и themes.* собираются из style.css пакета (литералы тем)
 ```
 
 Статический импорт `tokens` — только снимок **светлой** палитры; для тёмной темы используйте `useTheme().colors` или `themes[theme]`.
@@ -2007,9 +2876,11 @@ const { theme, setTheme, colors } = useTheme();
 ```jsx
 const [theme, setTheme] = useState(&quot;light&quot;);
 &lt;ThemeProvider theme={theme} onThemeChange={setTheme}&gt;
-  &lt;ThemeToggle /&gt;
+  &lt;ThemeSelect /&gt;
 &lt;/ThemeProvider&gt;
 ```
+
+Цвета для CSS и JS: литералы в `style.css` пакета (`import &quot;@dmc/ui/style.css&quot;` или через `styles.css`). `themes` / `useTheme().colors` парсят тот же файл. Переопределение — свой CSS после `styles.css` с `--dmc-color-*` на `[data-dmc-theme=&quot;…&quot;]`.
 
 ## Компоненты
 
@@ -2019,15 +2890,18 @@ const [theme, setTheme] = useState(&quot;light&quot;);
 | [Layout](?path=/docs/design-system-layout--docs) | Колонка контента с входной анимацией |
 | [Box](?path=/docs/design-system-box--docs) | Карточка контента |
 | [Container](?path=/docs/design-system-container--docs) | Flex-группировка (колонка / строка) |
+| [ContainerBorderTitle](?path=/docs/design-system-container-border-title--docs) | Контейнер с рамкой и заголовком поверх верхней границы |
+| [Button](?path=/docs/design-system-button--docs) | Кнопка действия |
 | [Toggle](?path=/docs/design-system-toggle--docs) | Переключатель |
-| [ThemeToggle](?path=/docs/design-system-theme-toggle--docs) | Переключатель светлой / тёмной темы |
+| [ThemeSelect](?path=/docs/design-system-theme-select--docs) | Выбор темы: светлая / тёмная / серая |
 | [Icon](?path=/docs/design-system-icon--docs) | Иконка (img или SVG-компонент, light/dark) |
 | [SideDrawer](?path=/docs/design-system-side-drawer--docs) | Боковая панель |
 | [Input](?path=/docs/design-system-input--docs) | Поле ввода (text / number / key) |
+| [Select](?path=/docs/design-system-select--docs) | Выпадающий список (одиночный выбор, цветные маркеры и бейджи) |
 | [Text](?path=/docs/design-system-text--docs) | Типографика (subt, title, p, li, span) |
 | [RadioBtn](?path=/docs/design-system-radio-btn--docs) | Группа chip-кнопок (выбор варианта) |
 
-Палитры: `themes`, `getThemeColors`; legacy-снимок: `tokens` (только light).
+Палитры: литералы в `style.css`; в JS — `themes`, `getThemeColors` (парсятся из того же файла); legacy-снимок: `tokens` (только light).
 </code></pre>
           </div>
         </div>
@@ -2066,7 +2940,7 @@ const [theme, setTheme] = useState(&quot;light&quot;);
 
 Документация перенесена в раздел **[Design System / Введение](?path=/docs/design-system-введение--docs)**.
 
-Там же описано подключение `@dmc/ui` (только компоненты, без CSS) и компоненты **Main**, **Box**.
+Там же описано подключение `@dmc/ui` (компоненты и `import &quot;@dmc/ui/styles.css&quot;`) и каталог компонентов.
 </code></pre>
           </div>
         </div>

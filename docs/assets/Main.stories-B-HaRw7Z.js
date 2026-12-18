@@ -1,4 +1,4 @@
-import{j as r}from"./iframe-CiYZLyXL.js";import{R as c,M as a,B as d,i as p}from"./docsFragments-Drh3_ADq.js";import"./preload-helper-Dp1pzeXC.js";import"./index-UK0xwPLs.js";import"./index-DKkv2d_9.js";const h={title:"Design System/Main",component:a,tags:["autodocs"],parameters:{layout:"fullscreen",docs:{description:{component:`
+import{j as r}from"./iframe-r1BZ0RGm.js";import{R as c,M as a,B as d,i as p}from"./docsFragments-BVjrujer.js";import"./preload-helper-Dp1pzeXC.js";import"./index-D1C5kMBb.js";import"./index-X_rHwyxM.js";const h={title:"Design System/Main",component:a,tags:["autodocs"],parameters:{layout:"fullscreen",docs:{description:{component:`
 Обёртка страницы — только \`style\`.
 
 ${c}

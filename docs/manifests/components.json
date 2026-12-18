@@ -12,10 +12,10 @@
       },
       "description": "",
       "reactDocgen": {
-        "description": "Карточка контента — inline-стили в компоненте.",
+        "description": "Карточка контента.",
         "methods": [],
         "displayName": "Box",
-        "definedInFile": "C:\\Frontend\\dmc-ui\\src\\lib\\components\\cc-v4\\Box.jsx",
+        "definedInFile": "C:\\Frontend\\dmc-ui\\src\\lib\\components\\Box.jsx",
         "actualName": "Box",
         "exportName": "Box",
         "props": {
@@ -52,6 +52,76 @@
       ],
       "import": "import { Box, Main } from '@dmc/ui';"
     },
+    "design-system-button": {
+      "id": "design-system-button",
+      "name": "Button",
+      "path": "./src/stories/Button.stories.jsx",
+      "jsDocTags": {
+        "type": [
+          "{import('@storybook/react-vite').Meta}"
+        ]
+      },
+      "description": "",
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "Button",
+        "definedInFile": "C:\\Frontend\\dmc-ui\\src\\lib\\components\\Button.jsx",
+        "actualName": "Button",
+        "exportName": "Button",
+        "props": {
+          "variant": {
+            "defaultValue": {
+              "value": "\"primary\"",
+              "computed": false
+            },
+            "required": false
+          },
+          "type": {
+            "defaultValue": {
+              "value": "\"button\"",
+              "computed": false
+            },
+            "required": false
+          },
+          "disabled": {
+            "defaultValue": {
+              "value": "false",
+              "computed": false
+            },
+            "required": false
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "design-system-button--default",
+          "name": "Сгенерировать",
+          "snippet": "const Default = () => <Button variant=\"primary\" onClick={fn()}>Сгенерировать</Button>;"
+        },
+        {
+          "id": "design-system-button--minimal",
+          "name": "Минимальный",
+          "snippet": "const Minimal = () => <Button variant=\"primary\" onClick={fn()}>OK</Button>;"
+        },
+        {
+          "id": "design-system-button--variants",
+          "name": "Варианты",
+          "snippet": "const Variants = () => (\r\n  <div style={{ display: \"flex\", flexWrap: \"wrap\", gap: 12, alignItems: \"center\" }}>\r\n    <Button variant=\"primary\" onClick={logClick}>\r\n      Primary\r\n    </Button>\r\n    <Button variant=\"error\" onClick={logClick}>\r\n      Error\r\n    </Button>\r\n    <Button variant=\"outline\" onClick={logClick}>\r\n      Outline\r\n    </Button>\r\n    <Button variant=\"green\" onClick={logClick}>\r\n      Green\r\n    </Button>\r\n  </div>\r\n);"
+        },
+        {
+          "id": "design-system-button--size-scale",
+          "name": "Размеры",
+          "snippet": "const SizeScale = () => (\r\n  <div style={{ display: \"flex\", flexDirection: \"column\", gap: 12, alignItems: \"flex-start\" }}>\r\n    {SIZE_KEYS.map((size) => (\r\n      <Button key={size} size={size} variant=\"primary\" onClick={logClick}>\r\n        Кнопка {size}\r\n      </Button>\r\n    ))}\r\n  </div>\r\n);"
+        },
+        {
+          "id": "design-system-button--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <Button variant=\"primary\" onClick={fn()} disabled>Недоступно</Button>;"
+        }
+      ],
+      "import": "import { Button, Main } from '@dmc/ui';\nimport { fn } from 'storybook/test';"
+    },
     "design-system-container": {
       "id": "design-system-container",
       "name": "Container",
@@ -66,7 +136,7 @@
         "description": "Flex-строка или колонка для группировки контента (отступы и gap по умолчанию).",
         "methods": [],
         "displayName": "Container",
-        "definedInFile": "C:\\Frontend\\dmc-ui\\src\\lib\\components\\cc-v4\\Container.jsx",
+        "definedInFile": "C:\\Frontend\\dmc-ui\\src\\lib\\components\\Container.jsx",
         "actualName": "Container",
         "exportName": "Container",
         "props": {
@@ -124,6 +194,126 @@
       ],
       "import": "import { Box, Container, Main } from '@dmc/ui';"
     },
+    "design-system-containerbordertitle": {
+      "id": "design-system-containerbordertitle",
+      "name": "ContainerBorderTitle",
+      "path": "./src/stories/ContainerBorderTitle.stories.jsx",
+      "jsDocTags": {
+        "type": [
+          "{import('@storybook/react-vite').Meta}"
+        ]
+      },
+      "description": "",
+      "reactDocgen": {
+        "description": "Контейнер с рамкой и заголовком поверх верхней акцентной границы.",
+        "methods": [],
+        "displayName": "ContainerBorderTitle",
+        "definedInFile": "C:\\Frontend\\dmc-ui\\src\\lib\\components\\ContainerBorderTitle.jsx",
+        "actualName": "ContainerBorderTitle",
+        "exportName": "ContainerBorderTitle"
+      },
+      "stories": [
+        {
+          "id": "design-system-containerbordertitle--default",
+          "name": "С заголовком",
+          "snippet": "const Default = () => <ContainerBorderTitle size=\"m\" title=\"Основные настройки\">\r\n    <ThemedText>Содержимое контейнера с заголовком поверх верхней границы.</ThemedText>\r\n</ContainerBorderTitle>;"
+        },
+        {
+          "id": "design-system-containerbordertitle--minimal",
+          "name": "Минимальный (без title)",
+          "snippet": "const Minimal = () => (\r\n  <ContainerBorderTitle>\r\n    <ThemedText secondary>Контейнер без заголовка — верхняя граница сплошная.</ThemedText>\r\n  </ContainerBorderTitle>\r\n);"
+        },
+        {
+          "id": "design-system-containerbordertitle--size-scale",
+          "name": "Размеры",
+          "snippet": "const SizeScale = () => (\r\n  <div style={{ display: \"flex\", flexDirection: \"column\", gap: 20 }}>\r\n    {SIZE_KEYS.map((size) => (\r\n      <ContainerBorderTitle key={size} size={size} title={`Размер ${size}`}>\r\n        <ThemedText>Контент для size=\"{size}\".</ThemedText>\r\n      </ContainerBorderTitle>\r\n    ))}\r\n  </div>\r\n);"
+        },
+        {
+          "id": "design-system-containerbordertitle--themes",
+          "name": "Темы",
+          "snippet": "const Themes = () => (\r\n  <div style={{ display: \"flex\", flexDirection: \"column\", gap: 20 }}>\r\n    {[\"light\", \"dark\", \"gray\"].map((themeName) => (\r\n      <ThemeProvider key={themeName} theme={themeName}>\r\n        <Main style={{ padding: 20, borderRadius: 8 }}>\r\n          <ContainerBorderTitle title={`Тема: ${themeName}`}>\r\n            <ThemedText>\r\n              Фон заголовка и цвета границ адаптируются под тему {themeName}.\r\n            </ThemedText>\r\n          </ContainerBorderTitle>\r\n        </Main>\r\n      </ThemeProvider>\r\n    ))}\r\n  </div>\r\n);"
+        }
+      ],
+      "import": "import { ContainerBorderTitle, Main, ThemeProvider } from '@dmc/ui';"
+    },
+    "design-system-header": {
+      "id": "design-system-header",
+      "name": "Header",
+      "path": "./src/stories/Header.stories.jsx",
+      "jsDocTags": {
+        "type": [
+          "{import('@storybook/react-vite').Meta}"
+        ]
+      },
+      "description": "",
+      "reactDocgen": {
+        "description": "Навигационный Header (боковая панель на десктопе с сохранением состояния в localStorage\nи полноэкранный бургер-меню на мобильных устройствах).",
+        "methods": [],
+        "displayName": "Header",
+        "definedInFile": "C:\\Frontend\\dmc-ui\\src\\lib\\components\\Header.jsx",
+        "actualName": "Header",
+        "exportName": "Header",
+        "props": {
+          "defaultCollapsed": {
+            "defaultValue": {
+              "value": "false",
+              "computed": false
+            },
+            "required": false
+          },
+          "storageKey": {
+            "defaultValue": {
+              "value": "\"dmc-ui-header-collapsed\"",
+              "computed": false
+            },
+            "required": false
+          },
+          "closeOnItemClick": {
+            "defaultValue": {
+              "value": "true",
+              "computed": false
+            },
+            "required": false
+          },
+          "collapseLabel": {
+            "defaultValue": {
+              "value": "\"Свернуть меню\"",
+              "computed": false
+            },
+            "required": false
+          },
+          "expandLabel": {
+            "defaultValue": {
+              "value": "\"Развернуть меню\"",
+              "computed": false
+            },
+            "required": false
+          },
+          "menuOpenLabel": {
+            "defaultValue": {
+              "value": "\"Открыть меню\"",
+              "computed": false
+            },
+            "required": false
+          },
+          "menuCloseLabel": {
+            "defaultValue": {
+              "value": "\"Закрыть меню\"",
+              "computed": false
+            },
+            "required": false
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "design-system-header--default",
+          "name": "В составе Layout",
+          "snippet": "const Default = () => {\r\n  const [activeKey, setActiveKey] = useState(\"section-1\");\r\n  const items = [\r\n    { key: \"section-1\", label: \"Раздел 1\", active: activeKey === \"section-1\", onClick: () => setActiveKey(\"section-1\") },\r\n    { key: \"section-2\", label: \"Раздел 2\", active: activeKey === \"section-2\", onClick: () => setActiveKey(\"section-2\") },\r\n    { key: \"section-3\", label: \"Раздел 3\", active: activeKey === \"section-3\", onClick: () => setActiveKey(\"section-3\") },\r\n  ];\r\n\r\n  return (\r\n    <Layout\r\n      header={\r\n        <Header\r\n          title=\"DMC\"\r\n          subtitle=\"личный кабинет\"\r\n          items={items}\r\n          footer={<div style={{ opacity: 0.8 }}>Пользователь</div>}\r\n        />\r\n      }\r\n    >\r\n      <Box title=\"Контент (Outlet)\">\r\n        Выбранный раздел: <strong>{activeKey}</strong>\r\n      </Box>\r\n    </Layout>\r\n  );\r\n};"
+        }
+      ],
+      "import": "import { Box, Header, Layout } from '@dmc/ui';"
+    },
     "design-system-icon": {
       "id": "design-system-icon",
       "name": "Icon",
@@ -138,7 +328,7 @@
         "description": "Иконка: img (src / darkSrc) или React-компонент (component / darkComponent).",
         "methods": [],
         "displayName": "Icon",
-        "definedInFile": "C:\\Frontend\\dmc-ui\\src\\lib\\components\\cc-v4\\Icon.jsx",
+        "definedInFile": "C:\\Frontend\\dmc-ui\\src\\lib\\components\\Icon.jsx",
         "actualName": "Icon",
         "exportName": "Icon",
         "props": {
@@ -155,25 +345,30 @@
         {
           "id": "design-system-icon--image-pair",
           "name": "Img с darkSrc",
-          "snippet": "const ImagePair = () => (\r\n  <Icon\r\n    src=\"https://placehold.co/32x32/2196f3/ffffff?text=L\"\r\n    darkSrc=\"https://placehold.co/32x32/2196f3/121212?text=D\"\r\n    alt=\"Демо\"\r\n    width={32}\r\n    height={32}\r\n  />\r\n);"
+          "snippet": "const ImagePair = () => <Icon\r\n    size=\"m\"\r\n    src=\"https://placehold.co/32x32/2196f3/ffffff?text=L\"\r\n    darkSrc=\"https://placehold.co/32x32/2196f3/121212?text=D\"\r\n    alt=\"Демо\"\r\n    width={32}\r\n    height={32} />;"
         },
         {
           "id": "design-system-icon--image-fallback",
           "name": "Img без darkSrc",
-          "snippet": "const ImageFallback = () => (\r\n  <Icon\r\n    src=\"https://placehold.co/32x32/2196f3/ffffff?text=1\"\r\n    alt=\"Одна картинка\"\r\n    width={32}\r\n    height={32}\r\n  />\r\n);"
+          "snippet": "const ImageFallback = () => <Icon\r\n    size=\"m\"\r\n    src=\"https://placehold.co/32x32/2196f3/ffffff?text=1\"\r\n    alt=\"Одна картинка\"\r\n    width={32}\r\n    height={32} />;"
         },
         {
           "id": "design-system-icon--component-pair",
           "name": "React-компоненты",
-          "snippet": "const ComponentPair = () => (\r\n  <Icon\r\n    component={SunIcon}\r\n    darkComponent={MoonIcon}\r\n    style={{ color: \"#2196f3\" }}\r\n  />\r\n);"
+          "snippet": "const ComponentPair = () => <Icon\r\n    size=\"m\"\r\n    style={{ color: \"#2196f3\" }}\r\n    component={SunIcon}\r\n    darkComponent={MoonIcon}\r\n    width={undefined}\r\n    height={undefined} />;"
         },
         {
           "id": "design-system-icon--minimal",
           "name": "Минимальный",
-          "snippet": "const Minimal = () => (\r\n  <Icon\r\n    src=\"https://placehold.co/24x24/000000/ffffff?text=i\"\r\n    alt=\"\"\r\n    width={24}\r\n    height={24}\r\n  />\r\n);"
+          "snippet": "const Minimal = () => <Icon size=\"m\" src=\"https://placehold.co/48x48/2196f3/ffffff?text=i\" alt=\"Демо\" />;"
+        },
+        {
+          "id": "design-system-icon--size-scale",
+          "name": "Размеры",
+          "snippet": "const SizeScale = () => (\r\n  <div style={{ display: \"flex\", alignItems: \"center\", gap: 12 }}>\r\n    {SIZE_KEYS.map((size) => (\r\n      <Icon\r\n        key={size}\r\n        size={size}\r\n        component={SunIcon}\r\n        style={{ color: \"#2196f3\" }}\r\n      />\r\n    ))}\r\n  </div>\r\n);"
         }
       ],
-      "import": "import { Icon, Main, ThemeToggle } from '@dmc/ui';"
+      "import": "import { Icon, Main, ThemeSelect } from '@dmc/ui';"
     },
     "design-system-input": {
       "id": "design-system-input",
@@ -189,7 +384,7 @@
         "description": "",
         "methods": [],
         "displayName": "Input",
-        "definedInFile": "C:\\Frontend\\dmc-ui\\src\\lib\\components\\cc-v4\\Input.jsx",
+        "definedInFile": "C:\\Frontend\\dmc-ui\\src\\lib\\components\\Input.jsx",
         "actualName": "Input",
         "exportName": "Input",
         "props": {
@@ -234,27 +429,32 @@
         {
           "id": "design-system-input--text-with-label",
           "name": "Текст с подписью",
-          "snippet": "const TextWithLabel = () => <Input type=\"text\" label=\"Название\" placeholder=\"...\" defaultValue=\"\" />;"
+          "snippet": "const TextWithLabel = () => <Input size=\"m\" type=\"text\" label=\"Название\" placeholder=\"...\" defaultValue=\"\" />;"
         },
         {
           "id": "design-system-input--number-field",
           "name": "Число",
-          "snippet": "const NumberField = () => <Input type=\"number\" label=\"Количество\" placeholder=\"0\" defaultValue=\"\" />;"
+          "snippet": "const NumberField = () => <Input size=\"m\" type=\"number\" label=\"Количество\" placeholder=\"0\" defaultValue=\"\" />;"
         },
         {
           "id": "design-system-input--key-with-keypad",
           "name": "Клавиатура (key)",
-          "snippet": "const KeyWithKeypad = () => <Input type=\"key\" label=\"Версия\" placeholder=\"...\" defaultValue=\"\" />;"
+          "snippet": "const KeyWithKeypad = () => <Input size=\"m\" type=\"key\" label=\"Версия\" placeholder=\"...\" defaultValue=\"\" />;"
         },
         {
           "id": "design-system-input--minimal",
           "name": "Минимальный",
-          "snippet": "const Minimal = () => <Input placeholder=\"...\" />;"
+          "snippet": "const Minimal = () => <Input size=\"m\" placeholder=\"...\" />;"
+        },
+        {
+          "id": "design-system-input--size-scale",
+          "name": "Размеры",
+          "snippet": "const SizeScale = () => (\r\n  <div style={{ display: \"flex\", flexDirection: \"column\", gap: 16 }}>\r\n    {SIZE_KEYS.map((size) => (\r\n      <Input key={size} size={size} label={`size=${size}`} placeholder=\"...\" />\r\n    ))}\r\n  </div>\r\n);"
         },
         {
           "id": "design-system-input--with-validation-error",
           "name": "С ошибкой",
-          "snippet": "const WithValidationError = () => <Input\r\n    type=\"text\"\r\n    label=\"Email\"\r\n    placeholder=\"user@example.com\"\r\n    defaultValue=\"not-an-email\"\r\n    error\r\n    msg=\"Введите корректный адрес электронной почты\" />;"
+          "snippet": "const WithValidationError = () => <Input\r\n    size=\"m\"\r\n    type=\"text\"\r\n    label=\"Email\"\r\n    placeholder=\"user@example.com\"\r\n    defaultValue=\"not-an-email\"\r\n    error\r\n    msg=\"Введите корректный адрес электронной почты\" />;"
         }
       ],
       "import": "import { Input, Main } from '@dmc/ui';"
@@ -270,10 +470,10 @@
       },
       "description": "",
       "reactDocgen": {
-        "description": "Колонка контента страницы с входной анимацией (аналог legacy `animation_move_list`).",
+        "description": "Колонка контента страницы с опциональной входной анимацией и поддержкой `header` + `Outlet`.\r\nНа десктопе `header` располагается слева, на мобильных — сверху (бургер-меню).",
         "methods": [],
         "displayName": "Layout",
-        "definedInFile": "C:\\Frontend\\dmc-ui\\src\\lib\\components\\cc-v4\\Layout.jsx",
+        "definedInFile": "C:\\Frontend\\dmc-ui\\src\\lib\\components\\Layout.jsx",
         "actualName": "Layout",
         "exportName": "Layout",
         "props": {
@@ -296,9 +496,14 @@
           "id": "design-system-layout--minimal",
           "name": "Минимальный",
           "snippet": "const Minimal = () => (\r\n  <Main style={{ minHeight: 200, background: \"#e2e8f0\" }}>\r\n    <Layout>\r\n      <p style={{ margin: 0, fontSize: 14 }}>Только Layout без анимации</p>\r\n    </Layout>\r\n  </Main>\r\n);"
+        },
+        {
+          "id": "design-system-layout--with-header-and-outlet",
+          "name": "С Header и Outlet",
+          "snippet": "const WithHeaderAndOutlet = () => (\r\n  <Layout\r\n    header={\r\n      <Header\r\n        title=\"DMC\"\r\n        subtitle=\"личный кабинет\"\r\n        items={[\r\n          { key: \"home\", label: \"Главная\", active: true },\r\n          { key: \"settings\", label: \"Настройки\" },\r\n        ]}\r\n      />\r\n    }\r\n    outlet={<Box title=\"Outlet\">Основное содержимое страницы</Box>}\r\n  />\r\n);"
         }
       ],
-      "import": "import { Box, Layout, Main } from '@dmc/ui';"
+      "import": "import { Box, Header, Layout, Main } from '@dmc/ui';"
     },
     "design-system-main": {
       "id": "design-system-main",
@@ -311,10 +516,10 @@
       },
       "description": "",
       "reactDocgen": {
-        "description": "Обёртка страницы ЛК; оформление только через `style`.",
+        "description": "Обёртка страницы; оформление можно дополнить через `style`.",
         "methods": [],
         "displayName": "Main",
-        "definedInFile": "C:\\Frontend\\dmc-ui\\src\\lib\\components\\cc-v4\\Main.jsx",
+        "definedInFile": "C:\\Frontend\\dmc-ui\\src\\lib\\components\\Main.jsx",
         "actualName": "Main",
         "exportName": "Main"
       },
@@ -346,7 +551,7 @@
         "description": "Группа chip-кнопок; выбор и `active` управляются родителем через `items`.",
         "methods": [],
         "displayName": "RadioBtn",
-        "definedInFile": "C:\\Frontend\\dmc-ui\\src\\lib\\components\\cc-v4\\RadioBtn.jsx",
+        "definedInFile": "C:\\Frontend\\dmc-ui\\src\\lib\\components\\RadioBtn.jsx",
         "actualName": "RadioBtn",
         "exportName": "RadioBtn"
       },
@@ -354,15 +559,109 @@
         {
           "id": "design-system-radiobtn--comparison",
           "name": "Сравнение (Меньше / Равно / Больше)",
-          "snippet": "const Comparison = () => <ComparisonDemo />;"
+          "snippet": "const Comparison = () => <ComparisonDemo size=\"m\" />;"
         },
         {
           "id": "design-system-radiobtn--minimal",
           "name": "Минимальный",
-          "snippet": "const Minimal = () => <RadioBtn\r\n    items={[\r\n      { name: \"A\", active: true, action: () => {} },\r\n      { name: \"B\", active: false, action: () => {} },\r\n    ]} />;"
+          "snippet": "const Minimal = () => <RadioBtn\r\n    size=\"m\"\r\n    items={[\r\n      { name: \"A\", active: true, action: () => {} },\r\n      { name: \"B\", active: false, action: () => {} },\r\n    ]} />;"
+        },
+        {
+          "id": "design-system-radiobtn--size-scale",
+          "name": "Размеры",
+          "snippet": "const SizeScale = () => (\r\n  <div style={{ display: \"flex\", flexDirection: \"column\", gap: 16 }}>\r\n    {SIZE_KEYS.map((size) => (\r\n      <RadioBtn\r\n        key={size}\r\n        size={size}\r\n        items={[\r\n          { name: `${size}-1`, active: true, action: () => {} },\r\n          { name: `${size}-2`, active: false, action: () => {} },\r\n        ]}\r\n      />\r\n    ))}\r\n  </div>\r\n);"
         }
       ],
-      "import": "import { Main, RadioBtn, ThemeProvider } from '@dmc/ui';"
+      "import": "import { Main, RadioBtn } from '@dmc/ui';"
+    },
+    "design-system-select": {
+      "id": "design-system-select",
+      "name": "Select",
+      "path": "./src/stories/Select.stories.jsx",
+      "jsDocTags": {
+        "type": [
+          "{import('@storybook/react-vite').Meta}"
+        ]
+      },
+      "description": "",
+      "reactDocgen": {
+        "description": "Выпадающий список (одиночный выбор) с поддержкой цветных маркеров и бейджей опций.",
+        "methods": [],
+        "displayName": "Select",
+        "definedInFile": "C:\\Frontend\\dmc-ui\\src\\lib\\components\\Select.jsx",
+        "actualName": "Select",
+        "exportName": "Select",
+        "props": {
+          "options": {
+            "defaultValue": {
+              "value": "[]",
+              "computed": false
+            },
+            "required": false
+          },
+          "placeholder": {
+            "defaultValue": {
+              "value": "\"Выберите значение\"",
+              "computed": false
+            },
+            "required": false
+          },
+          "disabled": {
+            "defaultValue": {
+              "value": "false",
+              "computed": false
+            },
+            "required": false
+          },
+          "error": {
+            "defaultValue": {
+              "value": "false",
+              "computed": false
+            },
+            "required": false
+          },
+          "emptyText": {
+            "defaultValue": {
+              "value": "\"Нет вариантов\"",
+              "computed": false
+            },
+            "required": false
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "design-system-select--default",
+          "name": "Основной (controlled)",
+          "snippet": "const Default = () => {\r\n    const [val, setVal] = useState(\"in_progress\");\r\n\r\n    return (\r\n        <div style={{ maxWidth: 320 }}>\r\n            <Select\r\n                size=\"m\"\r\n                placeholder=\"Выберите статус\"\r\n                options={[\r\n                  { value: \"new\", label: \"Новый\", color: \"#2196f3\", badge: \"NEW\" },\r\n                  { value: \"in_progress\", label: \"В работе\", color: \"#f59e0b\", badge: \"SLA 2ч\" },\r\n                  { value: \"done\", label: \"Завершён\", color: \"#22c55e\" },\r\n                  { value: \"archived\", label: \"Архив\", color: \"#94a3b8\", badge: \"OLD\", disabled: true },\r\n                ]}\r\n                label=\"Статус обращения\"\r\n                value={val}\r\n                onChange={(nextValue) => setVal(nextValue)} />\r\n        </div>\r\n    );\r\n};"
+        },
+        {
+          "id": "design-system-select--minimal",
+          "name": "Минимальный",
+          "snippet": "const Minimal = () => <div style={{ maxWidth: 260 }}>\r\n    <Select\r\n        size=\"m\"\r\n        placeholder=\"Выберите вариант\"\r\n        options={[\"Вариант 1\", \"Вариант 2\", \"Вариант 3\"]} />\r\n</div>;"
+        },
+        {
+          "id": "design-system-select--colorful-options",
+          "name": "Цветные маркеры и бейджи",
+          "snippet": "const ColorfulOptions = () => (\r\n  <div style={{ maxWidth: 340 }}>\r\n    <Select\r\n      label=\"Приоритет\"\r\n      defaultValue=\"high\"\r\n      options={[\r\n        { value: \"critical\", label: \"Критичный\", color: \"#ef4444\", badge: \"P1\" },\r\n        { value: \"high\", label: \"Высокий\", color: \"#f59e0b\", badge: \"P2\" },\r\n        { value: \"normal\", label: \"Обычный\", color: \"#2196f3\", badge: \"P3\" },\r\n        { value: \"low\", label: \"Низкий\", color: \"#22c55e\" },\r\n        { value: \"frozen\", label: \"Заморожен\", color: \"#94a3b8\", badge: \"LOCK\", disabled: true },\r\n      ]}\r\n    />\r\n  </div>\r\n);"
+        },
+        {
+          "id": "design-system-select--states",
+          "name": "Состояния",
+          "snippet": "const States = () => (\r\n  <div style={{ display: \"grid\", gridTemplateColumns: \"repeat(auto-fit, minmax(220px, 1fr))\", gap: 20 }}>\r\n    <Select\r\n      label=\"Ошибка валидации\"\r\n      options={STATUS_OPTIONS}\r\n      placeholder=\"Выберите статус\"\r\n      error\r\n      msg=\"Обязательное поле\"\r\n    />\r\n    <Select\r\n      label=\"Недоступно (disabled)\"\r\n      options={STATUS_OPTIONS}\r\n      defaultValue=\"new\"\r\n      disabled\r\n    />\r\n    <Select\r\n      label=\"Пустой список\"\r\n      options={[]}\r\n      placeholder=\"Нет элементов\"\r\n      emptyText=\"Список пуст\"\r\n    />\r\n    <Select\r\n      label=\"Длинный список (скролл)\"\r\n      options={LONG_OPTIONS}\r\n      defaultValue=\"item-3\"\r\n    />\r\n  </div>\r\n);"
+        },
+        {
+          "id": "design-system-select--size-scale",
+          "name": "Размеры",
+          "snippet": "const SizeScale = () => (\r\n  <div style={{ display: \"flex\", flexDirection: \"column\", gap: 16, maxWidth: 320 }}>\r\n    {SIZE_KEYS.map((size) => (\r\n      <Select\r\n        key={size}\r\n        size={size}\r\n        label={`size=${size}`}\r\n        defaultValue=\"new\"\r\n        options={STATUS_OPTIONS}\r\n      />\r\n    ))}\r\n  </div>\r\n);"
+        },
+        {
+          "id": "design-system-select--themes",
+          "name": "Темы",
+          "snippet": "const Themes = () => (\r\n  <div style={{ display: \"flex\", flexDirection: \"column\", gap: 20 }}>\r\n    {[\"light\", \"dark\", \"gray\"].map((themeName) => (\r\n      <ThemeProvider key={themeName} theme={themeName}>\r\n        <Main style={{ padding: 20, borderRadius: 8, minHeight: 240 }}>\r\n          <div style={{ display: \"flex\", flexDirection: \"column\", gap: 8, maxWidth: 320 }}>\r\n            <ThemedLabel>Тема: {themeName}</ThemedLabel>\r\n            <Select\r\n              label=\"Статус\"\r\n              defaultValue=\"in_progress\"\r\n              options={STATUS_OPTIONS}\r\n            />\r\n          </div>\r\n        </Main>\r\n      </ThemeProvider>\r\n    ))}\r\n  </div>\r\n);"
+        }
+      ],
+      "import": "import { Main, Select, ThemeProvider } from '@dmc/ui';"
     },
     "design-system-sidedrawer": {
       "id": "design-system-sidedrawer",
@@ -378,13 +677,20 @@
         "description": "",
         "methods": [],
         "displayName": "SideDrawer",
-        "definedInFile": "C:\\Frontend\\dmc-ui\\src\\lib\\components\\cc-v4\\SideDrawer.jsx",
+        "definedInFile": "C:\\Frontend\\dmc-ui\\src\\lib\\components\\SideDrawer.jsx",
         "actualName": "SideDrawer",
         "exportName": "SideDrawer",
         "props": {
           "open": {
             "defaultValue": {
               "value": "true",
+              "computed": false
+            },
+            "required": false
+          },
+          "animation_background": {
+            "defaultValue": {
+              "value": "2",
               "computed": false
             },
             "required": false
@@ -425,6 +731,36 @@
           "id": "design-system-sidedrawer--custom-width",
           "name": "Ширина (w)",
           "snippet": "const CustomWidth = () => (\r\n  <Main style={{ padding: 24, minHeight: 200 }}>\r\n    <SideDrawer open usePortal={false} w=\"360px\" title=\"Узкая панель\">\r\n      <div style={bodyStyle}>\r\n        <p style={muted}>Ширина задана через w=&quot;360px&quot;.</p>\r\n      </div>\r\n    </SideDrawer>\r\n  </Main>\r\n);"
+        },
+        {
+          "id": "design-system-sidedrawer--no-background-animation",
+          "name": "Фон 0 — без анимации",
+          "snippet": "const NoBackgroundAnimation = () => <DrawerDemo animation_background={0} />;"
+        },
+        {
+          "id": "design-system-sidedrawer--fade-background",
+          "name": "Фон 1 — Fade",
+          "snippet": "const FadeBackground = () => <DrawerDemo animation_background={1} />;"
+        },
+        {
+          "id": "design-system-sidedrawer--blur-fade-background",
+          "name": "Фон 2 — Blur + Fade",
+          "snippet": "const BlurFadeBackground = () => <DrawerDemo animation_background={2} />;"
+        },
+        {
+          "id": "design-system-sidedrawer--reveal-background",
+          "name": "Фон 3 — Radial Reveal",
+          "snippet": "const RevealBackground = () => <DrawerDemo animation_background={3} />;"
+        },
+        {
+          "id": "design-system-sidedrawer--gradient-background",
+          "name": "Фон 4 — Gradient",
+          "snippet": "const GradientBackground = () => <DrawerDemo animation_background={4} />;"
+        },
+        {
+          "id": "design-system-sidedrawer--spotlight-background",
+          "name": "Фон 5 — Spotlight",
+          "snippet": "const SpotlightBackground = () => <DrawerDemo animation_background={5} />;"
         }
       ],
       "import": "import { Main, SideDrawer, SideDrawerCloseButton } from '@dmc/ui';"
@@ -443,7 +779,7 @@
         "description": "Типографический текст с вариантами оформления.",
         "methods": [],
         "displayName": "Text",
-        "definedInFile": "C:\\Frontend\\dmc-ui\\src\\lib\\components\\cc-v4\\Text.jsx",
+        "definedInFile": "C:\\Frontend\\dmc-ui\\src\\lib\\components\\Text.jsx",
         "actualName": "Text",
         "exportName": "Text",
         "props": {
@@ -465,15 +801,20 @@
         {
           "id": "design-system-text--minimal",
           "name": "Минимальный",
-          "snippet": "const Minimal = () => <Text>Текст по умолчанию (span)</Text>;"
+          "snippet": "const Minimal = () => <Text size=\"m\">Текст по умолчанию (span)</Text>;"
+        },
+        {
+          "id": "design-system-text--size-scale",
+          "name": "Размеры",
+          "snippet": "const SizeScale = () => (\r\n  <div style={{ display: \"flex\", flexDirection: \"column\", gap: 8 }}>\r\n    {SIZE_KEYS.map((size) => (\r\n      <Text key={size} size={size} variant=\"p\">\r\n        size={size} — абзац\r\n      </Text>\r\n    ))}\r\n  </div>\r\n);"
         }
       ],
       "import": "import { Main, Text } from '@dmc/ui';"
     },
-    "design-system-themetoggle": {
-      "id": "design-system-themetoggle",
-      "name": "ThemeToggle",
-      "path": "./src/stories/ThemeToggle.stories.jsx",
+    "design-system-themeselect": {
+      "id": "design-system-themeselect",
+      "name": "ThemeSelect",
+      "path": "./src/stories/ThemeSelect.stories.jsx",
       "jsDocTags": {
         "type": [
           "{import('@storybook/react-vite').Meta}"
@@ -481,16 +822,23 @@
       },
       "description": "",
       "reactDocgen": {
-        "description": "Переключатель темы на базе Toggle с иконками луны и солнца в треке.",
+        "description": "",
         "methods": [],
-        "displayName": "ThemeToggle",
-        "definedInFile": "C:\\Frontend\\dmc-ui\\src\\lib\\components\\cc-v4\\ThemeToggle.jsx",
-        "actualName": "ThemeToggle",
-        "exportName": "ThemeToggle",
+        "displayName": "ThemeSelect",
+        "definedInFile": "C:\\Frontend\\dmc-ui\\src\\lib\\components\\ThemeSelect.jsx",
+        "actualName": "ThemeSelect",
+        "exportName": "ThemeSelect",
         "props": {
           "label": {
             "defaultValue": {
-              "value": "\"Тёмная тема\"",
+              "value": "\"Тема\"",
+              "computed": false
+            },
+            "required": false
+          },
+          "options": {
+            "defaultValue": {
+              "value": "[\r\n  { value: \"light\", label: \"Светлая\" },\r\n  { value: \"dark\", label: \"Тёмная\" },\r\n  { value: \"gray\", label: \"Серая\" },\r\n]",
               "computed": false
             },
             "required": false
@@ -506,22 +854,22 @@
       },
       "stories": [
         {
-          "id": "design-system-themetoggle--with-preview",
+          "id": "design-system-themeselect--with-preview",
           "name": "С Box",
-          "snippet": "const WithPreview = () => (\r\n  <Main style={{ padding: 24 }}>\r\n    <ThemeToggle />\r\n    <Box title=\"Карточка\" style={{ marginTop: 16 }}>\r\n      Контент меняет оформление при смене темы в toolbar или переключателе.\r\n    </Box>\r\n  </Main>\r\n);"
+          "snippet": "const WithPreview = () => (\r\n  <Main style={{ padding: 24 }}>\r\n    <ThemeSelect />\r\n    <Box title=\"Карточка\" style={{ marginTop: 16 }}>\r\n      Контент меняет оформление при смене темы в toolbar или в списке.\r\n    </Box>\r\n  </Main>\r\n);"
         },
         {
-          "id": "design-system-themetoggle--minimal",
+          "id": "design-system-themeselect--minimal",
           "name": "Минимальный",
-          "snippet": "const Minimal = () => <ThemeToggle label=\"\" />;"
+          "snippet": "const Minimal = () => <ThemeSelect label=\"\" />;"
         },
         {
-          "id": "design-system-themetoggle--controlled",
+          "id": "design-system-themeselect--controlled",
           "name": "Controlled",
           "snippet": "const Controlled = () => <ControlledDemo />;"
         }
       ],
-      "import": "import { Box, Main, ThemeProvider, ThemeToggle } from '@dmc/ui';"
+      "import": "import { Box, Main, ThemeProvider, ThemeSelect } from '@dmc/ui';"
     },
     "design-system-toggle": {
       "id": "design-system-toggle",
@@ -537,7 +885,7 @@
         "description": "",
         "methods": [],
         "displayName": "Toggle",
-        "definedInFile": "C:\\Frontend\\dmc-ui\\src\\lib\\components\\cc-v4\\Toggle.jsx",
+        "definedInFile": "C:\\Frontend\\dmc-ui\\src\\lib\\components\\Toggle.jsx",
         "actualName": "Toggle",
         "exportName": "Toggle",
         "props": {
@@ -561,17 +909,22 @@
         {
           "id": "design-system-toggle--with-label",
           "name": "С подписью",
-          "snippet": "const WithLabel = () => <Toggle active label=\"Мои\" />;"
+          "snippet": "function WithLabel(args) {\r\n    const [, updateArgs] = useArgs();\r\n    const { variant = \"switch\" } = args;\r\n\r\n    return (\r\n        <Toggle\r\n            size=\"m\"\r\n            active\r\n            label=\"Мои\"\r\n            onChange={\r\n              variant === \"text\"\r\n                ? args.onChange\r\n                : (next) => updateArgs({ active: next })\r\n            } />\r\n    );\r\n}"
         },
         {
           "id": "design-system-toggle--switch-only",
           "name": "Только switch",
-          "snippet": "const SwitchOnly = () => <Toggle active={false} />;"
+          "snippet": "function SwitchOnly(args) {\r\n    const [, updateArgs] = useArgs();\r\n    const { variant = \"switch\" } = args;\r\n\r\n    return (\r\n        <Toggle\r\n            size=\"m\"\r\n            active={false}\r\n            onChange={\r\n              variant === \"text\"\r\n                ? args.onChange\r\n                : (next) => updateArgs({ active: next })\r\n            } />\r\n    );\r\n}"
         },
         {
           "id": "design-system-toggle--text-only",
           "name": "Только текст",
-          "snippet": "const TextOnly = () => <Toggle variant=\"text\" label=\"Подпись без переключателя\" />;"
+          "snippet": "function TextOnly(args) {\r\n    const [, updateArgs] = useArgs();\r\n    const { variant = \"switch\" } = args;\r\n\r\n    return (\r\n        <Toggle\r\n            size=\"m\"\r\n            variant=\"text\"\r\n            label=\"Подпись без переключателя\"\r\n            onChange={\r\n              variant === \"text\"\r\n                ? args.onChange\r\n                : (next) => updateArgs({ active: next })\r\n            } />\r\n    );\r\n}"
+        },
+        {
+          "id": "design-system-toggle--size-scale",
+          "name": "Размеры",
+          "snippet": "const SizeScale = () => (\r\n  <div style={{ display: \"flex\", flexDirection: \"column\", gap: 12 }}>\r\n    {SIZE_KEYS.map((size) => (\r\n      <Toggle key={size} size={size} active label={`size=${size}`} onChange={() => {}} />\r\n    ))}\r\n  </div>\r\n);"
         }
       ],
       "import": "import { Main, Toggle } from '@dmc/ui';"
@@ -579,6 +932,6 @@
   },
   "meta": {
     "docgen": "react-docgen",
-    "durationMs": 897
+    "durationMs": 509
   }
 }
