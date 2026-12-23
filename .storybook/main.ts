@@ -1,6 +1,11 @@
 import type { StorybookConfig } from "@storybook/react-vite";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { mergeConfig } from "vite";
-import viteConfig from "../vite.config.ts";
+import { dmcTokensCssPlugin } from "../vite.dmc-tokens-plugin.ts";
+
+const storybookDir = path.dirname(fileURLToPath(import.meta.url));
+const rootDir = path.resolve(storybookDir, "..");
 
 const config: StorybookConfig = {
   stories: ["../src/**/*.mdx", "../src/**/*.stories.@(ts|tsx)"],
@@ -13,10 +18,14 @@ const config: StorybookConfig = {
   ],
   framework: "@storybook/react-vite",
   async viteFinal(config) {
-    // Только define и alias — полный viteConfig дублирует @vitejs/plugin-react и ломает preview.
     return mergeConfig(config, {
-      define: viteConfig.define,
-      resolve: viteConfig.resolve,
+      resolve: {
+        alias: {
+          "@": path.resolve(rootDir, "./src"),
+          "#": path.resolve(rootDir, "."),
+        },
+      },
+      plugins: [dmcTokensCssPlugin()],
     });
   },
 };

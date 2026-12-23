@@ -3,23 +3,23 @@
   "version": "1.0.0",
   "description": "DMC CC-V4 UI components and Storybook",
   "type": "module",
+  "types": "./dist/index.d.ts",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "exports": {
     ".": {
+      "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
     },
-    "./styles.css": "./src/styles/dmc-ui.css",
-    "./style.css": "./style.css"
+    "./styles.css": "./dist/styles.css"
   },
   "files": [
-    "dist",
-    "src/styles",
-    "style.css"
+    "dist"
   ],
   "scripts": {
-    "build": "vite build",
+    "build": "vite build && tsc -p tsconfig.build.json",
+    "test:storybook": "vitest run --project storybook",
     "prepare": "npm run build",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
@@ -31,7 +31,7 @@
     "react-dom": ">=18.0.0"
   },
   "devDependencies": {
-    "@chromatic-com/storybook": "latest",
+    "@chromatic-com/storybook": "5.4.0",
     "@storybook/addon-a11y": "^10.6.1",
     "@storybook/addon-docs": "^10.6.1",
     "@storybook/addon-mcp": "^10.6.1",
@@ -41,16 +41,16 @@
     "@types/react": "^18.3.31",
     "@types/react-dom": "^18.3.7",
     "@vitejs/plugin-react": "^4.3.4",
-    "@vitest/browser-playwright": "latest",
-    "@vitest/coverage-v8": "latest",
+    "@vitest/browser-playwright": "5.0.3",
+    "@vitest/coverage-v8": "5.0.3",
     "jsdom": "^29.1.1",
-    "playwright": "latest",
+    "playwright": "1.64.0",
     "react": ">=18.0.0",
     "react-dom": ">=18.0.0",
     "storybook": "^10.6.1",
     "typescript": "^7.0.2",
     "vite": "^6.0.3",
-    "vitest": "latest"
+    "vitest": "5.0.3"
   },
   "keywords": [],
   "author": "",

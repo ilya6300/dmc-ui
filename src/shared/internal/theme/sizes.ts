@@ -1,11 +1,11 @@
 /** Шкала размеров: xs | s | m | l | xl. База `m` = прежний визуальный эталон. */
 
-import { controlSizes } from "./metrics";
-import type { ScaleSizeKey } from "./parse-style-css";
+import { SIZE_KEYS, SIZE_TOKENS, type SizeKey } from "../../tokens/sizes";
+import type { ScaleSizeKey } from "./metrics";
 
-export const SIZE_KEYS = ["xs", "s", "m", "l", "xl"] as const;
+export { SIZE_KEYS };
 
-export type SizeName = (typeof SIZE_KEYS)[number];
+export type SizeName = SizeKey;
 
 function px(value: string | undefined): number {
   if (value == null) return 0;
@@ -13,9 +13,9 @@ function px(value: string | undefined): number {
   return Number.isFinite(next) ? next : 0;
 }
 
-const m = controlSizes.m;
+const m = SIZE_TOKENS.m;
 
-/** Эталон `m` — из scale.css (через parse). */
+/** Эталон `m` — из tokens/sizes.ts. */
 export const LEGACY_M_TOKENS = {
   controlMinHeight: px(m.controlMinHeight),
   controlPaddingY: px(m.controlPaddingY),
@@ -35,7 +35,7 @@ export const LEGACY_M_TOKENS = {
 
 export const FONT_SCALE: Record<SizeName, number> = SIZE_KEYS.reduce(
   (acc, key: ScaleSizeKey) => {
-    acc[key] = Number.parseFloat(controlSizes[key]?.fontScale ?? "1") || 1;
+    acc[key] = Number.parseFloat(SIZE_TOKENS[key].fontScale) || 1;
     return acc;
   },
   {} as Record<SizeName, number>,

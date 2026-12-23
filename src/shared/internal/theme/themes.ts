@@ -1,11 +1,10 @@
-/** Палитры тем для useTheme().colors — парсятся из style.css. */
+/** Палитры тем для useTheme().colors — из src/shared/tokens/colors.ts. */
 
-import { parseThemesFromCss } from "./parse-style-css";
-import { styleCss } from "./theme-css-modules";
+import { THEME_PALETTES, type ThemeId } from "../../tokens/colors";
 
 const CARD_SHADOW_OFFSET_Y = 4;
 
-export type ThemeName = "light" | "dark" | "gray";
+export type ThemeName = ThemeId;
 export type ThemeChoice = ThemeName;
 
 type SemanticColors = {
@@ -42,8 +41,6 @@ export type ThemeColors = Omit<SemanticColors, "inputTextPrimary" | "inputTextMu
   inputTextMuted: string;
 };
 
-const parsedThemes = parseThemesFromCss(styleCss) as Record<ThemeName, SemanticColors>;
-
 /** `shadow` — blur тени карточки в px; 0 — без тени. */
 export function getCardShadow(
   colors: Pick<ThemeColors, "cardShadowColor">,
@@ -52,6 +49,30 @@ export function getCardShadow(
   if (shadow === 0) return "none";
   const color = colors.cardShadowColor ?? "rgba(0, 0, 0, 0.25)";
   return `0 ${CARD_SHADOW_OFFSET_Y}px ${shadow}px ${color}`;
+}
+
+function paletteToSemantic(themeId: ThemeId): SemanticColors {
+  const palette = THEME_PALETTES[themeId];
+  return {
+    background: palette.background,
+    surface: palette.surface,
+    textPrimary: palette.textPrimary,
+    textSecondary: palette.textSecondary,
+    inputTextPrimary: palette.inputTextPrimary,
+    inputTextMuted: palette.inputTextMuted,
+    border: palette.border,
+    primary: palette.primary,
+    secondary: palette.secondary,
+    success: palette.success,
+    warning: palette.warning,
+    error: palette.error,
+    mastBlue: palette.secondary,
+    mastYellow: palette.warning,
+    cardShadowColor: palette.cardShadowColor,
+    focusBg: palette.focusBg,
+    toggleTrackOff: palette.toggleTrackOff,
+    knob: palette.knob,
+  };
 }
 
 function withLegacyAliases(semantic: SemanticColors): ThemeColors {
@@ -63,7 +84,7 @@ function withLegacyAliases(semantic: SemanticColors): ThemeColors {
     textMuted: semantic.textSecondary,
     bgCard: semantic.surface,
     borderLight: `1px solid ${semantic.border}`,
-    lightGrey: parsedThemes.light?.border ?? semantic.border,
+    lightGrey: THEME_PALETTES.light.border,
     borderInput: semantic.border,
     inputTextPrimary: semantic.inputTextPrimary ?? semantic.textPrimary,
     inputTextMuted: semantic.inputTextMuted ?? semantic.textSecondary,
@@ -72,8 +93,8 @@ function withLegacyAliases(semantic: SemanticColors): ThemeColors {
 
 function buildThemes(): Record<ThemeName, ThemeColors> {
   const out = {} as Record<ThemeName, ThemeColors>;
-  for (const themeId of Object.keys(parsedThemes) as ThemeName[]) {
-    out[themeId] = withLegacyAliases(parsedThemes[themeId]);
+  for (const themeId of Object.keys(THEME_PALETTES) as ThemeId[]) {
+    out[themeId] = withLegacyAliases(paletteToSemantic(themeId));
   }
   return out;
 }

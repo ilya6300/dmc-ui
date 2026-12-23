@@ -12,7 +12,7 @@
 }
 
 .dmc-theme-select-control {
-  font-family: Montserrat, sans-serif;
+  font-family: var(--dmc-font-family);
   font-size: 13px;
   line-height: 1.35;
   min-height: 37px;

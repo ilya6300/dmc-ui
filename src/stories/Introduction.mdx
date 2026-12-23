@@ -30,7 +30,7 @@ export function Page() {
 
 ## Тема
 
-Обёрните приложение в `ThemeProvider`. На корне: `data-dmc-theme` (`light`, `dark` или `gray`, палитра из `style.css`). Отступы и метрики — **фиксированные** CSS-токены (`--dmc-spacing`, `--dmc-padding`, …), значения меняются только через `data-dmc-size` (не из JS).
+Обёрните приложение в `ThemeProvider`. На корне: класс `.dmc-ui-root`, атрибут `data-dmc-theme` (`light`, `dark` или `gray`); палитры и шкала размеров — из `src/shared/tokens` (CSS: `virtual:dmc-tokens.css` / `dist/styles.css`). Отступы и метрики — **фиксированные** CSS-токены (`--dmc-spacing`, `--dmc-padding`, …), значения меняются только через `data-dmc-size` (не из JS).
 
 ```jsx
 import { useTheme, themes } from "@dmc/ui";
@@ -59,6 +59,7 @@ const [theme, setTheme] = useState("light");
 | [Message](?path=/docs/design-system-message--docs) | Компонент `Message` + imperative `message.*` / `useMessage()` |
 | [Box](?path=/docs/design-system-box--docs) | Карточка контента |
 | [Container](?path=/docs/design-system-container--docs) | Flex-группировка (колонка / строка) |
+| [ContainerBorderTitle](?path=/docs/design-system-container-border-title--docs) | Рамка с заголовком на верхней границе |
 | [Button](?path=/docs/design-system-button--docs) | Кнопка |
 | [Toggle](?path=/docs/design-system-toggle--docs) | Переключатель |
 | [ThemeSelect](?path=/docs/design-system-theme-select--docs) | Выбор светлой, тёмной и серой темы |
@@ -66,6 +67,7 @@ const [theme, setTheme] = useState("light");
 | [SideDrawer](?path=/docs/design-system-side-drawer--docs) | Боковая панель |
 | [Modal](?path=/docs/design-system-modal--docs) | Диалог (маска, resize/drag, form-футер, `modal.*`) |
 | [Input](?path=/docs/design-system-input--docs) | Поле ввода (text / number / key) |
+| [Select](?path=/docs/design-system-select--docs) | Выпадающий список (одиночный выбор) |
 | [MarkupTable](?path=/docs/design-system-markuptable--docs) | Семантическая разметка таблицы (без данных) |
 | [Spinner](?path=/docs/design-system-spinner--docs) | Индикатор загрузки (несколько вариантов) |
 | [Progress](?path=/docs/design-system-progress--docs) | Прогресс bar / circle |

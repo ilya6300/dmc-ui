@@ -1,24 +1,9 @@
 import { useEffect, useState, type CSSProperties, type MouseEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { useTheme } from "../theme-context";
 import { mergeStyle } from "../../lib";
+import { useTheme } from "../theme-context";
 import "./side-drawer.css";
 import { SiteModalHeader } from "./site-modal-header";
-
-const CLOSE_BTN_BASE: CSSProperties = {
-  display: "inline-flex",
-  alignItems: "center",
-  justifyContent: "center",
-  width: 36,
-  height: 36,
-  padding: 0,
-  borderRadius: 6,
-  cursor: "pointer",
-  transition:
-    "border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease",
-};
-
-const CLOSE_BTN_FOCUS: CSSProperties = { outline: "none" };
 
 export type SideDrawerCloseButtonProps = {
   onClick?: (event: MouseEvent<HTMLButtonElement>) => void;
@@ -27,36 +12,14 @@ export type SideDrawerCloseButtonProps = {
 };
 
 export function SideDrawerCloseButton({ onClick, title = "Закрыть", style }: SideDrawerCloseButtonProps) {
-  const { colors } = useTheme();
-  const [hover, setHover] = useState(false);
-  const [focused, setFocused] = useState(false);
-  const highlighted = hover || focused;
-
   return (
     <button
       type="button"
+      className="dmc-ui-drawer-close"
       title={title}
       aria-label={title}
       onClick={onClick}
-      style={mergeStyle(
-        CLOSE_BTN_BASE,
-        {
-          border: `1px solid ${colors.borderInput}`,
-          background: colors.bgCard,
-          color: colors.textMuted,
-        },
-        highlighted && {
-          borderColor: colors.mainBlue1,
-          color: colors.mainBlue1,
-          backgroundColor: colors.focusBg,
-        },
-        focused && CLOSE_BTN_FOCUS,
-        style,
-      )}
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
-      onFocus={() => setFocused(true)}
-      onBlur={() => setFocused(false)}
+      style={mergeStyle(undefined, style)}
     >
       <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
         <path
@@ -71,57 +34,10 @@ export function SideDrawerCloseButton({ onClick, title = "Закрыть", style
   );
 }
 
-const LAYOUT_STYLE: CSSProperties = {
-  display: "flex",
-  flexDirection: "column",
-  alignItems: "center",
-  justifyContent: "center",
-  width: "100%",
-  flex: 1,
-  minHeight: 0,
-};
-
-const PANEL_STYLE: CSSProperties = {
-  display: "flex",
-  flexDirection: "column",
-  flex: 1,
-  minHeight: 0,
-  gap: 16,
-  width: "100%",
-};
-
-const FOOTER_STYLE: CSSProperties = {
-  display: "flex",
-  flexWrap: "wrap",
-  gap: 8,
-  justifyContent: "flex-end",
-  width: "100%",
-  marginTop: 16,
-};
-
-const ROOT_BASE: CSSProperties = {
-  position: "fixed",
-  zIndex: 3,
-  top: 0,
-  right: 0,
-  bottom: 0,
-  boxShadow: "0 0 10px 1px #00000070",
-  borderRadius: 3,
-  height: "100%",
-  minHeight: 500,
-  padding: "20px 24px",
-  overflowY: "auto",
-  overflowX: "hidden",
-  display: "flex",
-  alignItems: "center",
-  flexDirection: "column",
-  boxSizing: "border-box",
-  transition: "transform 0.6s ease, opacity 0.6s ease",
-};
-
 export type SideDrawerProps = {
   open?: boolean;
   onClose?: () => void;
+  animation_background?: number;
   title?: ReactNode;
   titleId?: string;
   toolbar?: ReactNode;
@@ -139,6 +55,7 @@ export type SideDrawerProps = {
 export function SideDrawer({
   open = true,
   onClose,
+  animation_background = 2,
   title,
   titleId,
   toolbar,
@@ -152,7 +69,7 @@ export function SideDrawer({
   usePortal = true,
   closeOnBackdrop = true,
 }: SideDrawerProps) {
-  const { colors } = useTheme();
+  const { theme } = useTheme();
   const [entered, setEntered] = useState(false);
 
   useEffect(() => {
@@ -199,44 +116,37 @@ export function SideDrawer({
   };
 
   const headerToolbar = toolbar ?? headerActions;
-
-  const rootMotion: CSSProperties = {
-    transform: entered ? "translateX(0)" : "translateX(100%)",
-    opacity: entered ? 1 : 0.92,
-  };
+  const backgroundAnimation =
+    Number.isInteger(Number(animation_background)) &&
+    Number(animation_background) >= 0 &&
+    Number(animation_background) <= 5
+      ? Number(animation_background)
+      : 2;
 
   const content = (
     <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby={titleId}
+      className="dmc-ui-modal-background"
+      data-animation-background={backgroundAnimation}
       onClick={handleBackdropClick}
-      style={mergeStyle(
-        ROOT_BASE,
-        { background: colors.bgCard, color: colors.textPrimary },
-        rootMotion,
-        w != null && { width: w },
-        rootStyle,
-      )}
     >
       <div
-        style={mergeStyle(LAYOUT_STYLE, layoutStyle)}
-        onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        className="dmc-ui-drawer"
+        data-dmc-theme={theme}
+        data-entered={entered ? "true" : "false"}
+        style={mergeStyle(w != null ? { width: w } : undefined, rootStyle)}
       >
-        <section
-          style={mergeStyle(PANEL_STYLE, style)}
-          aria-labelledby={titleId}
-        >
-          {title ? (
-            <SiteModalHeader
-              title={title}
-              titleId={titleId}
-              toolbar={headerToolbar}
-            />
-          ) : null}
-          {children}
-        </section>
-        {footer ? <div style={FOOTER_STYLE}>{footer}</div> : null}
+        <div className="dmc-ui-drawer-layout" style={layoutStyle}>
+          <section className="dmc-ui-drawer-body" style={style} aria-labelledby={titleId}>
+            {title ? (
+              <SiteModalHeader title={title} titleId={titleId} toolbar={headerToolbar} />
+            ) : null}
+            {children}
+          </section>
+          {footer ? <div className="dmc-ui-drawer-footer">{footer}</div> : null}
+        </div>
       </div>
     </div>
   );

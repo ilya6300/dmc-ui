@@ -1,6 +1,7 @@
 import { useState, type CSSProperties, type MouseEvent } from "react";
 import { resolveSize, type SizeName } from "../theme-context";
 import { cls, mergeStyle } from "../../lib";
+import "./radio-btn.css";
 
 export type RadioBtnItem = {
   name: string;

@@ -19,7 +19,7 @@ function LayoutHeader({ children, style, className, ...rest }: LayoutHeaderProps
       style={mergeStyle(
         {
           color: colors.textPrimary,
-          background: colors.bgCard,
+          background: colors.surface,
         },
         style,
       )}
@@ -45,7 +45,7 @@ function LayoutFooter({ children, style, className, ...rest }: LayoutFooterProps
       style={mergeStyle(
         {
           color: colors.textPrimary,
-          background: colors.bgCard,
+          background: colors.surface,
         },
         style,
       )}

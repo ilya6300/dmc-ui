@@ -33,7 +33,7 @@ export function ThemeProvider({
   }, []);
 
   return (
-    <div className="dmc-root" data-dmc-theme={theme}>
+    <div className="dmc-ui-root" data-dmc-theme={theme}>
       {children}
       <FeedbackHost />
     </div>

@@ -1,6 +1,7 @@
 import type { CSSProperties, ElementType } from "react";
 import { resolveSize, useTheme, type SizeName } from "../theme-context";
 import { cls, mergeStyle } from "../../lib";
+import "./icon.css";
 
 type IconComponentSource = {
   component?: ElementType;

@@ -61,7 +61,7 @@ type Story = StoryObj<typeof meta>;
 
 const demoBox = (label: string) => (
   <Box w="auto" style={{ padding: 12, minWidth: 72 }}>
-    <span style={{ fontSize: 14, color: tokens.textMuted }}>{label}</span>
+    <span style={{ fontSize: 14, color: tokens.textSecondary }}>{label}</span>
   </Box>
 );
 

@@ -34,10 +34,12 @@ describe("getThemeColors", () => {
     expect(themes.light.cardShadow).toBe("0 4px 12px rgba(0, 0, 0, 0.25)");
   });
 
-  it("exposes secondary success warning from style.css", () => {
+  it("exposes secondary success warning from tokens", () => {
     expect(themes.light.secondary).toBe("#236192");
-    expect(themes.light.success).toBe("#24bd2c");
+    expect(themes.light.success).toBe("#3cab42");
     expect(themes.light.warning).toBe("#f0b323");
+    expect(themes.dark.error).toBe("#df2727");
+    expect(themes.gray.error).toBe("#df2727");
   });
 });
 

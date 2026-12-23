@@ -111,9 +111,9 @@ function AntdBasicDemo() {
   const bar: CSSProperties = { padding: "0 24px", minHeight: 48, display: "flex", alignItems: "center" };
 
   return (
-    <Main style={{ minHeight: 360, background: colors.bgCard }}>
+    <Main style={{ minHeight: 360, background: colors.surface }}>
       <Layout style={{ minHeight: 360 }}>
-        <Header style={{ ...bar, background: colors.mainBlue1, color: "#fff" }}>Шапка приложения</Header>
+        <Header style={{ ...bar, background: colors.primary, color: "#fff" }}>Шапка приложения</Header>
         <Layout>
           <Sider width={200} theme="dark">
             Пункты меню

@@ -512,7 +512,7 @@ export function Modal({
           width: box.width,
           height: box.height,
           margin: 0,
-          background: colors.bgCard,
+          background: colors.surface,
           color: colors.textPrimary,
         },
         originVars,
@@ -522,7 +522,7 @@ export function Modal({
         {
           width: toCssSize(width, 520),
           height: height != null ? toCssSize(height, parseSizePx(height, MODAL_MIN_HEIGHT)) : undefined,
-          background: colors.bgCard,
+          background: colors.surface,
           color: colors.textPrimary,
         },
         originVars,

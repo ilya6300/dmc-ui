@@ -114,7 +114,7 @@ function Sections({ children }: { children: ReactNode }) {
 
 function StatusText({ status }: { status: string }) {
   const { colors } = useTheme();
-  const color = status === "active" ? colors.success : status === "draft" ? colors.warning : colors.textMuted;
+  const color = status === "active" ? colors.success : status === "draft" ? colors.warning : colors.textSecondary;
   return <span style={{ color }}>{status}</span>;
 }
 

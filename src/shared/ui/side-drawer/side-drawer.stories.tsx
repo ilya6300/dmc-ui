@@ -4,13 +4,13 @@ import { Main, SideDrawer, SideDrawerCloseButton, tokens } from "../../../index"
 import { importBlock, ROOT_NOTE } from "../../../stories/docsFragments";
 
 const bodyStyle: CSSProperties = { flex: 1, minHeight: 0 };
-const muted: CSSProperties = { color: tokens.textMuted, fontSize: 14, margin: 0 };
+const muted: CSSProperties = { color: tokens.textSecondary, fontSize: 14, margin: 0 };
 
 const openBtn: CSSProperties = {
   padding: "8px 16px",
   borderRadius: 6,
   border: "none",
-  background: tokens.mainBlue1,
+  background: tokens.primary,
   color: "#fff",
   cursor: "pointer",
 };

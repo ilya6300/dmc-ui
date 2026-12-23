@@ -1,6 +1,7 @@
 import type { CSSProperties, MouseEvent, ReactNode } from "react";
 import { resolveSize, type SizeName } from "../theme-context";
 import { cls, mergeStyle } from "../../lib";
+import "./toggle.css";
 
 export type ToggleProps = {
   active?: boolean;

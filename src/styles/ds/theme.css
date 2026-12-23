@@ -1,5 +1,12 @@
-/* Семантические цвета тем — style.css в корне пакета */
+/* Семантические цвета тем — из src/shared/tokens */
 
-.dmc-root {
+[data-dmc-theme],
+[data-dmc-theme] *,
+.dmc-ui-root,
+.dmc-ui-root * {
+  font-family: var(--dmc-font-family);
+}
+
+.dmc-ui-root {
   color: var(--dmc-color-text-primary);
 }

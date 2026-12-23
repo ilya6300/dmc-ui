@@ -73,7 +73,7 @@ describe("useTheme", () => {
         </ThemeProvider>,
       );
     });
-    const host = container.querySelector(".dmc-root") as HTMLElement;
+    const host = container.querySelector(".dmc-ui-root") as HTMLElement;
     expect(host.getAttribute("data-dmc-theme")).toBe("dark");
     expect(host.style.getPropertyValue("--dmc-color-primary")).toBe("");
     act(() => {

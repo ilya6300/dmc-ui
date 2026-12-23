@@ -55,8 +55,8 @@ function DefaultTrigger({
       aria-label={collapsed ? "Развернуть боковую панель" : "Свернуть боковую панель"}
       onClick={onClick}
       style={{
-        borderColor: colors.borderInput,
-        background: colors.bgCard,
+        borderColor: colors.border,
+        background: colors.surface,
         color: colors.textSecondary,
       }}
     >

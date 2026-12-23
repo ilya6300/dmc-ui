@@ -2,7 +2,8 @@ import type { Preview } from "@storybook/react-vite";
 import { useEffect, useState, type ReactNode } from "react";
 import { ThemeProvider, useTheme } from "../src/shared/ui/theme-context";
 import type { ThemeChoice } from "../src/shared/ui/theme-context";
-import "../src/styles/dmc-ui.css";
+import "virtual:dmc-tokens.css";
+import "../src/styles/ds/theme.css";
 
 type StoryThemeShellProps = {
   theme?: ThemeChoice;

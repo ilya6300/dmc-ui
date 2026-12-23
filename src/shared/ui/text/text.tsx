@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { Unstyled, type Color } from "../../internal";
 import { cls } from "../../lib";
+import "./text.css";
 
 const VARIANTS = {
   subt: { tag: "span" },

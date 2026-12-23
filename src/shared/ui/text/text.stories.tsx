@@ -79,7 +79,7 @@ function AllVariantsDemo({ c, color, fz, size }: TextProps) {
         <Text variant="li" c={tone} fz={font}>Второй пункт</Text>
       </ul>
       <Text variant="span" c={tone} fz={font}>Inline (span) внутри </Text>
-      <Text variant="span" c={tone ?? colors.mastBlue} fz={font}>акцентного фрагмента</Text>
+      <Text variant="span" c={tone ?? colors.secondary} fz={font}>акцентного фрагмента</Text>
     </div>
   );
 }
