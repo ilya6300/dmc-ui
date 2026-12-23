@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState, type ReactNode } from "react";
 import { importBlock, ROOT_NOTE } from "../../../stories/docsFragments";
 import { Main } from "../main";
-import { SIZE_KEYS, ThemeProvider, useTheme } from "../theme-context";
+import { SIZE_KEYS, useTheme } from "../theme-context";
 import { Select } from "./select";
 
 const STATUS_OPTIONS = [
@@ -115,23 +115,9 @@ export const Themes: Story = {
   name: "Темы",
   parameters: { controls: { disable: true } },
   render: () => (
-    <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-      {(["light", "dark", "gray"] as const).map((themeName) => (
-        <ThemeProvider key={themeName} theme={themeName}>
-          <Main style={{ padding: 20, borderRadius: 8, minHeight: 240 }}>
-            <ThemeRow themeName={themeName} />
-          </Main>
-        </ThemeProvider>
-      ))}
+    <div style={{ display: "flex", flexDirection: "column", gap: 8, maxWidth: 320 }}>
+      <ThemedLabel>Используйте переключатель темы в панели Storybook</ThemedLabel>
+      <Select label="Статус" defaultValue="in_progress" options={STATUS_OPTIONS} />
     </div>
   ),
 };
-
-function ThemeRow({ themeName }: { themeName: string }) {
-  return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 8, maxWidth: 320 }}>
-      <ThemedLabel>Тема: {themeName}</ThemedLabel>
-      <Select label="Статус" defaultValue="in_progress" options={STATUS_OPTIONS} />
-    </div>
-  );
-}

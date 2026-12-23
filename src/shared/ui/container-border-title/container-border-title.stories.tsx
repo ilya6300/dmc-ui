@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ReactNode } from "react";
 import { importBlock, ROOT_NOTE } from "../../../stories/docsFragments";
 import { Main } from "../main";
-import { SIZE_KEYS, ThemeProvider, useTheme } from "../theme-context";
+import { SIZE_KEYS, useTheme } from "../theme-context";
 import { ContainerBorderTitle } from "./container-border-title";
 
 function ThemedText({ children, secondary = false }: { children: ReactNode; secondary?: boolean }) {
@@ -84,16 +84,11 @@ export const Themes: Story = {
   name: "Темы",
   parameters: { controls: { disable: true } },
   render: () => (
-    <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-      {(["light", "dark", "gray"] as const).map((themeName) => (
-        <ThemeProvider key={themeName} theme={themeName}>
-          <Main style={{ padding: 20, borderRadius: 8 }}>
-            <ContainerBorderTitle title={`Тема: ${themeName}`}>
-              <ThemedText>Цвета границ и фон заголовка для темы {themeName}.</ThemedText>
-            </ContainerBorderTitle>
-          </Main>
-        </ThemeProvider>
-      ))}
-    </div>
+    <ContainerBorderTitle title="Демо темы">
+      <ThemedText>
+        Переключите Light / Dark / Gray в панели Storybook — цвета рамки, заголовка и фона подстроятся
+        под активную тему.
+      </ThemedText>
+    </ContainerBorderTitle>
   ),
 };
