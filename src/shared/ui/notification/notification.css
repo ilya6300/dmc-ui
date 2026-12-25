@@ -2,7 +2,7 @@
 
 .dmc-notification {
   --dmc-notification-ink: var(--dmc-color-primary);
-  @apply box-border flex flex-row items-start gap-[12px] py-[14px] px-[16px] rounded-[var(--dmc-border-radius,8px)] bg-dmc-surface text-dmc-text-primary pointer-events-auto;
+  @apply box-border flex flex-row items-start gap-[12px] py-[14px] px-[16px] rounded-dmc bg-dmc-surface text-dmc-text-primary pointer-events-auto;
   border: 1px solid color-mix(in srgb, var(--dmc-color-text-primary) 12%, transparent);
   border-inline-start: 4px solid var(--dmc-notification-ink);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);

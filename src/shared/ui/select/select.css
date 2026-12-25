@@ -2,12 +2,12 @@
 
 .dmc-ui-select {
   @apply flex flex-col gap-[4px] min-w-[160px] relative text-dmc-input-text-primary;
-  font-family: var(--dmc-font-family);
+  @apply font-dmc;
 }
 
 .dmc-ui-select-caption {
   @apply text-dmc-input-text-muted;
-  font-size: var(--dmc-caption-font-size, 12px);
+  @apply text-dmc-caption;
 }
 
 .dmc-ui-select-control {
@@ -15,15 +15,15 @@
 }
 
 .dmc-ui-select-trigger {
-  @apply box-border w-full flex items-center justify-between gap-[var(--dmc-gap,8px)] min-h-[var(--dmc-control-min-height,40px)] py-[var(--dmc-control-padding-y,8px)] px-[var(--dmc-control-padding-x,12px)] border border-solid border-dmc-border rounded-[6px] bg-dmc-surface text-dmc-input-text-primary leading-[1.35] text-left cursor-pointer outline-none shadow-none;
-  font-family: var(--dmc-font-family);
-  font-size: var(--dmc-control-font-size, 14px);
+  @apply box-border w-full flex items-center justify-between gap-dmc-gap min-h-dmc-control-h py-dmc-control-py px-dmc-control-px border border-solid border-dmc-border rounded-[6px] bg-dmc-surface text-dmc-input-text-primary leading-[1.35] text-left cursor-pointer outline-none shadow-none;
+  @apply font-dmc;
+  @apply text-dmc-control;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .dmc-ui-select-trigger:focus-visible,
 .dmc-ui-select[data-open="true"] .dmc-ui-select-trigger {
-  @apply border-dmc-primary shadow-[var(--dmc-focus-ring)];
+  @apply border-dmc-primary shadow-dmc-focus;
 }
 
 .dmc-ui-select[data-error="true"] .dmc-ui-select-trigger,
@@ -65,8 +65,8 @@
 }
 
 .dmc-ui-select-option {
-  @apply flex items-center gap-[8px] py-[var(--dmc-control-padding-y,8px)] px-[var(--dmc-control-padding-x,12px)] rounded-[4px] leading-[1.35] cursor-pointer text-dmc-input-text-primary;
-  font-size: var(--dmc-control-font-size, 14px);
+  @apply flex items-center gap-[8px] py-dmc-control-py px-dmc-control-px rounded-[4px] leading-[1.35] cursor-pointer text-dmc-input-text-primary;
+  @apply text-dmc-control;
   transition: background-color 0.12s ease, color 0.12s ease;
 }
 
@@ -89,7 +89,7 @@
 
 .dmc-ui-select-badge {
   @apply shrink-0 py-[1px] px-[7px] rounded-[999px] leading-[1.4] font-medium border border-solid border-dmc-border bg-dmc-focus-bg text-dmc-input-text-primary;
-  font-size: var(--dmc-caption-font-size, 12px);
+  @apply text-dmc-caption;
 }
 
 .dmc-ui-select-badge[data-colored="true"] {
@@ -100,15 +100,15 @@
 
 .dmc-ui-select-check {
   @apply shrink-0 text-dmc-primary;
-  font-size: var(--dmc-caption-font-size, 12px);
+  @apply text-dmc-caption;
 }
 
 .dmc-ui-select-empty {
-  @apply py-[var(--dmc-control-padding-y,8px)] px-[var(--dmc-control-padding-x,12px)] text-center text-dmc-input-text-muted;
-  font-size: var(--dmc-control-font-size, 14px);
+  @apply py-dmc-control-py px-dmc-control-px text-center text-dmc-input-text-muted;
+  @apply text-dmc-control;
 }
 
 .dmc-ui-select-error {
   @apply leading-[1.35] text-dmc-error;
-  font-size: var(--dmc-caption-font-size, 12px);
+  @apply text-dmc-caption;
 }

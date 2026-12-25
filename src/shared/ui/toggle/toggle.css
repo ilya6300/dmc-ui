@@ -1,8 +1,8 @@
 @reference "../../../styles/tailwind.css";
 
 .dmc-toggle {
-  @apply flex items-center gap-[var(--dmc-gap,8px)] cursor-pointer m-0 p-0 border-none outline-none bg-transparent text-inherit text-left;
-  font-size: var(--dmc-control-font-size, 14px);
+  @apply flex items-center gap-dmc-gap cursor-pointer m-0 p-0 border-none outline-none bg-transparent text-inherit text-left;
+  @apply text-dmc-control;
   font-family: inherit;
 }
 
@@ -12,11 +12,11 @@
 
 .dmc-toggle__label {
   @apply text-dmc-text-primary font-normal;
-  font-size: var(--dmc-control-font-size, 14px);
+  @apply text-dmc-control;
 }
 
 .dmc-toggle__track {
-  @apply relative w-[var(--dmc-toggle-track-w,36px)] h-[var(--dmc-toggle-track-h,20px)] rounded-[20px] shrink-0 bg-dmc-toggle-track-off;
+  @apply relative w-dmc-toggle-w h-dmc-toggle-h rounded-[20px] shrink-0 bg-dmc-toggle-track-off;
   transition: background-color 0.2s;
 }
 
@@ -37,7 +37,7 @@
 }
 
 .dmc-toggle__knob {
-  @apply absolute top-[2px] left-[2px] w-[var(--dmc-toggle-knob,16px)] h-[var(--dmc-toggle-knob,16px)] bg-dmc-knob rounded-full z-[1] translate-x-0;
+  @apply absolute top-[2px] left-[2px] w-dmc-toggle-knob h-dmc-toggle-knob bg-dmc-knob rounded-full z-[1] translate-x-0;
   transition: transform 0.2s;
 }
 

@@ -1,5 +1,5 @@
 @reference "../../../styles/tailwind.css";
 
 .dmc-icon {
-  @apply block w-[var(--dmc-icon-size,20px)] h-[var(--dmc-icon-size,20px)];
+  @apply block w-dmc-icon h-dmc-icon;
 }

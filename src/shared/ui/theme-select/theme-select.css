@@ -10,6 +10,6 @@
 
 .dmc-theme-select-control {
   @apply text-[13px] leading-[1.35] min-h-[37px] rounded-[6px] border border-solid border-dmc-border text-dmc-text-primary bg-dmc-surface cursor-pointer max-w-full;
-  font-family: var(--dmc-font-family);
+  @apply font-dmc;
   padding: 7px 28px 7px 11px;
 }

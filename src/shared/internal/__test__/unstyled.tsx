@@ -72,8 +72,8 @@ describe("Unstyled", () => {
 	it("maps spacing keywords to fixed theme variables", () => {
 		const view = mount(<Unstyled p="m" mx="xs" bd="l" />);
 		const node = view.container.querySelector("div");
-		expect(node?.className).toContain("p-[var(--dmc-padding)]");
-		expect(node?.className).toContain("mx-[var(--dmc-margin)]");
+		expect(node?.className).toContain("p-dmc-padding");
+		expect(node?.className).toContain("mx-dmc-margin");
 		expect(node?.className).toContain("[border:var(--dmc-border-radius)]");
 		expect(node?.style.padding).toBe("");
 		expect(node?.style.marginInline).toBe("");

@@ -12,3 +12,6 @@
 
 /* Классы, которые используются только в className стори. Без этой строки они пропадут из CSS Storybook. */
 @source inline("bg-dmc-focus-bg text-dmc-text-secondary border-b border-b-dmc-border");
+
+/* Ложные глобальные классы из обычных слов в коде (display: block, .filter(), blur(8px) и т.п.). Не выпускать их как утилиты. */
+@source not inline("block blur filter fixed flex hidden inline inline-flex outline relative resize rounded shadow static sticky table transform transition");

@@ -57,7 +57,38 @@ export function generateTokensCss(): string {
 
 const DMC_COLOR_VAR_PREFIX = "--dmc-color-";
 
-/** Генерация блока `@theme inline` для Tailwind 4 из цветовых токенов `--dmc-color-*`. */
+/**
+ * Базовые не-цветовые токены DMC → переменные темы Tailwind 4.
+ * Слева — имя переменной в `@theme inline`, справа — базовая переменная `--dmc-*`,
+ * значение которой задаёт `generateTokensCss()` (меняется через data-dmc-size / data-dmc-theme).
+ */
+const DMC_THEME_TOKEN_MAP: ReadonlyArray<readonly [themeVar: string, dmcVar: string]> = [
+  ["--font-dmc", "--dmc-font-family"],
+  ["--text-dmc-base", "--dmc-font-size"],
+  ["--text-dmc-control", "--dmc-control-font-size"],
+  ["--text-dmc-caption", "--dmc-caption-font-size"],
+  ["--text-dmc-chip", "--dmc-chip-font-size"],
+  ["--radius-dmc", "--dmc-border-radius"],
+  ["--shadow-dmc-focus", "--dmc-focus-ring"],
+  ["--spacing-dmc", "--dmc-spacing"],
+  ["--spacing-dmc-padding", "--dmc-padding"],
+  ["--spacing-dmc-margin", "--dmc-margin"],
+  ["--spacing-dmc-gap", "--dmc-gap"],
+  ["--spacing-dmc-control-h", "--dmc-control-min-height"],
+  ["--spacing-dmc-control-py", "--dmc-control-padding-y"],
+  ["--spacing-dmc-control-px", "--dmc-control-padding-x"],
+  ["--spacing-dmc-chip-py", "--dmc-chip-padding-y"],
+  ["--spacing-dmc-chip-px", "--dmc-chip-padding-x"],
+  ["--spacing-dmc-chip-h", "--dmc-chip-min-height"],
+  ["--spacing-dmc-icon", "--dmc-icon-size"],
+  ["--spacing-dmc-toggle-w", "--dmc-toggle-track-w"],
+  ["--spacing-dmc-toggle-h", "--dmc-toggle-track-h"],
+  ["--spacing-dmc-toggle-knob", "--dmc-toggle-knob"],
+  ["--spacing-dmc-toggle-translate", "--dmc-toggle-knob-translate"],
+  ["--spacing-dmc-keypad", "--dmc-keypad-min"],
+];
+
+/** Генерация полного блока `@theme inline` для Tailwind 4 из базовых токенов DMC (цвета, шрифт, размеры, радиус, тень фокуса). */
 export function generateTailwindThemeCss(): string {
   const lines = Object.values(COLOR_KEY_TO_CSS_VAR)
     .filter((cssVar) => cssVar.startsWith(DMC_COLOR_VAR_PREFIX))
@@ -65,6 +96,9 @@ export function generateTailwindThemeCss(): string {
       const name = cssVar.slice(DMC_COLOR_VAR_PREFIX.length);
       return `  --color-dmc-${name}: var(${cssVar});`;
     });
+  for (const [themeVar, dmcVar] of DMC_THEME_TOKEN_MAP) {
+    lines.push(`  ${themeVar}: var(${dmcVar});`);
+  }
   return block("@theme inline", lines);
 }
 

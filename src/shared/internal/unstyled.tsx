@@ -344,13 +344,13 @@ const BUTTON_TEXT_COLOR_CLASSES: Record<Color, string> = {
 };
 
 const PADDING_CLASSES: Record<string, string> = {
-	p: "p-[var(--dmc-padding)]",
-	px: "px-[var(--dmc-padding)]",
-	py: "py-[var(--dmc-padding)]",
-	pt: "pt-[var(--dmc-padding)]",
-	pr: "pr-[var(--dmc-padding)]",
-	pb: "pb-[var(--dmc-padding)]",
-	pl: "pl-[var(--dmc-padding)]",
+	p: "p-dmc-padding",
+	px: "px-dmc-padding",
+	py: "py-dmc-padding",
+	pt: "pt-dmc-padding",
+	pr: "pr-dmc-padding",
+	pb: "pb-dmc-padding",
+	pl: "pl-dmc-padding",
 };
 
 const BUTTON_PADDING_CLASSES: Record<string, string> = {
@@ -364,13 +364,13 @@ const BUTTON_PADDING_CLASSES: Record<string, string> = {
 };
 
 const MARGIN_CLASSES: Record<string, string> = {
-	m: "m-[var(--dmc-margin)]",
-	mx: "mx-[var(--dmc-margin)]",
-	my: "my-[var(--dmc-margin)]",
-	mt: "mt-[var(--dmc-margin)]",
-	mr: "mr-[var(--dmc-margin)]",
-	mb: "mb-[var(--dmc-margin)]",
-	ml: "ml-[var(--dmc-margin)]",
+	m: "m-dmc-margin",
+	mx: "mx-dmc-margin",
+	my: "my-dmc-margin",
+	mt: "mt-dmc-margin",
+	mr: "mr-dmc-margin",
+	mb: "mb-dmc-margin",
+	ml: "ml-dmc-margin",
 };
 
 const BUTTON_MARGIN_CLASSES: Record<string, string> = {

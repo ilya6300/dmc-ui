@@ -1,12 +1,12 @@
 @reference "../../../styles/tailwind.css";
 
 .dmc-radio-btn {
-  @apply flex flex-wrap items-center gap-[var(--dmc-gap,8px)] text-dmc-text-primary;
+  @apply flex flex-wrap items-center gap-dmc-gap text-dmc-text-primary;
 }
 
 .dmc-radio-btn__chip {
-  @apply inline-flex items-center justify-center py-[var(--dmc-chip-padding-y,8px)] px-[var(--dmc-chip-padding-x,14px)] min-h-[var(--dmc-chip-min-height,30px)] font-medium rounded-[6px] border border-solid border-dmc-chip-idle-border text-dmc-chip-idle-text bg-transparent cursor-pointer m-0 box-border;
-  font-size: var(--dmc-chip-font-size, 14px);
+  @apply inline-flex items-center justify-center py-dmc-chip-py px-dmc-chip-px min-h-dmc-chip-h font-medium rounded-[6px] border border-solid border-dmc-chip-idle-border text-dmc-chip-idle-text bg-transparent cursor-pointer m-0 box-border;
+  @apply text-dmc-chip;
   font-family: inherit;
   transition:
     border-color 0.15s ease,

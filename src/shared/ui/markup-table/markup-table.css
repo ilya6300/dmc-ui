@@ -2,7 +2,7 @@
 
 .dmc-markup-table {
   @apply text-dmc-text-primary;
-  font-size: var(--dmc-font-size);
+  @apply text-dmc-base;
 }
 
 .dmc-markup-table__table {
@@ -20,7 +20,7 @@
 
 .dmc-markup-table__th,
 .dmc-markup-table__td {
-  @apply p-[var(--dmc-padding)] text-left align-middle bg-transparent;
+  @apply p-dmc-padding text-left align-middle bg-transparent;
 }
 
 .dmc-markup-table--dense .dmc-markup-table__th,
@@ -29,11 +29,11 @@
 }
 
 .dmc-markup-table--dense .dmc-markup-table__tr > :first-child {
-  @apply pl-[var(--dmc-padding)];
+  @apply pl-dmc-padding;
 }
 
 .dmc-markup-table--dense .dmc-markup-table__tr > :last-child {
-  @apply pr-[var(--dmc-padding)];
+  @apply pr-dmc-padding;
 }
 
 .dmc-markup-table__th {
@@ -42,7 +42,7 @@
 }
 
 .dmc-markup-table__caption {
-  @apply caption-bottom pt-[var(--dmc-padding)] px-0 pb-0 text-left text-dmc-text-secondary;
+  @apply caption-bottom pt-dmc-padding px-0 pb-0 text-left text-dmc-text-secondary;
 }
 
 .dmc-markup-table__cell-title {

@@ -26,7 +26,7 @@
 }
 
 .dmc-data-table__columns-menu {
-  @apply absolute z-[4] left-0 flex flex-col gap-[6px] min-w-[180px] p-[12px] border border-solid border-dmc-border rounded-[var(--dmc-border-radius)] bg-dmc-surface;
+  @apply absolute z-[4] left-0 flex flex-col gap-[6px] min-w-[180px] p-[12px] border border-solid border-dmc-border rounded-dmc bg-dmc-surface;
   top: calc(100% + 4px);
 }
 
@@ -35,7 +35,7 @@
 }
 
 .dmc-data-table__scroll {
-  @apply overflow-auto border border-solid border-dmc-border rounded-[var(--dmc-border-radius)];
+  @apply overflow-auto border border-solid border-dmc-border rounded-dmc;
 }
 
 .dmc-data-table__th,
@@ -163,7 +163,7 @@
   gap: 8px;
   min-width: 220px;
   padding: 12px;
-  border-radius: var(--dmc-border-radius);
+  @apply rounded-dmc;
   background: var(--dmc-color-surface);
   box-shadow: 0 8px 20px var(--dmc-card-shadow-color, rgba(0, 0, 0, 0.2));
 }
@@ -202,7 +202,7 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  padding-inline: var(--dmc-padding);
+  @apply px-dmc-padding;
   background: linear-gradient(
     to left,
     var(--dmc-color-surface) 60%,
@@ -274,7 +274,7 @@
   min-width: 140px;
   padding: 8px;
   border: 1px solid var(--dmc-color-border);
-  border-radius: var(--dmc-border-radius);
+  @apply rounded-dmc;
   background: var(--dmc-color-surface);
 }
 

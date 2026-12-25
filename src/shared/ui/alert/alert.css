@@ -5,7 +5,7 @@
   --dmc-alert-surface: color-mix(in srgb, var(--dmc-alert-ink) 20%, transparent);
   --dmc-alert-label: var(--dmc-color-text-primary);
 
-  @apply box-border flex flex-row items-start gap-[12px] py-[12px] px-[14px] rounded-[var(--dmc-border-radius,8px)] border border-solid border-transparent shadow-none;
+  @apply box-border flex flex-row items-start gap-[12px] py-[12px] px-[14px] rounded-dmc border border-solid border-transparent shadow-none;
   color: var(--dmc-alert-label, var(--dmc-color-text-primary));
   background: var(--dmc-alert-surface);
 }

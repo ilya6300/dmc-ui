@@ -6,7 +6,7 @@
 [data-dmc-theme] *,
 .dmc-ui-root,
 .dmc-ui-root * {
-  font-family: var(--dmc-font-family);
+  @apply font-dmc;
 }
 
 .dmc-ui-root {

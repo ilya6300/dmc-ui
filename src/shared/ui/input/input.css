@@ -105,7 +105,7 @@
 }
 
 .dmc-input__field:focus-within {
-  box-shadow: var(--dmc-focus-ring);
+  @apply shadow-dmc-focus;
 }
 
 .dmc-input--outline .dmc-input__field:focus-within,
@@ -330,14 +330,14 @@
 
 .dmc-input__keypad-btn {
   box-sizing: border-box;
-  min-height: var(--dmc-keypad-min, 36px);
-  min-width: var(--dmc-keypad-min, 36px);
+  @apply min-h-dmc-keypad;
+  @apply min-w-dmc-keypad;
   padding: 6px 8px;
   border-radius: var(--dmc-keypad-btn-radius, 6px);
   border: 1px solid var(--dmc-color-border);
   background-color: var(--dmc-color-surface);
   color: var(--dmc-input-ink, var(--dmc-color-input-text-primary));
-  font-size: var(--dmc-control-font-size, 14px);
+  @apply text-dmc-control;
   font-weight: 500;
   font-family: inherit;
   cursor: pointer;
