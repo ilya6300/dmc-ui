@@ -4249,7 +4249,7 @@ function gc() {
 const Hr = {
   display: "flex",
   flexDirection: "column",
-  padding: "2% 4%",
+  padding: "1rem",
   boxSizing: "border-box",
   gap: "10px"
 }, Qo = "transform 0.6s ease, opacity 0.6s ease", bc = {

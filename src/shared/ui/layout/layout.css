@@ -10,11 +10,11 @@
 }
 
 .dmc-layout-header {
-  @apply shrink-0 box-border min-h-[48px] py-0 px-[24px] flex items-center text-dmc-text-primary bg-dmc-surface;
+  @apply shrink-0 box-border min-h-12 py-0 px-6 flex items-center text-dmc-text-primary bg-dmc-surface;
 }
 
 .dmc-layout-footer {
-  @apply shrink-0 box-border py-[16px] px-[24px] text-dmc-text-primary bg-dmc-surface;
+  @apply shrink-0 box-border py-4 px-6 text-dmc-text-primary bg-dmc-surface;
 }
 
 .dmc-layout-content {
@@ -22,8 +22,8 @@
 }
 
 .dmc-layout-sider {
-  @apply relative shrink-0 flex flex-col box-border overflow-hidden border-r border-solid border-r-dmc-border text-dmc-text-primary;
-  transition:
+  @apply relative shrink-0 flex flex-col box-border overflow-hidden;
+  transition: 
     width 0.2s ease,
     flex-basis 0.2s ease,
     min-width 0.2s ease,
@@ -31,32 +31,35 @@
 }
 
 .dmc-layout-sider[data-dmc-sider-theme="dark"] {
-  @apply bg-dmc-primary text-dmc-knob;
   border-right-color: rgba(0, 0, 0, 0.15);
 }
 
 .dmc-layout-sider[data-dmc-sider-theme="light"] {
-  @apply bg-dmc-surface text-dmc-text-primary;
+
 }
 
 .dmc-layout-sider--reverse {
-  @apply order-1 border-r-0 border-l border-solid border-l-dmc-border;
+  @apply order-1;
 }
 
 .dmc-layout-sider-children {
-  @apply flex-auto min-h-0 overflow-auto py-[16px] px-[12px];
+  @apply flex-auto min-h-0 overflow-auto py-4 px-3;
 }
 
 .dmc-layout-sider-trigger {
-  @apply shrink-0 flex items-center justify-center min-h-[48px] border-t border-solid border-t-dmc-border;
+  @apply flex justify-end p-2;
+}
+
+.dmc-layout-sider--reverse .dmc-layout-sider-trigger {
+  @apply justify-start;
 }
 
 .dmc-layout-sider-trigger-btn {
-  @apply inline-flex items-center justify-center w-[36px] h-[36px] m-0 p-0 border border-solid border-dmc-border rounded-[6px] cursor-pointer bg-dmc-surface text-dmc-text-secondary;
+  @apply inline-flex items-center justify-center w-7 h-7 m-0 p-0 border-none rounded cursor-pointer bg-transparent hover:bg-white/10;
 }
 
 .dmc-layout-sider-trigger-arrow {
-  @apply block w-[8px] h-[8px] border-r-2 border-b-2 border-solid border-current rotate-[135deg];
+  @apply block w-2 h-2 border-r-2 border-b-2 border-solid border-current rotate-[135deg];
   transition: transform 0.2s ease;
 }
 
@@ -77,7 +80,7 @@
 }
 
 .dmc-layout-sider-zero-trigger {
-  @apply fixed top-[64px] z-10 left-0;
+  @apply fixed top-16 z-10 left-0;
 }
 
 .dmc-layout-sider--reverse.dmc-layout-sider--zero-width .dmc-layout-sider-zero-trigger {
@@ -90,7 +93,7 @@
 }
 
 .dmc-ui-layout-header {
-  @apply shrink-0 sticky top-0 h-screen z-[100];
+  @apply shrink-0 sticky top-0 h-screen z-100;
 }
 
 .dmc-ui-layout-content {

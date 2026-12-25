@@ -3,7 +3,7 @@ import { useEffect, useState, type CSSProperties } from "react";
 export const LAYOUT_CONTENT_STYLE: CSSProperties = {
   display: "flex",
   flexDirection: "column",
-  padding: "2% 4%",
+  padding: "1rem",
   boxSizing: "border-box",
   gap: "10px",
 };
