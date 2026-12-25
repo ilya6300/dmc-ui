@@ -108,22 +108,6 @@
     position: sticky;
     top: 0;
   }
-
-  .dmc-layout--has-sider {
-    flex-direction: column;
-  }
-
-  .dmc-layout-sider {
-    width: 100% !important;
-    flex-basis: auto !important;
-    max-width: none;
-    border-right: none;
-    border-bottom: 1px solid var(--dmc-color-border);
-  }
-
-  .dmc-layout-sider--reverse {
-    border-left: none;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

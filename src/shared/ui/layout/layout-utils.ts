@@ -18,11 +18,12 @@ export type LayoutRootComponent = {
 /** Breakpoints aligned with antd Layout.Sider (min-width). */
 export const LAYOUT_BREAKPOINTS = {
   xs: 480,
-  sm: 768,
-  md: 992,
-  lg: 1200,
-  xl: 1600,
-  xxl: 1920,
+  sm: 576,
+  md: 768,
+  lg: 992,
+  xl: 1200,
+  xxl: 1600,
+  xxxl: 1920,
 } as const;
 
 export type LayoutBreakpoint = keyof typeof LAYOUT_BREAKPOINTS;

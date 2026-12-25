@@ -1,6 +1,6 @@
-import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
+import { useMemo, useState, type CSSProperties, type HTMLAttributes, type ReactNode } from "react";
 import { cls, mergeStyle } from "../../lib";
-import { LayoutAnimateContext } from "./layout-context";
+import { LayoutAnimateContext, LayoutSiderContext } from "./layout-context";
 import { LAYOUT_CONTENT_STYLE, useEnterMotion } from "./layout-motion";
 import { LayoutContent, LayoutFooter, LayoutHeader } from "./layout-parts";
 import { LayoutSider } from "./layout-sider";
@@ -67,12 +67,12 @@ function LegacyShellLayout({
   return (
     <div className={cls("dmc-ui-layout-shell", className)} style={style} {...rest}>
       <div className="dmc-ui-layout-header">{header}</div>
-      <div
+      <main
         className="dmc-ui-layout dmc-ui-layout-content"
         style={mergeStyle(LAYOUT_CONTENT_STYLE, motionStyle, contentStyle)}
       >
         {content}
-      </div>
+      </main>
     </div>
   );
 }
@@ -85,18 +85,36 @@ function CompoundLayout({
   className,
   ...rest
 }: LayoutProps) {
-  const hasSider = hasSiderProp ?? childrenHaveSider(children);
+  const [siderIds, setSiderIds] = useState<string[]>([]);
+  const siderHook = useMemo(
+    () => ({
+      addSider: (id: string) => {
+        setSiderIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
+      },
+      removeSider: (id: string) => {
+        setSiderIds((prev) => prev.filter((item) => item !== id));
+      },
+    }),
+    [],
+  );
+  const hasSider = hasSiderProp ?? (childrenHaveSider(children) || siderIds.length > 0);
 
   return (
-    <LayoutAnimateContext.Provider value={{ animate }}>
-      <div
-        className={cls("dmc-layout", hasSider ? "dmc-layout--has-sider" : undefined, className)}
-        style={mergeStyle(COMPOUND_ROOT_STYLE, style)}
-        {...rest}
-      >
-        {children}
-      </div>
-    </LayoutAnimateContext.Provider>
+    <LayoutSiderContext.Provider value={siderHook}>
+      <LayoutAnimateContext.Provider value={{ animate }}>
+        <div
+          className={cls("dmc-layout", hasSider ? "dmc-layout--has-sider" : undefined, className)}
+          style={mergeStyle(
+            COMPOUND_ROOT_STYLE,
+            hasSider ? { flexDirection: "row", alignItems: "stretch" } : null,
+            style,
+          )}
+          {...rest}
+        >
+          {children}
+        </div>
+      </LayoutAnimateContext.Provider>
+    </LayoutSiderContext.Provider>
   );
 }
 

@@ -70,7 +70,9 @@ describe("Layout", () => {
     );
     expect(view.container.querySelector(".dmc-ui-layout-shell")).toBeTruthy();
     expect(view.container.querySelector(".dmc-ui-layout-header")?.textContent).toBe("Меню");
-    expect(view.container.querySelector(".dmc-ui-layout-content")).toBeTruthy();
+    const content = view.container.querySelector(".dmc-ui-layout-content");
+    expect(content).toBeTruthy();
+    expect(content?.tagName).toBe("MAIN");
     view.unmount();
   });
 
@@ -81,10 +83,36 @@ describe("Layout", () => {
         <Layout.Content>Main</Layout.Content>
       </Layout>,
     );
-    const root = view.container.querySelector(".dmc-layout--has-sider");
+    const root = view.container.querySelector(".dmc-layout--has-sider") as HTMLElement;
     expect(root).toBeTruthy();
+    expect(root.style.flexDirection).toBe("row");
     expect(view.container.querySelector(".dmc-layout-sider")).toBeTruthy();
     expect(view.container.querySelector(".dmc-layout-content")?.textContent).toContain("Main");
+    view.unmount();
+  });
+
+  it("wrapped sider still enables horizontal layout via registration", () => {
+    const view = mount(
+      <Layout>
+        <Layout.Header>Шапка</Layout.Header>
+        <div>
+          <Layout.Sider width={180}>Nav</Layout.Sider>
+        </div>
+        <Layout.Content>Main</Layout.Content>
+      </Layout>,
+    );
+    expect(view.container.querySelector(".dmc-layout--has-sider")).toBeTruthy();
+    view.unmount();
+  });
+
+  it("hasSider prop overrides automatic detection", () => {
+    const view = mount(
+      <Layout hasSider={false}>
+        <Layout.Sider width={180}>Nav</Layout.Sider>
+        <Layout.Content>Main</Layout.Content>
+      </Layout>,
+    );
+    expect(view.container.querySelector(".dmc-layout--has-sider")).toBeNull();
     view.unmount();
   });
 
@@ -130,7 +158,7 @@ describe("Layout", () => {
         </Layout>,
       );
       expect(onBreakpoint).toHaveBeenCalledWith(false);
-      const query = "(max-width: 1199px)";
+      const query = "(max-width: 991px)";
       matches = true;
       act(() => {
         listeners.get(query)?.forEach((handler) => {

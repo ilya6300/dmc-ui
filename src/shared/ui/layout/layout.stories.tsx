@@ -17,8 +17,8 @@ const meta = {
 Колонка контента с отступами \`2% 4%\` и опциональной входной анимацией (сдвиг справа 0.6s).
 
 **Два API:**
-1. **Compound (как antd):** \`Layout.Header\`, \`Layout.Sider\`, \`Layout.Content\`, \`Layout.Footer\` — вложенные \`Layout\` для строки с сайдбаром.
-2. **Legacy:** плоская колонка (\`children\` / \`outlet\`) или оболочка с пропом \`header\` (боковое меню, не верхняя полоса).
+1. **Compound (как antd):** \`Layout.Header\`, \`Layout.Sider\`, \`Layout.Content\`, \`Layout.Footer\` — вложенные \`Layout\` для строки с сайдбаром. Составной Layout остаётся строкой на узком экране; сворачивание \`Sider\` — через \`breakpoint\` (\`lg\` = 992px, как у antd).
+2. **Legacy:** плоская колонка (\`children\` / \`outlet\`) или оболочка с пропом \`header\` (боковое меню, не верхняя полоса). На ширине до 768px оболочка складывается в колонку, \`header\` сверху.
 
 Проп \`animate\` на \`Layout\` задаёт анимацию для \`Layout.Content\` (compound) или для единственной колонки (legacy).
 
@@ -111,7 +111,7 @@ function AntdBasicDemo() {
   return (
     <Main className="bg-dmc-surface" style={{ minHeight: 360 }}>
       <Layout style={{ minHeight: 360 }}>
-        <Header className="bg-dmc-primary" style={{ ...bar, color: "#fff" }}>Шапка приложения</Header>
+        <Header style={{ ...bar, color: "#fff", background: "var(--dmc-color-primary)" }}>Шапка приложения</Header>
         <Layout>
           <Sider width={200} theme="dark">
             Пункты меню
@@ -168,7 +168,7 @@ export const SiderBreakpoint: Story = {
       <Layout style={{ minHeight: 320 }}>
         <Layout>
           <Sider breakpoint="lg" width={200} theme="dark">
-            Сужайте окно ниже lg
+            Сужайте окно ниже lg (992px)
           </Sider>
           <Content>Контент</Content>
         </Layout>

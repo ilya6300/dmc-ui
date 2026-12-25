@@ -1,6 +1,7 @@
 import {
   useCallback,
   useEffect,
+  useId,
   useRef,
   useState,
   type CSSProperties,
@@ -9,6 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import { cls, mergeStyle } from "../../lib";
+import { useLayoutSiderContext } from "./layout-context";
 import {
   getBreakpointMinWidth,
   normalizeWidth,
@@ -69,6 +71,8 @@ function useLayoutBreakpoint(
   onBreakpoint?: (broken: boolean) => void,
 ) {
   const [broken, setBroken] = useState(false);
+  const onBreakpointRef = useRef(onBreakpoint);
+  onBreakpointRef.current = onBreakpoint;
 
   useEffect(() => {
     if (breakpoint == null || typeof window === "undefined") {
@@ -82,7 +86,7 @@ function useLayoutBreakpoint(
 
     const apply = (matches: boolean) => {
       setBroken(matches);
-      onBreakpoint?.(matches);
+      onBreakpointRef.current?.(matches);
     };
 
     apply(mql.matches);
@@ -93,7 +97,7 @@ function useLayoutBreakpoint(
 
     mql.addEventListener("change", onChange);
     return () => mql.removeEventListener("change", onChange);
-  }, [breakpoint, onBreakpoint]);
+  }, [breakpoint]);
 
   return broken;
 }
@@ -120,6 +124,16 @@ function LayoutSider({
   const collapsedControlled = collapsed !== undefined;
   const [internalCollapsed, setInternalCollapsed] = useState(defaultCollapsed);
   const wasBrokenRef = useRef(broken);
+  const siderHook = useLayoutSiderContext();
+  const siderId = useId();
+
+  useEffect(() => {
+    if (!siderHook) {
+      return undefined;
+    }
+    siderHook.addSider(siderId);
+    return () => siderHook.removeSider(siderId);
+  }, [siderHook, siderId]);
 
   const userCollapsed = collapsedControlled ? collapsed : internalCollapsed;
   const effectiveCollapsed = broken || userCollapsed;
