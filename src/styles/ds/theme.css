@@ -1,12 +1,14 @@
+@reference "../tailwind.css";
+
 /* Семантические цвета тем — из src/shared/tokens */
 
 [data-dmc-theme],
 [data-dmc-theme] *,
 .dmc-ui-root,
 .dmc-ui-root * {
-  font-family: var(--dmc-font-family);
+  @apply font-[var(--dmc-font-family)];
 }
 
 .dmc-ui-root {
-  color: var(--dmc-color-text-primary);
+  @apply text-dmc-text-primary;
 }

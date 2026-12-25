@@ -12,7 +12,6 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { cls, mergeStyle } from "../../lib";
-import { useTheme } from "../../hooks/use-theme";
 import { Button } from "../button";
 import { SideDrawerCloseButton } from "../side-drawer/side-drawer";
 import "./modal.css";
@@ -203,7 +202,6 @@ export function Modal({
   wrapStyle,
   closable = true,
 }: ModalProps) {
-  const { colors } = useTheme();
   const generatedId = useId();
   const titleId = titleIdProp ?? generatedId;
   const panelRef = useRef<HTMLDivElement>(null);
@@ -512,8 +510,6 @@ export function Modal({
           width: box.width,
           height: box.height,
           margin: 0,
-          background: colors.surface,
-          color: colors.textPrimary,
         },
         originVars,
         style,
@@ -522,8 +518,6 @@ export function Modal({
         {
           width: toCssSize(width, 520),
           height: height != null ? toCssSize(height, parseSizePx(height, MODAL_MIN_HEIGHT)) : undefined,
-          background: colors.surface,
-          color: colors.textPrimary,
         },
         originVars,
         style,
@@ -566,7 +560,7 @@ export function Modal({
               onPointerDown={startDrag}
             >
               {title != null ? (
-                <h2 id={titleId} className="dmc-modal-title" style={{ color: colors.textPrimary }}>
+                <h2 id={titleId} className="dmc-modal-title">
                   {title}
                 </h2>
               ) : (

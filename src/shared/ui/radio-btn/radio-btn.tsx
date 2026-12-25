@@ -48,7 +48,7 @@ export function RadioBtn({ items, style, size }: RadioBtnProps) {
 
   return (
     <div
-      className={cls("dmc-radio-btn")}
+      className={cls("dmc-radio-btn", `size-${resolvedSize}`)}
       data-dmc-size={resolvedSize}
       style={mergeStyle(style)}
     >

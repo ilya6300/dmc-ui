@@ -8,8 +8,8 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from "react";
-import { mergeStyle } from "../../lib";
-import { resolveSize, useTheme, type SizeName } from "../theme-context";
+import { cls } from "../../lib";
+import { resolveSize, type SizeName } from "../theme-context";
 import "./select.css";
 
 export type SelectOption<T = string | number> = {
@@ -87,7 +87,6 @@ export function Select({
   style,
   ...rest
 }: SelectProps) {
-  const { colors } = useTheme();
   const resolvedSize = resolveSize(size);
   const generatedId = useId();
   const triggerId = idProp ?? generatedId;
@@ -260,12 +259,12 @@ export function Select({
   return (
     <div
       ref={rootRef}
-      className="dmc-ui-select"
+      className={cls("dmc-ui-select", `size-${resolvedSize}`)}
       data-dmc-size={resolvedSize}
       data-open={isOpen ? "true" : "false"}
       data-disabled={disabled ? "true" : "false"}
       data-error={error ? "true" : "false"}
-      style={mergeStyle({ color: colors.textPrimary }, style)}
+      style={style}
       {...rest}
     >
       {label ? (
@@ -273,7 +272,6 @@ export function Select({
           id={labelId}
           htmlFor={triggerId}
           className="dmc-ui-select-caption"
-          style={{ color: colors.textSecondary }}
         >
           {label}
         </label>
@@ -326,10 +324,7 @@ export function Select({
                 ) : null}
               </>
             ) : (
-              <span
-                className="dmc-ui-select-placeholder"
-                style={{ color: colors.textSecondary }}
-              >
+              <span className="dmc-ui-select-placeholder">
                 {placeholder}
               </span>
             )}
@@ -355,7 +350,7 @@ export function Select({
             aria-labelledby={label ? labelId : undefined}
           >
             {normalizedOptions.length === 0 ? (
-              <li className="dmc-ui-select-empty" role="presentation" style={{ color: colors.textSecondary }}>
+              <li className="dmc-ui-select-empty" role="presentation">
                 {emptyText}
               </li>
             ) : (

@@ -1,112 +1,67 @@
+@reference "../../../styles/tailwind.css";
+
 /* Compound layout (antd-style) */
 .dmc-layout {
-  display: flex;
-  flex-direction: column;
-  min-height: 100%;
-  width: 100%;
-  box-sizing: border-box;
+  @apply flex flex-col min-h-full w-full box-border;
 }
 
 .dmc-layout--has-sider {
-  flex-direction: row;
-  align-items: stretch;
+  @apply flex-row items-stretch;
 }
 
 .dmc-layout-header {
-  flex-shrink: 0;
-  box-sizing: border-box;
-  min-height: 48px;
-  padding: 0 24px;
-  display: flex;
-  align-items: center;
+  @apply shrink-0 box-border min-h-[48px] py-0 px-[24px] flex items-center text-dmc-text-primary bg-dmc-surface;
 }
 
 .dmc-layout-footer {
-  flex-shrink: 0;
-  box-sizing: border-box;
-  padding: 16px 24px;
+  @apply shrink-0 box-border py-[16px] px-[24px] text-dmc-text-primary bg-dmc-surface;
 }
 
 .dmc-layout-content {
-  flex: 1 1 auto;
-  min-width: 0;
-  min-height: 0;
+  @apply flex-auto min-w-0 min-h-0 text-dmc-text-primary;
 }
 
 .dmc-layout-sider {
-  position: relative;
-  flex-shrink: 0;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+  @apply relative shrink-0 flex flex-col box-border overflow-hidden border-r border-solid border-r-dmc-border text-dmc-text-primary;
   transition:
     width 0.2s ease,
     flex-basis 0.2s ease,
     min-width 0.2s ease,
     max-width 0.2s ease;
-  overflow: hidden;
-  border-right: 1px solid var(--dmc-color-border);
 }
 
 .dmc-layout-sider[data-dmc-sider-theme="dark"] {
-  background: var(--dmc-color-primary);
-  color: var(--dmc-color-knob);
+  @apply bg-dmc-primary text-dmc-knob;
   border-right-color: rgba(0, 0, 0, 0.15);
 }
 
 .dmc-layout-sider[data-dmc-sider-theme="light"] {
-  background: var(--dmc-color-surface);
-  color: var(--dmc-color-text-primary);
+  @apply bg-dmc-surface text-dmc-text-primary;
 }
 
 .dmc-layout-sider--reverse {
-  order: 1;
-  border-right: none;
-  border-left: 1px solid var(--dmc-color-border);
+  @apply order-1 border-r-0 border-l border-solid border-l-dmc-border;
 }
 
 .dmc-layout-sider-children {
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow: auto;
-  padding: 16px 12px;
+  @apply flex-auto min-h-0 overflow-auto py-[16px] px-[12px];
 }
 
 .dmc-layout-sider-trigger {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  border-top: 1px solid var(--dmc-color-border);
+  @apply shrink-0 flex items-center justify-center min-h-[48px] border-t border-solid border-t-dmc-border;
 }
 
 .dmc-layout-sider-trigger-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  margin: 0;
-  padding: 0;
-  border: 1px solid transparent;
-  border-radius: 6px;
-  cursor: pointer;
-  background: transparent;
+  @apply inline-flex items-center justify-center w-[36px] h-[36px] m-0 p-0 border border-solid border-dmc-border rounded-[6px] cursor-pointer bg-dmc-surface text-dmc-text-secondary;
 }
 
 .dmc-layout-sider-trigger-arrow {
-  display: block;
-  width: 8px;
-  height: 8px;
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-  transform: rotate(135deg);
+  @apply block w-[8px] h-[8px] border-r-2 border-b-2 border-solid border-current rotate-[135deg];
   transition: transform 0.2s ease;
 }
 
 .dmc-layout-sider-trigger-arrow--right {
-  transform: rotate(-45deg);
+  @apply -rotate-45;
 }
 
 .dmc-layout-sider--zero-width {
@@ -114,47 +69,32 @@
   flex-basis: 0 !important;
   min-width: 0 !important;
   max-width: 0 !important;
-  padding: 0;
-  border: none;
-  overflow: visible;
+  @apply p-0 border-none overflow-visible;
 }
 
 .dmc-layout-sider--zero-width .dmc-layout-sider-children {
-  display: none;
+  @apply hidden;
 }
 
 .dmc-layout-sider-zero-trigger {
-  position: fixed;
-  top: 64px;
-  z-index: 10;
-  left: 0;
+  @apply fixed top-[64px] z-10 left-0;
 }
 
 .dmc-layout-sider--reverse.dmc-layout-sider--zero-width .dmc-layout-sider-zero-trigger {
-  left: auto;
-  right: 0;
+  @apply left-auto right-0;
 }
 
 /* Legacy shell: проп `header` (боковое меню) */
 .dmc-ui-layout-shell {
-  display: flex;
-  flex-direction: row;
-  min-height: 100vh;
-  width: 100%;
-  box-sizing: border-box;
+  @apply flex flex-row min-h-screen w-full box-border;
 }
 
 .dmc-ui-layout-header {
-  flex-shrink: 0;
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  z-index: 100;
+  @apply shrink-0 sticky top-0 h-screen z-[100];
 }
 
 .dmc-ui-layout-content {
-  flex: 1 1 auto;
-  min-width: 0;
+  @apply flex-auto min-w-0;
 }
 
 @media (max-width: 768px) {

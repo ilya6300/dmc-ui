@@ -1,7 +1,8 @@
 import type { Preview } from "@storybook/react-vite";
 import { useEffect, useState, type ReactNode } from "react";
-import { ThemeProvider, useTheme } from "../src/shared/ui/theme-context";
+import { ThemeProvider } from "../src/shared/ui/theme-context";
 import type { ThemeChoice } from "../src/shared/ui/theme-context";
+import "../src/styles/tailwind.css";
 import "virtual:dmc-tokens.css";
 import "../src/styles/ds/theme.css";
 
@@ -11,14 +12,12 @@ type StoryThemeShellProps = {
 };
 
 function StoryCanvas({ children }: { children?: ReactNode }) {
-  const { colors } = useTheme();
   return (
     <div
+      className="bg-dmc-background text-dmc-text-primary"
       style={{
         minHeight: "100vh",
         boxSizing: "border-box",
-        background: colors.background,
-        color: colors.textPrimary,
       }}
     >
       {children}

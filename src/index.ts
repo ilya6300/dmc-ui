@@ -1,3 +1,4 @@
+import "./styles/tailwind.css";
 import "virtual:dmc-tokens.css";
 import "./styles/ds/theme.css";
 

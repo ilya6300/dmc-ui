@@ -103,6 +103,7 @@ export function Button({
       data-color={color}
       className={cls(
         "dmc-button",
+        `size-${size}`,
         `dmc-button--${variant}`,
         shape !== "default" ? `dmc-button--${shape}` : undefined,
         block ? "dmc-button--block" : undefined,

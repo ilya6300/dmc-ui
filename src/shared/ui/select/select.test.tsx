@@ -77,4 +77,12 @@ describe("Select", () => {
     expect(view.container.querySelector('[data-error="true"]')).not.toBeNull();
     view.unmount();
   });
+
+  it("sets size-* class alongside data-dmc-size", () => {
+    const view = mount(<Select options={OPTIONS} size="s" placeholder="Pick" />);
+    const root = view.container.querySelector(".dmc-ui-select");
+    expect(root?.getAttribute("data-dmc-size")).toBe("s");
+    expect(root?.classList.contains("size-s")).toBe(true);
+    view.unmount();
+  });
 });

@@ -1,60 +1,40 @@
+@reference "../../../styles/tailwind.css";
+
 .dmc-modal-root {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
+  @apply fixed inset-0 pointer-events-none;
 }
 
 .dmc-modal-mask {
-  position: absolute;
-  inset: 0;
+  @apply absolute inset-0 pointer-events-auto opacity-0;
   background: rgba(0, 0, 0, 0.45);
-  pointer-events: auto;
-  opacity: 0;
   transition: opacity 0.4s ease;
 }
 
 .dmc-modal-mask--visible {
-  opacity: 1;
+  @apply opacity-100;
 }
 
 .dmc-modal-wrap {
-  position: absolute;
-  inset: 0;
-  overflow: auto;
-  outline: 0;
-  pointer-events: none;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  padding: 40px 16px;
-  box-sizing: border-box;
+  @apply absolute inset-0 overflow-auto outline-none pointer-events-none flex items-start justify-center py-[40px] px-[16px] box-border;
 }
 
 .dmc-modal-wrap--centered {
-  align-items: center;
+  @apply items-center;
 }
 
 .dmc-modal-panel {
   --dmc-modal-dx: 0px;
   --dmc-modal-dy: 0px;
-  position: relative;
-  pointer-events: auto;
-  display: flex;
-  flex-direction: column;
+  @apply relative pointer-events-auto flex flex-col rounded-[8px] box-border outline-none origin-center opacity-0 bg-dmc-surface text-dmc-text-primary;
   max-width: calc(100vw - 32px);
   max-height: calc(100vh - 80px);
-  border-radius: 8px;
   box-shadow: 0 0 10px 1px #00000070;
-  box-sizing: border-box;
-  outline: none;
-  transform-origin: center center;
-  opacity: 0;
   transform: translate(var(--dmc-modal-dx), var(--dmc-modal-dy)) scale(0.05);
   transition: transform 0.4s ease, opacity 0.4s ease;
 }
 
 .dmc-modal-panel--visible {
-  opacity: 1;
+  @apply opacity-100;
   transform: translate(0, 0) scale(1);
 }
 
@@ -74,115 +54,61 @@
 }
 
 .dmc-modal-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  flex-shrink: 0;
-  padding: 16px 20px 0;
+  @apply flex items-start justify-between gap-[12px] shrink-0 pt-[16px] px-[20px] pb-0;
 }
 
 .dmc-modal-header--draggable {
-  cursor: move;
-  user-select: none;
+  @apply cursor-move select-none;
 }
 
 .dmc-modal-title {
-  margin: 0;
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.35;
-  flex: 1;
-  min-width: 0;
+  @apply m-0 text-[16px] font-semibold leading-[1.35] flex-1 min-w-0 text-dmc-text-primary;
 }
 
 .dmc-modal-body {
-  padding: 16px 20px;
-  overflow: auto;
-  flex: 1;
-  min-height: 0;
+  @apply py-[16px] px-[20px] overflow-auto flex-1 min-h-0;
 }
 
 .dmc-modal-footer {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  justify-content: flex-end;
-  flex-shrink: 0;
-  padding: 0 20px 16px;
+  @apply flex flex-wrap gap-[8px] justify-end shrink-0 pt-0 px-[20px] pb-[16px];
 }
 
 .dmc-modal-resize {
-  position: absolute;
-  z-index: 2;
+  @apply absolute z-[2];
 }
 
 .dmc-modal-resize--n {
-  top: -4px;
-  left: 8px;
-  right: 8px;
-  height: 8px;
-  cursor: ns-resize;
+  @apply top-[-4px] left-[8px] right-[8px] h-[8px] cursor-ns-resize;
 }
 
 .dmc-modal-resize--s {
-  bottom: -4px;
-  left: 8px;
-  right: 8px;
-  height: 8px;
-  cursor: ns-resize;
+  @apply bottom-[-4px] left-[8px] right-[8px] h-[8px] cursor-ns-resize;
 }
 
 .dmc-modal-resize--e {
-  top: 8px;
-  right: -4px;
-  bottom: 8px;
-  width: 8px;
-  cursor: ew-resize;
+  @apply top-[8px] right-[-4px] bottom-[8px] w-[8px] cursor-ew-resize;
 }
 
 .dmc-modal-resize--w {
-  top: 8px;
-  left: -4px;
-  bottom: 8px;
-  width: 8px;
-  cursor: ew-resize;
+  @apply top-[8px] left-[-4px] bottom-[8px] w-[8px] cursor-ew-resize;
 }
 
 .dmc-modal-resize--ne {
-  top: -4px;
-  right: -4px;
-  width: 12px;
-  height: 12px;
-  cursor: nesw-resize;
+  @apply top-[-4px] right-[-4px] w-[12px] h-[12px] cursor-nesw-resize;
 }
 
 .dmc-modal-resize--nw {
-  top: -4px;
-  left: -4px;
-  width: 12px;
-  height: 12px;
-  cursor: nwse-resize;
+  @apply top-[-4px] left-[-4px] w-[12px] h-[12px] cursor-nwse-resize;
 }
 
 .dmc-modal-resize--se {
-  bottom: -4px;
-  right: -4px;
-  width: 12px;
-  height: 12px;
-  cursor: nwse-resize;
+  @apply bottom-[-4px] right-[-4px] w-[12px] h-[12px] cursor-nwse-resize;
 }
 
 .dmc-modal-resize--sw {
-  bottom: -4px;
-  left: -4px;
-  width: 12px;
-  height: 12px;
-  cursor: nesw-resize;
+  @apply bottom-[-4px] left-[-4px] w-[12px] h-[12px] cursor-nesw-resize;
 }
 
 .dmc-modal-static-icon {
-  display: inline-flex;
-  margin-right: 8px;
-  vertical-align: middle;
+  @apply inline-flex mr-[8px] align-middle;
 }

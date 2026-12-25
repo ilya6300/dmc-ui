@@ -39,20 +39,33 @@ export function generateTokensCss(): string {
 
   const parts: string[] = [
     block(":root", rootLines),
-    block('[data-dmc-theme="light"]', themeDecls("light")),
-    block('[data-dmc-theme="dark"]', themeDecls("dark")),
-    block('[data-dmc-theme="gray"]', themeDecls("gray")),
+    block('html.light, [data-dmc-theme="light"]', themeDecls("light")),
+    block('html.dark, [data-dmc-theme="dark"]', themeDecls("dark")),
+    block('html.gray, [data-dmc-theme="gray"]', themeDecls("gray")),
   ];
 
   for (const sizeId of SIZE_KEYS) {
     if (sizeId === "m") {
-      parts.push(block(":root, [data-dmc-size=\"m\"]", sizeDecls("m")));
+      parts.push(block(':root, [data-dmc-size="m"], .size-m', sizeDecls("m")));
     } else {
-      parts.push(block(`[data-dmc-size="${sizeId}"]`, sizeDecls(sizeId)));
+      parts.push(block(`[data-dmc-size="${sizeId}"], .size-${sizeId}`, sizeDecls(sizeId)));
     }
   }
 
   return parts.join("\n");
+}
+
+const DMC_COLOR_VAR_PREFIX = "--dmc-color-";
+
+/** Генерация блока `@theme inline` для Tailwind 4 из цветовых токенов `--dmc-color-*`. */
+export function generateTailwindThemeCss(): string {
+  const lines = Object.values(COLOR_KEY_TO_CSS_VAR)
+    .filter((cssVar) => cssVar.startsWith(DMC_COLOR_VAR_PREFIX))
+    .map((cssVar) => {
+      const name = cssVar.slice(DMC_COLOR_VAR_PREFIX.length);
+      return `  --color-dmc-${name}: var(${cssVar});`;
+    });
+  return block("@theme inline", lines);
 }
 
 export type { ThemeColorKey, ThemeId, SizeKey, SizeTokenKey };

@@ -1,116 +1,81 @@
+@reference "../../styles/tailwind.css";
+
 .dmc-feedback-host {
-  position: fixed;
-  z-index: 1000;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  pointer-events: none;
+  @apply fixed z-[1000] flex flex-col gap-[10px] pointer-events-none;
 }
 
 .dmc-feedback-host > * {
-  pointer-events: auto;
+  @apply pointer-events-auto;
 }
 
 .dmc-feedback-host--from-bottom {
-  flex-direction: column-reverse;
+  @apply flex-col-reverse;
 }
 
 .dmc-feedback-host--notification {
-  width: min(360px, 90vw);
-  align-items: stretch;
+  @apply w-[min(360px,90vw)] items-stretch;
 }
 
 .dmc-feedback-host--notification.dmc-feedback-host--top,
 .dmc-feedback-host--notification.dmc-feedback-host--bottom,
 .dmc-feedback-host--notification.dmc-feedback-host--center {
-  width: min(480px, 96vw);
-  left: 50%;
-  right: auto;
-  transform: translateX(-50%);
-  align-items: stretch;
+  @apply w-[min(480px,96vw)] left-1/2 right-auto -translate-x-1/2 items-stretch;
 }
 
 .dmc-feedback-host--notification.dmc-feedback-host--center {
-  top: 50%;
-  bottom: auto;
-  transform: translate(-50%, -50%);
+  @apply top-1/2 bottom-auto -translate-x-1/2 -translate-y-1/2;
 }
 
 .dmc-feedback-host--topLeft {
-  left: 24px;
-  right: auto;
+  @apply left-[24px] right-auto;
 }
 
 .dmc-feedback-host--topRight {
-  right: 24px;
-  left: auto;
+  @apply right-[24px] left-auto;
 }
 
 .dmc-feedback-host--bottomLeft {
-  left: 24px;
-  right: auto;
+  @apply left-[24px] right-auto;
 }
 
 .dmc-feedback-host--bottomRight {
-  right: 24px;
-  left: auto;
+  @apply right-[24px] left-auto;
 }
 
 .dmc-feedback-host--centerLeft {
-  left: 24px;
-  right: auto;
-  top: 50%;
-  bottom: auto;
-  transform: translateY(-50%);
+  @apply left-[24px] right-auto top-1/2 bottom-auto -translate-y-1/2;
 }
 
 .dmc-feedback-host--centerRight {
-  right: 24px;
-  left: auto;
-  top: 50%;
-  bottom: auto;
-  transform: translateY(-50%);
+  @apply right-[24px] left-auto top-1/2 bottom-auto -translate-y-1/2;
 }
 
 .dmc-feedback-host--message {
-  width: min(400px, 92vw);
-  align-items: center;
+  @apply w-[min(400px,92vw)] items-center;
 }
 
 .dmc-feedback-host--message-top,
 .dmc-feedback-host--message-bottom,
 .dmc-feedback-host--message-center {
-  left: 50%;
-  right: auto;
-  transform: translateX(-50%);
+  @apply left-1/2 right-auto -translate-x-1/2;
 }
 
 .dmc-feedback-host--message-center {
-  top: 50%;
-  bottom: auto;
-  transform: translate(-50%, -50%);
+  @apply top-1/2 bottom-auto -translate-x-1/2 -translate-y-1/2;
 }
 
 .dmc-feedback-host--message-centerLeft {
-  left: 24px;
-  right: auto;
-  top: 50%;
-  bottom: auto;
-  transform: translateY(-50%);
+  @apply left-[24px] right-auto top-1/2 bottom-auto -translate-y-1/2;
 }
 
 .dmc-feedback-host--message-centerRight {
-  right: 24px;
-  left: auto;
-  top: 50%;
-  bottom: auto;
-  transform: translateY(-50%);
+  @apply right-[24px] left-auto top-1/2 bottom-auto -translate-y-1/2;
 }
 
 .dmc-feedback-host--message .dmc-message {
-  width: 100%;
+  @apply w-full;
 }
 
 .dmc-feedback-host--notification .dmc-notification {
-  width: 100%;
+  @apply w-full;
 }

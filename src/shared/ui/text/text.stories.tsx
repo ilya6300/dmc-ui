@@ -74,12 +74,12 @@ function AllVariantsDemo({ c, color, fz, size }: TextProps) {
       <Text variant="title" c={tone} fz={font}>Заголовок (title)</Text>
       <Text variant="subt" c={tone} fz={font}>Подзаголовок (subt)</Text>
       <Text variant="p" c={tone} fz={font}>Абзац (p) — основной текст блока.</Text>
-      <ul style={{ margin: 0, paddingLeft: 20, color: colors.textPrimary }}>
+      <ul className="text-dmc-text-primary" style={{ margin: 0, paddingLeft: 20 }}>
         <Text variant="li" c={tone} fz={font}>Пункт списка (li)</Text>
         <Text variant="li" c={tone} fz={font}>Второй пункт</Text>
       </ul>
       <Text variant="span" c={tone} fz={font}>Inline (span) внутри </Text>
-      <Text variant="span" c={tone ?? colors.secondary} fz={font}>акцентного фрагмента</Text>
+      <Text variant="span" c={tone ?? "secondary"} fz={font}>акцентного фрагмента</Text>
     </div>
   );
 }

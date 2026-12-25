@@ -1,76 +1,42 @@
+@reference "../../../styles/tailwind.css";
+
 .dmc-toggle {
-  display: flex;
-  align-items: center;
-  gap: var(--dmc-gap, 8px);
-  cursor: pointer;
-  font-size: var(--dmc-control-font-size, 14px);
-  margin: 0;
-  padding: 0;
-  border: none;
-  outline: none;
-  background: none;
+  @apply flex items-center gap-[var(--dmc-gap,8px)] cursor-pointer text-[var(--dmc-control-font-size,14px)] m-0 p-0 border-none outline-none bg-transparent text-inherit text-left;
   font-family: inherit;
-  color: inherit;
-  text-align: left;
 }
 
 .dmc-toggle[data-disabled="true"] {
-  cursor: not-allowed;
-  opacity: 0.55;
+  @apply cursor-not-allowed opacity-[0.55];
 }
 
 .dmc-toggle__label {
-  color: var(--dmc-color-text-primary);
-  font-weight: 400;
-  font-size: var(--dmc-control-font-size, 14px);
+  @apply text-dmc-text-primary font-normal text-[var(--dmc-control-font-size,14px)];
 }
 
 .dmc-toggle__track {
-  position: relative;
-  width: var(--dmc-toggle-track-w, 36px);
-  height: var(--dmc-toggle-track-h, 20px);
-  border-radius: 20px;
-  flex-shrink: 0;
+  @apply relative w-[var(--dmc-toggle-track-w,36px)] h-[var(--dmc-toggle-track-h,20px)] rounded-[20px] shrink-0 bg-dmc-toggle-track-off;
   transition: background-color 0.2s;
-  background-color: var(--dmc-color-toggle-track-off);
 }
 
 .dmc-toggle[data-active="true"] .dmc-toggle__track {
-  background-color: var(--dmc-color-primary);
+  @apply bg-dmc-primary;
 }
 
 .dmc-toggle__track-icons {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 3px;
-  box-sizing: border-box;
-  pointer-events: none;
-  color: var(--dmc-color-text-secondary);
+  @apply absolute inset-0 flex items-center justify-between py-0 px-[3px] box-border pointer-events-none text-dmc-text-secondary;
 }
 
 .dmc-toggle[data-active="true"] .dmc-toggle__track-icons {
-  color: var(--dmc-color-knob);
+  @apply text-dmc-knob;
 }
 
 .dmc-toggle__track-icon {
-  display: flex;
-  line-height: 0;
+  @apply flex leading-none;
 }
 
 .dmc-toggle__knob {
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  width: var(--dmc-toggle-knob, 16px);
-  height: var(--dmc-toggle-knob, 16px);
-  background-color: var(--dmc-color-knob);
-  border-radius: 50%;
+  @apply absolute top-[2px] left-[2px] w-[var(--dmc-toggle-knob,16px)] h-[var(--dmc-toggle-knob,16px)] bg-dmc-knob rounded-full z-[1] translate-x-0;
   transition: transform 0.2s;
-  z-index: 1;
-  transform: translateX(0);
 }
 
 .dmc-toggle[data-active="true"] .dmc-toggle__knob {
@@ -78,5 +44,5 @@
 }
 
 .dmc-toggle--text .dmc-toggle__label {
-  display: inline;
+  @apply inline;
 }

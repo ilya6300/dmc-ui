@@ -217,7 +217,10 @@ describe("Input", () => {
 
   it("applies dense class", () => {
     const view = mount(<Input dense label="Имя" defaultValue="" />);
-    expect(view.container.querySelector(".dmc-input")?.className).toContain("dmc-input--dense");
+    const root = view.container.querySelector(".dmc-input");
+    expect(root?.className).toContain("dmc-input--dense");
+    expect(root?.classList.contains("size-m")).toBe(true);
+    expect(root?.getAttribute("data-dmc-size")).toBe("m");
     view.unmount();
   });
 });

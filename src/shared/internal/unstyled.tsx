@@ -8,6 +8,7 @@ import {
 	type ReactElement,
 	type ReactNode,
 } from "react";
+import { cls } from "../lib";
 import { render } from "./render";
 
 const BREAKPOINTS = [
@@ -306,23 +307,141 @@ function toCss(prop: StyleProp, value: unknown, prefix?: string): string | undef
 	return String(resolved);
 }
 
-function shorthandStyle(
+const BG_COLOR_CLASSES: Record<Color, string> = {
+	primary: "bg-dmc-primary",
+	secondary: "bg-dmc-secondary",
+	success: "bg-dmc-success",
+	warning: "bg-dmc-warning",
+	error: "bg-dmc-error",
+	surface: "bg-dmc-surface",
+};
+
+const TEXT_COLOR_CLASSES: Record<Color, string> = {
+	primary: "text-dmc-primary",
+	secondary: "text-dmc-secondary",
+	success: "text-dmc-success",
+	warning: "text-dmc-warning",
+	error: "text-dmc-error",
+	surface: "text-dmc-surface",
+};
+
+const BUTTON_BG_COLOR_CLASSES: Record<Color, string> = {
+	primary: "bg-[var(--dmc-button-color-primary)]",
+	secondary: "bg-[var(--dmc-button-color-secondary)]",
+	success: "bg-[var(--dmc-button-color-success)]",
+	warning: "bg-[var(--dmc-button-color-warning)]",
+	error: "bg-[var(--dmc-button-color-error)]",
+	surface: "bg-[var(--dmc-button-color-surface)]",
+};
+
+const BUTTON_TEXT_COLOR_CLASSES: Record<Color, string> = {
+	primary: "text-[var(--dmc-button-color-primary)]",
+	secondary: "text-[var(--dmc-button-color-secondary)]",
+	success: "text-[var(--dmc-button-color-success)]",
+	warning: "text-[var(--dmc-button-color-warning)]",
+	error: "text-[var(--dmc-button-color-error)]",
+	surface: "text-[var(--dmc-button-color-surface)]",
+};
+
+const PADDING_CLASSES: Record<string, string> = {
+	p: "p-[var(--dmc-padding)]",
+	px: "px-[var(--dmc-padding)]",
+	py: "py-[var(--dmc-padding)]",
+	pt: "pt-[var(--dmc-padding)]",
+	pr: "pr-[var(--dmc-padding)]",
+	pb: "pb-[var(--dmc-padding)]",
+	pl: "pl-[var(--dmc-padding)]",
+};
+
+const BUTTON_PADDING_CLASSES: Record<string, string> = {
+	p: "p-[var(--dmc-button-padding)]",
+	px: "px-[var(--dmc-button-padding)]",
+	py: "py-[var(--dmc-button-padding)]",
+	pt: "pt-[var(--dmc-button-padding)]",
+	pr: "pr-[var(--dmc-button-padding)]",
+	pb: "pb-[var(--dmc-button-padding)]",
+	pl: "pl-[var(--dmc-button-padding)]",
+};
+
+const MARGIN_CLASSES: Record<string, string> = {
+	m: "m-[var(--dmc-margin)]",
+	mx: "mx-[var(--dmc-margin)]",
+	my: "my-[var(--dmc-margin)]",
+	mt: "mt-[var(--dmc-margin)]",
+	mr: "mr-[var(--dmc-margin)]",
+	mb: "mb-[var(--dmc-margin)]",
+	ml: "ml-[var(--dmc-margin)]",
+};
+
+const BUTTON_MARGIN_CLASSES: Record<string, string> = {
+	m: "m-[var(--dmc-button-margin)]",
+	mx: "mx-[var(--dmc-button-margin)]",
+	my: "my-[var(--dmc-button-margin)]",
+	mt: "mt-[var(--dmc-button-margin)]",
+	mr: "mr-[var(--dmc-button-margin)]",
+	mb: "mb-[var(--dmc-button-margin)]",
+	ml: "ml-[var(--dmc-button-margin)]",
+};
+
+function tokenClass(prop: StyleProp, value: unknown, prefix?: string): string | undefined {
+	if (typeof value !== "string") {
+		return undefined;
+	}
+	if (prop === "c" && value === "var(--dmc-color-text-primary)") {
+		return "text-dmc-text-primary";
+	}
+	if (prop === "bd" && value === "1px solid var(--dmc-color-border)") {
+		return "border border-solid border-dmc-border";
+	}
+	if (prop === "bg" && value in COLORS) {
+		if (!prefix) return BG_COLOR_CLASSES[value as Color];
+		if (prefix === "button") return BUTTON_BG_COLOR_CLASSES[value as Color];
+	}
+	if (prop === "c" && value in COLORS) {
+		if (!prefix) return TEXT_COLOR_CLASSES[value as Color];
+		if (prefix === "button") return BUTTON_TEXT_COLOR_CLASSES[value as Color];
+	}
+	if (value in SIZES) {
+		if (PADDING_PROPS.has(prop)) {
+			if (!prefix) return PADDING_CLASSES[prop];
+			if (prefix === "button") return BUTTON_PADDING_CLASSES[prop];
+		}
+		if (MARGIN_PROPS.has(prop)) {
+			if (!prefix) return MARGIN_CLASSES[prop];
+			if (prefix === "button") return BUTTON_MARGIN_CLASSES[prop];
+		}
+		if (prop === "bd") {
+			if (!prefix) return "[border:var(--dmc-border-radius)]";
+			if (prefix === "button") return "[border:var(--dmc-button-border-radius)]";
+		}
+	}
+	return undefined;
+}
+
+function shorthand(
 	props: Record<string, unknown>,
 	active: ReadonlySet<string>,
 	prefix?: string,
-): CSSProperties {
+): { style: CSSProperties; classNames: string[] } {
 	const style: Record<string, string> = {};
+	const classNames: string[] = [];
 	for (const key of Object.keys(STYLE_PROPS) as StyleProp[]) {
 		if (!(key in props)) {
 			continue;
 		}
-		const cssValue = toCss(key, resolveResponsive(props[key], active), prefix);
+		const resolved = resolveResponsive(props[key], active);
+		const twClass = tokenClass(key, resolved, prefix);
+		if (twClass) {
+			classNames.push(twClass);
+			continue;
+		}
+		const cssValue = toCss(key, resolved, prefix);
 		if (cssValue == null) {
 			continue;
 		}
 		style[STYLE_PROPS[key]] = cssValue;
 	}
-	return style;
+	return { style, classNames };
 }
 
 const EMPTY_BREAKPOINTS: ReadonlySet<string> = new Set();
@@ -353,9 +472,16 @@ function paint(
 		}
 	}
 
+	const { style: shorthandCss, classNames } = shorthand(props, active, prefix);
+	const mergedClassName = cls(
+		typeof domProps.className === "string" ? domProps.className : undefined,
+		...classNames,
+	);
+
 	return render(as ?? "div", {
 		...domProps,
-		style: { ...shorthandStyle(props, active, prefix), ...style },
+		className: mergedClassName || undefined,
+		style: { ...shorthandCss, ...style },
 		children,
 		ref,
 	}) as ReactElement;

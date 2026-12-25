@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { CSSProperties } from "react";
 import { importBlock, ROOT_NOTE } from "../../../stories/docsFragments";
-import { useTheme } from "../theme-context";
 import { Button, type ButtonColor, type ButtonProps, type ButtonVariant } from "./button";
 
 const VARIANTS: ButtonVariant[] = ["filled", "outline", "tonal", "text", "plain", "link"];
@@ -15,37 +14,33 @@ function ColorVariantTable({
   flat,
   block,
 }: Pick<ButtonProps, "size" | "shape" | "disabled" | "loading" | "flat" | "block">) {
-  const { colors } = useTheme();
-  const border = `1px solid ${colors.border}`;
   const cell: CSSProperties = {
     padding: "12px 16px",
-    border,
     textAlign: "center",
     verticalAlign: "middle",
   };
   const head: CSSProperties = {
     ...cell,
-    color: colors.textSecondary,
     fontSize: 12,
     fontWeight: 600,
   };
 
   return (
-    <table style={{ borderCollapse: "collapse", color: colors.textPrimary }}>
+    <table className="text-dmc-text-primary" style={{ borderCollapse: "collapse" }}>
       <thead>
         <tr>
-          <th style={{ ...head, textAlign: "left" }}>Вариант</th>
+          <th className="border border-solid border-dmc-border text-dmc-text-secondary" style={{ ...head, textAlign: "left" }}>Вариант</th>
           {COLORS.map((color) => (
-            <th key={color} style={head}>{color}</th>
+            <th key={color} className="border border-solid border-dmc-border text-dmc-text-secondary" style={head}>{color}</th>
           ))}
         </tr>
       </thead>
       <tbody>
         {VARIANTS.map((variant) => (
           <tr key={variant}>
-            <th style={{ ...head, textAlign: "left" }}>{variant}</th>
+            <th className="border border-solid border-dmc-border text-dmc-text-secondary" style={{ ...head, textAlign: "left" }}>{variant}</th>
             {COLORS.map((color) => (
-              <td key={color} style={cell}>
+              <td key={color} className="border border-solid border-dmc-border" style={cell}>
                 <Button
                   variant={variant}
                   color={color}

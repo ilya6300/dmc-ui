@@ -1,12 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ReactNode } from "react";
-import { Box, Main, useTheme } from "../../../index";
+import { Box, Main } from "../../../index";
 import { importBlock, ROOT_NOTE } from "../../../stories/docsFragments";
 
 function SecondaryText({ children }: { children?: ReactNode }) {
-  const { colors } = useTheme();
   return (
-    <p style={{ margin: 0, color: colors.textSecondary, fontSize: 14 }}>
+    <p className="text-dmc-text-secondary" style={{ margin: 0, fontSize: 14 }}>
       {children}
     </p>
   );

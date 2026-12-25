@@ -77,11 +77,10 @@ export const Minimal: Story = {
 };
 
 function ColorVariantGrid() {
-  const { colors } = useTheme();
   const cell: CSSProperties = { padding: 8, verticalAlign: "top" };
 
   return (
-    <div style={{ padding: 16, color: colors.textPrimary }}>
+    <div className="text-dmc-text-primary" style={{ padding: 16 }}>
       <table style={{ borderCollapse: "collapse", width: "100%", maxWidth: 900 }}>
         <thead>
           <tr>

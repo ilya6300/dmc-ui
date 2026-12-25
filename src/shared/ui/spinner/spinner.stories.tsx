@@ -30,39 +30,34 @@ const VARIANT_ROWS: Array<{ name: string; View: typeof SpinnerPie }> = [
 ];
 
 function VariantsList({ size, color, thickness }: SpinnerProps) {
-  const { colors } = useTheme();
   const row: CSSProperties = {
     display: "flex",
     alignItems: "center",
     gap: 16,
     padding: "8px 0",
-    borderBottom: `1px solid ${colors.border}`,
-    color: colors.textPrimary,
   };
   const code: CSSProperties = {
     margin: 0,
     padding: "8px 12px",
     borderRadius: 6,
-    background: colors.focusBg,
-    color: colors.textPrimary,
     fontSize: 13,
     fontFamily: "source-code-pro, Menlo, Monaco, Consolas, monospace",
   };
 
   return (
     <div style={{ display: "flex", flexDirection: "column", maxWidth: 720 }}>
-      <div style={row}>
+      <div className="border-b border-solid border-b-dmc-border text-dmc-text-primary" style={row}>
         <div style={{ width: 56, display: "flex", justifyContent: "center" }}>
           <Spinner size={size} color={color} thickness={thickness} />
         </div>
-        <pre style={code}>{`<Spinner size={${JSON.stringify(size)}} color="${color ?? ""}" thickness={${thickness ?? ""}} />`}</pre>
+        <pre className="bg-dmc-focus-bg text-dmc-text-primary" style={code}>{`<Spinner size={${JSON.stringify(size)}} color="${color ?? ""}" thickness={${thickness ?? ""}} />`}</pre>
       </div>
       {VARIANT_ROWS.map(({ name, View }) => (
-        <div key={name} style={row}>
+        <div key={name} className="border-b border-solid border-b-dmc-border text-dmc-text-primary" style={row}>
           <div style={{ width: 56, display: "flex", justifyContent: "center" }}>
             <View size={size} color={color} />
           </div>
-          <pre style={code}>{`<${name} size={${JSON.stringify(size)}} color="${color ?? ""}" />`}</pre>
+          <pre className="bg-dmc-focus-bg text-dmc-text-primary" style={code}>{`<${name} size={${JSON.stringify(size)}} color="${color ?? ""}" />`}</pre>
         </div>
       ))}
     </div>

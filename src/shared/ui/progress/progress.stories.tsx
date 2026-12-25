@@ -1,32 +1,27 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { CSSProperties, ReactNode } from "react";
 import { importBlock, ROOT_NOTE } from "../../../stories/docsFragments";
-import { useTheme } from "../theme-context";
 import { Main } from "../main";
 import { Progress, ProgressBar, ProgressCircle, type ProgressProps } from "./index";
 
 function ExampleRow({ elem, code }: { elem: ReactNode; code: string }) {
-  const { colors } = useTheme();
   const row: CSSProperties = {
     display: "flex",
     flexDirection: "column",
     gap: 8,
     padding: "12px 0",
-    borderBottom: `1px solid ${colors.border}`,
-    color: colors.textPrimary,
   };
   const codeStyle: CSSProperties = {
     margin: 0,
     padding: "8px 12px",
     borderRadius: 6,
-    background: colors.focusBg,
     fontSize: 13,
     fontFamily: "source-code-pro, Menlo, Monaco, Consolas, monospace",
   };
   return (
-    <div style={row}>
+    <div className="border-b border-solid border-b-dmc-border text-dmc-text-primary" style={row}>
       {elem}
-      <pre style={codeStyle}>{code}</pre>
+      <pre className="bg-dmc-focus-bg" style={codeStyle}>{code}</pre>
     </div>
   );
 }
@@ -39,11 +34,10 @@ function ProgressExamples({
   border = false,
   reverse = false,
 }: ProgressProps) {
-  const { colors } = useTheme();
   const bar = { value, color, thickness, border, reverse };
   const circle = { value, color, thickness, size, border, reverse };
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 24, maxWidth: 720, color: colors.textPrimary }}>
+    <div className="text-dmc-text-primary" style={{ display: "flex", flexDirection: "column", gap: 24, maxWidth: 720 }}>
       <section>
         <h3 style={{ margin: "0 0 8px" }}>ProgressBar</h3>
         <ExampleRow elem={<ProgressBar {...bar} />} code="<ProgressBar />" />

@@ -68,7 +68,7 @@ export function Icon({
   if (Component) {
     return (
       <Component
-        className={cls("dmc-icon")}
+        className={cls("dmc-icon", !hasExplicitSize ? `size-${resolvedSize}` : undefined)}
         data-dmc-size={!hasExplicitSize ? resolvedSize : undefined}
         style={mergeStyle(sizeStyle, style)}
         aria-hidden={alt ? undefined : true}
@@ -90,7 +90,7 @@ export function Icon({
       alt={alt}
       width={width}
       height={height}
-      className={cls("dmc-icon")}
+      className={cls("dmc-icon", !hasExplicitSize ? `size-${resolvedSize}` : undefined)}
       data-dmc-size={!hasExplicitSize ? resolvedSize : undefined}
       style={mergeStyle(sizeStyle, style)}
       {...rest}

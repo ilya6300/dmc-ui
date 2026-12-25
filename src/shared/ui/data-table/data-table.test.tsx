@@ -181,7 +181,7 @@ describe("DataTable", () => {
       filter?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
     });
     const openPanel = document.querySelector(".dmc-data-table__filter") as HTMLElement | null;
-    expect(openPanel?.style.backgroundColor).toBeTruthy();
+    expect(openPanel?.classList.contains("dmc-data-table__filter")).toBe(true);
     const input = document.querySelector(".dmc-data-table__filter input");
     act(() => {
       const prototype = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value");

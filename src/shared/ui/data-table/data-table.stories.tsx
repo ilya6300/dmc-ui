@@ -100,8 +100,8 @@ function StorySection({ title, description, children }: { title: string; descrip
   return (
     <section style={{ width: "100%", display: "flex", flexDirection: "column", gap: 12 }}>
       <div>
-        <h3 style={{ margin: 0, color: colors.textPrimary }}>{title}</h3>
-        {description ? <p style={{ margin: "4px 0 0", color: colors.textSecondary }}>{description}</p> : null}
+        <h3 className="text-dmc-text-primary" style={{ margin: 0 }}>{title}</h3>
+        {description ? <p className="text-dmc-text-secondary" style={{ margin: "4px 0 0" }}>{description}</p> : null}
       </div>
       {children}
     </section>
@@ -113,9 +113,8 @@ function Sections({ children }: { children: ReactNode }) {
 }
 
 function StatusText({ status }: { status: string }) {
-  const { colors } = useTheme();
-  const color = status === "active" ? colors.success : status === "draft" ? colors.warning : colors.textSecondary;
-  return <span style={{ color }}>{status}</span>;
+  const colorClass = status === "active" ? "text-dmc-success" : status === "draft" ? "text-dmc-warning" : "text-dmc-text-secondary";
+  return <span className={colorClass}>{status}</span>;
 }
 
 function editorField<T extends Record<string, unknown>>(
@@ -151,10 +150,9 @@ function cellEditor(item: CellEditRow, column: DataTableColumnProps<CellEditRow>
 }
 
 function ActionsPanel({ node, actions, beginEdit, editingRow, saveEdit }: DataTableRowActionsPanelProps<ActionRow>) {
-  const { colors } = useTheme();
   return (
     <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
-      <span style={{ color: colors.textSecondary }}>#{node.data.id}</span>
+      <span className="text-dmc-text-secondary">#{node.data.id}</span>
       {actions.map((action) =>
         editingRow && action.edit ? (
           <Button
@@ -752,7 +750,7 @@ function AmountTable() {
         field="amount"
         header="Сумма"
         align="right"
-        body={(item) => <span style={{ color: colors.textPrimary, fontWeight: 600 }}>{item.amount.toLocaleString("ru-RU")} ₽</span>}
+        body={(item) => <span className="text-dmc-text-primary" style={{ fontWeight: 600 }}>{item.amount.toLocaleString("ru-RU")} ₽</span>}
       />
     </DataTable>
   );
@@ -786,11 +784,10 @@ export const ColumnFeatures: Story = {
 };
 
 function ControlledSelectionDemo() {
-  const { colors } = useTheme();
   const [selected, setSelected] = useState<Array<number | string>>([]);
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 12, width: "100%" }}>
-      <p style={{ margin: 0, color: colors.textSecondary }}>Выбрано: {selected.length ? selected.join(", ") : "—"}</p>
+      <p className="text-dmc-text-secondary" style={{ margin: 0 }}>Выбрано: {selected.length ? selected.join(", ") : "—"}</p>
       <div style={{ display: "flex", gap: 8 }}>
         <Button type="button" variant="outline" onClick={() => setSelected([])}>
           Сбросить

@@ -468,7 +468,7 @@ export function Input({
       d="flex"
       wrap="wrap"
       pos="relative"
-      className={rootClassName}
+      className={cls(rootClassName, `size-${resolvedSize}`)}
       data-dmc-size={resolvedSize}
       style={mergeStyle(semanticType === "key" ? undefined : style)}
     >
@@ -511,7 +511,7 @@ export function Input({
     return (
       <div
         ref={keyShellRef}
-        className={cls("dmc-input--key-shell", square ? "dmc-input--square" : undefined)}
+        className={cls("dmc-input--key-shell", square ? "dmc-input--square" : undefined, `size-${resolvedSize}`)}
         data-dmc-size={resolvedSize}
         style={mergeStyle(style)}
       >

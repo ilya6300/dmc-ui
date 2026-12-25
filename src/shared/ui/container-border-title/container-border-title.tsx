@@ -1,6 +1,6 @@
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
-import { mergeStyle } from "../../lib";
-import { resolveSize, useTheme, type SizeName } from "../theme-context";
+import { cls } from "../../lib";
+import { resolveSize, type SizeName } from "../theme-context";
 import "./container-border-title.css";
 
 export type ContainerBorderTitleProps = HTMLAttributes<HTMLDivElement> & {
@@ -18,14 +18,13 @@ export function ContainerBorderTitle({
   style,
   ...rest
 }: ContainerBorderTitleProps) {
-  const { colors } = useTheme();
   const resolvedSize = resolveSize(size);
 
   return (
     <div
-      className="dmc-ui-container-border-title"
+      className={cls("dmc-ui-container-border-title", `size-${resolvedSize}`)}
       data-dmc-size={resolvedSize}
-      style={mergeStyle({ color: colors.textPrimary }, style)}
+      style={style}
       {...rest}
     >
       {title ? <span className="dmc-ui-container-border-title-label">{title}</span> : null}

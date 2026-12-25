@@ -354,7 +354,7 @@ export function DataTableView<T extends object>(model: DataTableViewModel<T>) {
           ⋯
         </button>
         {open ? (
-          <div className="dmc-data-table__menu-list" style={{ background: colors.surface, color: colors.textPrimary, borderColor: colors.border }}>
+          <div className="dmc-data-table__menu-list">
             {buttons}
           </div>
         ) : null}
@@ -970,7 +970,7 @@ export function DataTableView<T extends object>(model: DataTableViewModel<T>) {
   const showCards = Boolean(breakpoint) && compact;
 
   return (
-    <div className="dmc-data-table" style={mergeStyle({ color: colors.textPrimary }, style)}>
+    <div className="dmc-data-table" style={style}>
       <div className="dmc-data-table__toolbar">
         {withHeaderToggling && leaves.some((leaf) => leaf.source.toggleable) ? (
           <div className="dmc-data-table__columns">
@@ -978,7 +978,7 @@ export function DataTableView<T extends object>(model: DataTableViewModel<T>) {
               Колонки
             </Button>
             {columnsOpen ? (
-              <div className="dmc-data-table__columns-menu" style={{ background: colors.surface, color: colors.textPrimary, borderColor: colors.border }}>
+              <div className="dmc-data-table__columns-menu">
                 {leaves
                   .filter((leaf) => leaf.source.toggleable)
                   .map((leaf) => (

@@ -1,3 +1,5 @@
+@reference "../../../styles/tailwind.css";
+
 .dmc-input {
   --dmc-input-min-height: var(--dmc-control-min-height, 40px);
   --dmc-input-font-size: var(--dmc-control-font-size, 14px);
@@ -12,15 +14,8 @@
   --dmc-input-muted: var(--dmc-color-input-text-muted);
   --dmc-input-surface: var(--dmc-color-surface);
 
-  position: relative;
-  display: flex;
-  flex: 0 0 auto;
-  flex-wrap: wrap;
-  align-items: stretch;
-  box-sizing: border-box;
-  min-width: 140px;
+  @apply relative flex flex-none flex-wrap items-stretch box-border min-w-[140px] rounded-[var(--dmc-input-radius)];
   color: var(--dmc-input-ink);
-  border-radius: var(--dmc-input-radius);
 }
 
 .dmc-input--square,
@@ -29,7 +24,7 @@
 }
 
 .dmc-input--square .dmc-input__field {
-  border-radius: 0;
+  @apply rounded-none;
 }
 
 /* Компактная высота как у Button size m */
@@ -40,38 +35,25 @@
 }
 
 .dmc-input--disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
+  @apply opacity-[0.55] cursor-not-allowed;
 }
 
 .dmc-input__before,
 .dmc-input__after {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+  @apply flex items-center justify-center shrink-0;
 }
 
 .dmc-input__before {
-  margin-right: 8px;
+  @apply mr-[8px];
 }
 
 .dmc-input__after {
-  margin-left: 8px;
+  @apply ml-[8px];
 }
 
 .dmc-input__field {
-  position: relative;
-  flex: 1 1 auto;
-  min-width: 0;
-  display: flex;
-  align-items: stretch;
-  box-sizing: border-box;
-  border: 1px solid transparent;
+  @apply relative flex-auto min-w-0 flex items-stretch box-border border border-solid border-transparent bg-transparent outline-none shadow-none;
   border-radius: inherit;
-  background-color: transparent;
-  outline: none;
-  box-shadow: none;
   transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
 }
 

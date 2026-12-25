@@ -26,7 +26,7 @@ describe("Button", () => {
     expect(button?.textContent).toBe("Сохранить");
     expect(button?.type).toBe("button");
     expect(button?.className).toContain("dmc-button");
-    expect(button?.style.padding).toBe("var(--dmc-button-padding)");
+    expect(button?.className).toContain("p-[var(--dmc-button-padding)]");
     expect(button?.getAttribute("prefix")).toBeNull();
     view.unmount();
   });
@@ -85,6 +85,14 @@ describe("Button", () => {
       buttons.forEach((button) => button.click());
     });
     expect(onClick).not.toHaveBeenCalled();
+    view.unmount();
+  });
+
+  it("sets size-* class alongside data-dmc-size", () => {
+    const view = mount(<Button size="l">Большая</Button>);
+    const button = view.container.querySelector("button");
+    expect(button?.getAttribute("data-dmc-size")).toBe("l");
+    expect(button?.classList.contains("size-l")).toBe(true);
     view.unmount();
   });
 });

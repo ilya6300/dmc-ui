@@ -2,13 +2,12 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ReactNode } from "react";
 import { importBlock, ROOT_NOTE } from "../../../stories/docsFragments";
 import { Main } from "../main";
-import { SIZE_KEYS, useTheme } from "../theme-context";
+import { SIZE_KEYS } from "../theme-context";
 import { ContainerBorderTitle } from "./container-border-title";
 
 function ThemedText({ children, secondary = false }: { children: ReactNode; secondary?: boolean }) {
-  const { colors } = useTheme();
   return (
-    <p style={{ margin: 0, fontSize: 14, color: secondary ? colors.textSecondary : colors.textPrimary }}>
+    <p className={secondary ? "text-dmc-text-secondary" : "text-dmc-text-primary"} style={{ margin: 0, fontSize: 14 }}>
       {children}
     </p>
   );

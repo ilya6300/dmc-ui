@@ -1,31 +1,32 @@
+@reference "../../../styles/tailwind.css";
+
 .dmc-spinner {
-  vertical-align: middle;
-  color: currentColor;
+  @apply align-middle text-current;
 }
 
 .dmc-spinner--primary {
-  color: var(--dmc-color-primary);
+  @apply text-dmc-primary;
 }
 
 .dmc-spinner--secondary {
-  color: var(--dmc-color-secondary);
+  @apply text-dmc-secondary;
 }
 
 .dmc-spinner--success {
-  color: var(--dmc-color-success);
+  @apply text-dmc-success;
 }
 
 .dmc-spinner--error {
-  color: var(--dmc-color-error);
+  @apply text-dmc-error;
 }
 
 .dmc-spinner--warning {
-  color: var(--dmc-color-warning);
+  @apply text-dmc-warning;
 }
 
 .dmc-spinner--mat {
   animation: dmc-spin 2s linear infinite;
-  transform-origin: center center;
+  @apply origin-center;
 }
 
 .dmc-spinner--mat .dmc-spinner__path {

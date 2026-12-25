@@ -27,31 +27,26 @@ function VariantsTable({
   type,
   square,
 }: Pick<InputProps, "size" | "dense" | "disabled" | "type" | "square">) {
-  const { colors } = useTheme();
-
-  const border = `1px solid ${colors.border}`;
   const cell: CSSProperties = {
     padding: 12,
-    border,
     verticalAlign: "middle",
     minWidth: 160,
   };
   const head: CSSProperties = {
     ...cell,
-    color: colors.textSecondary,
     fontSize: 12,
     fontWeight: 600,
     textAlign: "center",
   };
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 16, color: colors.textPrimary }}>
+    <div className="text-dmc-text-primary" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
       <table style={{ borderCollapse: "collapse", width: "100%" }}>
         <thead>
           <tr>
-            <th style={{ ...head, textAlign: "left", width: 112 }}>color</th>
+            <th className="border border-solid border-dmc-border text-dmc-text-secondary" style={{ ...head, textAlign: "left", width: 112 }}>color</th>
             {VARIANTS.map((variant) => (
-              <th key={variant.key} style={head}>
+              <th key={variant.key} className="border border-solid border-dmc-border text-dmc-text-secondary" style={head}>
                 {variant.label}
               </th>
             ))}
@@ -60,9 +55,9 @@ function VariantsTable({
         <tbody>
           {COLORS.map((color) => (
             <tr key={color}>
-              <th style={{ ...head, textAlign: "left" }}>{color}</th>
+              <th className="border border-solid border-dmc-border text-dmc-text-secondary" style={{ ...head, textAlign: "left" }}>{color}</th>
               {VARIANTS.map((variant) => (
-                <td key={variant.key} style={cell}>
+                <td key={variant.key} className="border border-solid border-dmc-border" style={cell}>
                   <Input
                     {...variant.props}
                     type={type}

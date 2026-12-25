@@ -72,12 +72,12 @@ function OpenButton({ label, onClick }: { label: string; onClick: () => void }) 
 export const Default: Story = {
   render: function DefaultStory() {
     const { colors } = useTheme();
-    const [open, setOpen] = useState(true);
+    const [open, setOpen] = useState(false);
     return (
       <Main style={{ padding: 24, minHeight: 320 }}>
         {!open ? <OpenButton label="Открыть Modal" onClick={() => setOpen(true)} /> : null}
         <Modal open={open} title="Диалог" onClose={() => setOpen(false)}>
-          <p style={{ margin: 0, color: colors.textSecondary }}>Контент модального окна.</p>
+          <p className="text-dmc-text-secondary" style={{ margin: 0 }}>Контент модального окна.</p>
         </Modal>
       </Main>
     );
@@ -88,12 +88,12 @@ export const Minimal: Story = {
   name: "Minimal",
   render: function MinimalStory() {
     const { colors } = useTheme();
-    const [open, setOpen] = useState(true);
+    const [open, setOpen] = useState(false);
     return (
       <Main style={{ padding: 24, minHeight: 240 }}>
         {!open ? <OpenButton label="Открыть" onClick={() => setOpen(true)} /> : null}
         <Modal open={open} onClose={() => setOpen(false)}>
-          <p style={{ margin: 0, color: colors.textPrimary }}>Только обязательное для демо.</p>
+          <p className="text-dmc-text-primary" style={{ margin: 0 }}>Только обязательное для демо.</p>
         </Modal>
       </Main>
     );
@@ -103,7 +103,7 @@ export const Minimal: Story = {
 export const FormFooter: Story = {
   render: function FormFooterStory() {
     const { colors } = useTheme();
-    const [open, setOpen] = useState(true);
+    const [open, setOpen] = useState(false);
     return (
       <Main style={{ padding: 24, minHeight: 320 }}>
         {!open ? <OpenButton label="Открыть форму" onClick={() => setOpen(true)} /> : null}
@@ -115,7 +115,7 @@ export const FormFooter: Story = {
           onApply={() => undefined}
           onCancel={() => setOpen(false)}
         >
-          <p style={{ margin: 0, color: colors.textSecondary }}>Автофутер Save / Apply / Cancel.</p>
+          <p className="text-dmc-text-secondary" style={{ margin: 0 }}>Автофутер Save / Apply / Cancel.</p>
         </Modal>
       </Main>
     );
@@ -125,7 +125,7 @@ export const FormFooter: Story = {
 export const Resizable: Story = {
   render: function ResizableStory() {
     const { colors } = useTheme();
-    const [open, setOpen] = useState(true);
+    const [open, setOpen] = useState(false);
     return (
       <Main style={{ padding: 24, minHeight: 360 }}>
         {!open ? <OpenButton label="Открыть" onClick={() => setOpen(true)} /> : null}
@@ -136,7 +136,7 @@ export const Resizable: Story = {
           resize
           height={280}
         >
-          <p style={{ margin: 0, color: colors.textSecondary }}>Тяните за края и углы панели.</p>
+          <p className="text-dmc-text-secondary" style={{ margin: 0 }}>Тяните за края и углы панели.</p>
         </Modal>
       </Main>
     );
@@ -146,12 +146,12 @@ export const Resizable: Story = {
 export const Draggable: Story = {
   render: function DraggableStory() {
     const { colors } = useTheme();
-    const [open, setOpen] = useState(true);
+    const [open, setOpen] = useState(false);
     return (
       <Main style={{ padding: 24, minHeight: 360 }}>
         {!open ? <OpenButton label="Открыть" onClick={() => setOpen(true)} /> : null}
         <Modal open={open} title="Перетащите заголовок" onClose={() => setOpen(false)} draggable>
-          <p style={{ margin: 0, color: colors.textSecondary }}>Drag за область заголовка.</p>
+          <p className="text-dmc-text-secondary" style={{ margin: 0 }}>Drag за область заголовка.</p>
         </Modal>
       </Main>
     );
@@ -169,7 +169,7 @@ export const FromCursor: Story = {
           Открыть (от курсора)
         </Button>
         <Modal open={open} title="От курсора" onClose={() => setOpen(false)} destroyOnClose>
-          <p style={{ margin: 0, color: colors.textSecondary }}>
+          <p className="text-dmc-text-secondary" style={{ margin: 0 }}>
             Появление и закрытие анимируются из точки клика и обратно.
           </p>
         </Modal>
@@ -198,7 +198,7 @@ export const FromAnchor: Story = {
           onClose={() => setOpen(false)}
           destroyOnClose
         >
-          <p style={{ margin: 0, color: colors.textSecondary }}>
+          <p className="text-dmc-text-secondary" style={{ margin: 0 }}>
             Origin — центр кнопки (`anchor`), закрытие туда же.
           </p>
         </Modal>
@@ -230,7 +230,7 @@ export const ImperativeConfirm: Story = {
           onClick={() =>
             modal.info({
               title: "Информация",
-              content: <span style={{ color: colors.textSecondary }}>Только OK.</span>,
+              content: <span className="text-dmc-text-secondary">Только OK.</span>,
             })
           }
         >

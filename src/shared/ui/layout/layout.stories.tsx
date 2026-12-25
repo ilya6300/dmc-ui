@@ -107,13 +107,12 @@ export const Minimal: Story = {
 };
 
 function AntdBasicDemo() {
-  const { colors } = useTheme();
   const bar: CSSProperties = { padding: "0 24px", minHeight: 48, display: "flex", alignItems: "center" };
 
   return (
-    <Main style={{ minHeight: 360, background: colors.surface }}>
+    <Main className="bg-dmc-surface" style={{ minHeight: 360 }}>
       <Layout style={{ minHeight: 360 }}>
-        <Header style={{ ...bar, background: colors.primary, color: "#fff" }}>Шапка приложения</Header>
+        <Header className="bg-dmc-primary" style={{ ...bar, color: "#fff" }}>Шапка приложения</Header>
         <Layout>
           <Sider width={200} theme="dark">
             Пункты меню
@@ -135,7 +134,6 @@ export const AntdBasic: Story = {
 
 function SiderCollapsibleDemo() {
   const [collapsed, setCollapsed] = useState(false);
-  const { colors } = useTheme();
 
   return (
     <Main style={{ minHeight: 320, background: "#e2e8f0" }}>
@@ -148,7 +146,7 @@ function SiderCollapsibleDemo() {
             width={220}
             theme="light"
           >
-            <div style={{ color: colors.textPrimary, fontSize: 14 }}>Навигация</div>
+            <div className="text-dmc-text-primary" style={{ fontSize: 14 }}>Навигация</div>
           </Sider>
           <Content>
             <p style={{ margin: 0 }}>Состояние: {collapsed ? "свёрнут" : "развёрнут"}</p>

@@ -36,15 +36,15 @@ describe("ContainerBorderTitle", () => {
     view.unmount();
   });
 
-  it("sets data-dmc-size on root", () => {
+  it("sets data-dmc-size and size-* class on root", () => {
     const view = mount(
       <ContainerBorderTitle title="T" size="l">
         content
       </ContainerBorderTitle>,
     );
-    expect(
-      view.container.querySelector(".dmc-ui-container-border-title")?.getAttribute("data-dmc-size"),
-    ).toBe("l");
+    const root = view.container.querySelector(".dmc-ui-container-border-title");
+    expect(root?.getAttribute("data-dmc-size")).toBe("l");
+    expect(root?.classList.contains("size-l")).toBe(true);
     view.unmount();
   });
 });

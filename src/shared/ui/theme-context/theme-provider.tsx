@@ -4,6 +4,8 @@ import { FeedbackHost } from "../../feedback/feedback-host";
 import { useTheme } from "../../hooks/use-theme";
 import type { ThemeChoice } from "../../internal/theme/themes";
 
+const HTML_THEME_CLASSES = ["light", "dark", "gray"] as const;
+
 export type ThemeProviderProps = {
   children?: ReactNode;
   theme?: ThemeChoice;
@@ -24,6 +26,19 @@ export function ThemeProvider({
   });
 
   const { theme } = useTheme();
+
+  useLayoutEffect(() => {
+    if (typeof document === "undefined") {
+      return;
+    }
+    const { classList } = document.documentElement;
+    for (const name of HTML_THEME_CLASSES) {
+      if (name !== theme) {
+        classList.remove(name);
+      }
+    }
+    classList.add(theme);
+  }, [theme]);
 
   useLayoutEffect(() => {
     themeStore.incProvider();

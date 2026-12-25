@@ -14,4 +14,4 @@ export {
   type SizeTokenKey,
   type SizeTokenSet,
 } from "./sizes";
-export { generateTokensCss } from "./to-css";
+export { generateTailwindThemeCss, generateTokensCss } from "./to-css";

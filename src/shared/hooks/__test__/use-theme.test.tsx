@@ -1,6 +1,6 @@
 import { act } from "react";
 import { createRoot } from "react-dom/client";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { themeStore } from "../../context/theme";
 import type { ThemeContextValue } from "../../context/theme";
 import { ThemeProvider } from "../../ui/theme-context";
@@ -15,6 +15,10 @@ function Probe({ onRead }: { onRead: (ctx: ThemeContextValue) => void }) {
 describe("useTheme", () => {
   beforeEach(() => {
     themeStore.resetForTests();
+  });
+
+  afterEach(() => {
+    document.documentElement.classList.remove("light", "dark", "gray");
   });
 
   it("defaults to light without provider", () => {
@@ -76,8 +80,12 @@ describe("useTheme", () => {
     const host = container.querySelector(".dmc-ui-root") as HTMLElement;
     expect(host.getAttribute("data-dmc-theme")).toBe("dark");
     expect(host.style.getPropertyValue("--dmc-color-primary")).toBe("");
+    expect(document.documentElement.classList.contains("dark")).toBe(true);
+    expect(document.documentElement.classList.contains("light")).toBe(false);
+    expect(document.documentElement.classList.contains("gray")).toBe(false);
     act(() => {
       root.unmount();
     });
+    expect(document.documentElement.classList.contains("dark")).toBe(true);
   });
 });

@@ -1,5 +1,4 @@
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
-import { useTheme } from "../theme-context";
 import { cls, mergeStyle } from "../../lib";
 import { useLayoutAnimateContext } from "./layout-context";
 import { LAYOUT_CONTENT_STYLE, useEnterMotion } from "./layout-motion";
@@ -11,18 +10,10 @@ export type LayoutHeaderProps = HTMLAttributes<HTMLElement> & {
 };
 
 function LayoutHeader({ children, style, className, ...rest }: LayoutHeaderProps) {
-  const { colors } = useTheme();
-
   return (
     <header
       className={cls("dmc-layout-header", className)}
-      style={mergeStyle(
-        {
-          color: colors.textPrimary,
-          background: colors.surface,
-        },
-        style,
-      )}
+      style={style}
       {...rest}
     >
       {children}
@@ -37,18 +28,10 @@ export type LayoutFooterProps = HTMLAttributes<HTMLElement> & {
 };
 
 function LayoutFooter({ children, style, className, ...rest }: LayoutFooterProps) {
-  const { colors } = useTheme();
-
   return (
     <footer
       className={cls("dmc-layout-footer", className)}
-      style={mergeStyle(
-        {
-          color: colors.textPrimary,
-          background: colors.surface,
-        },
-        style,
-      )}
+      style={style}
       {...rest}
     >
       {children}
@@ -65,7 +48,6 @@ export type LayoutContentProps = HTMLAttributes<HTMLElement> & {
 };
 
 function LayoutContent({ children, style, className, animate: animateProp, ...rest }: LayoutContentProps) {
-  const { colors } = useTheme();
   const { animate: animateFromContext } = useLayoutAnimateContext();
   const animate = animateProp ?? animateFromContext;
   const motionStyle = useEnterMotion(animate);
@@ -75,7 +57,6 @@ function LayoutContent({ children, style, className, animate: animateProp, ...re
       className={cls("dmc-layout-content", "dmc-ui-layout", className)}
       style={mergeStyle(
         LAYOUT_CONTENT_STYLE,
-        { color: colors.textPrimary },
         motionStyle,
         style,
       )}

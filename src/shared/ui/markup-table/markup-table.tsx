@@ -1,5 +1,5 @@
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
-import { resolveSize, useTheme, type SizeName } from "../theme-context";
+import { resolveSize, type SizeName } from "../theme-context";
 import { cls, mergeStyle } from "../../lib";
 import "./markup-table.css";
 import {
@@ -67,7 +67,6 @@ export function MarkupTable({
   className,
   ...rest
 }: MarkupTableProps) {
-  const { colors } = useTheme();
   const stickyTop = typeof stickyHeader === "object" ? stickyHeader.top : 0;
   const flags = resolveBorderFlags(borders, rowBorder, colBorder, border);
   return (
@@ -82,13 +81,13 @@ export function MarkupTable({
         flags.col ? "dmc-markup-table--col-border" : undefined,
         flags.outer ? "dmc-markup-table--border" : undefined,
         showTitle ? "dmc-markup-table--show-title" : undefined,
+        `size-${resolveSize(size)}`,
         className,
       )}
       data-dmc-size={resolveSize(size)}
       data-layout={layout}
       data-sticky={stickyHeader ? "true" : undefined}
       style={mergeStyle(
-        { color: colors.textPrimary },
         stickyHeader ? ({ ["--dmc-markup-sticky-top" as string]: `${stickyTop}px` } as CSSProperties) : undefined,
         style,
       )}

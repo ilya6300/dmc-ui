@@ -34,7 +34,7 @@ export function Toggle({
 
   if (variant === "text") {
     return label ? (
-      <span className={cls("dmc-toggle", "dmc-toggle--text")} data-dmc-size={resolvedSize} style={style}>
+      <span className={cls("dmc-toggle", "dmc-toggle--text", `size-${resolvedSize}`)} data-dmc-size={resolvedSize} style={style}>
         <span className="dmc-toggle__label">{label}</span>
       </span>
     ) : null;
@@ -52,7 +52,7 @@ export function Toggle({
   return (
     <button
       type="button"
-      className={cls("dmc-toggle")}
+      className={cls("dmc-toggle", `size-${resolvedSize}`)}
       data-dmc-size={resolvedSize}
       data-active={active ? "true" : "false"}
       data-disabled={disabled ? "true" : "false"}

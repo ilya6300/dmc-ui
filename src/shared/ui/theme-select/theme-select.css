@@ -1,26 +1,14 @@
+@reference "../../../styles/tailwind.css";
+
 .dmc-theme-select {
-  display: inline-flex;
-  flex-direction: column;
-  gap: 4px;
-  color: var(--dmc-color-text-primary);
-  font-size: 13px;
+  @apply inline-flex flex-col gap-[4px] text-dmc-text-primary text-[13px];
 }
 
 .dmc-theme-select-label {
-  font-size: 12px;
-  color: var(--dmc-color-text-secondary);
+  @apply text-[12px] text-dmc-text-secondary;
 }
 
 .dmc-theme-select-control {
-  font-family: var(--dmc-font-family);
-  font-size: 13px;
-  line-height: 1.35;
-  min-height: 37px;
+  @apply font-[var(--dmc-font-family)] text-[13px] leading-[1.35] min-h-[37px] rounded-[6px] border border-solid border-dmc-border text-dmc-text-primary bg-dmc-surface cursor-pointer max-w-full;
   padding: 7px 28px 7px 11px;
-  border-radius: 6px;
-  border: 1px solid var(--dmc-color-border);
-  color: var(--dmc-color-text-primary);
-  background-color: var(--dmc-color-surface);
-  cursor: pointer;
-  max-width: 100%;
 }

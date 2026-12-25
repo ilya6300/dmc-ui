@@ -54,8 +54,10 @@ describe("Unstyled", () => {
 			</Unstyled>,
 		);
 		const node = view.container.querySelector("div");
-		expect(node?.style.background).toBe("var(--dmc-color-primary)");
-		expect(node?.style.color).toBe("var(--dmc-color-surface)");
+		expect(node?.className).toContain("bg-dmc-primary");
+		expect(node?.className).toContain("text-dmc-surface");
+		expect(node?.style.background).toBe("");
+		expect(node?.style.color).toBe("");
 		view.unmount();
 	});
 
@@ -70,18 +72,21 @@ describe("Unstyled", () => {
 	it("maps spacing keywords to fixed theme variables", () => {
 		const view = mount(<Unstyled p="m" mx="xs" bd="l" />);
 		const node = view.container.querySelector("div");
-		expect(node?.style.padding).toBe("var(--dmc-padding)");
-		expect(node?.style.marginInline).toBe("var(--dmc-margin)");
-		expect(node?.style.border).toBe("var(--dmc-border-radius)");
+		expect(node?.className).toContain("p-[var(--dmc-padding)]");
+		expect(node?.className).toContain("mx-[var(--dmc-margin)]");
+		expect(node?.className).toContain("[border:var(--dmc-border-radius)]");
+		expect(node?.style.padding).toBe("");
+		expect(node?.style.marginInline).toBe("");
+		expect(node?.style.border).toBe("");
 		view.unmount();
 	});
 
 	it("inserts prefix into loaded theme variables", () => {
 		const view = mount(<Unstyled prefix="button" bg="primary" p="m" bd="l" />);
 		const node = view.container.querySelector("div");
-		expect(node?.style.background).toBe("var(--dmc-button-color-primary)");
-		expect(node?.style.padding).toBe("var(--dmc-button-padding)");
-		expect(node?.style.border).toBe("var(--dmc-button-border-radius)");
+		expect(node?.className).toContain("bg-[var(--dmc-button-color-primary)]");
+		expect(node?.className).toContain("p-[var(--dmc-button-padding)]");
+		expect(node?.className).toContain("[border:var(--dmc-button-border-radius)]");
 		expect(node?.getAttribute("prefix")).toBeNull();
 		view.unmount();
 	});

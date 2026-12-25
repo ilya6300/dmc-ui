@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState, type ReactNode } from "react";
 import { importBlock, ROOT_NOTE } from "../../../stories/docsFragments";
 import { Main } from "../main";
-import { SIZE_KEYS, useTheme } from "../theme-context";
+import { SIZE_KEYS } from "../theme-context";
 import { Select } from "./select";
 
 const STATUS_OPTIONS = [
@@ -13,9 +13,8 @@ const STATUS_OPTIONS = [
 ];
 
 function ThemedLabel({ children }: { children: ReactNode }) {
-  const { colors } = useTheme();
   return (
-    <span style={{ fontSize: 13, fontWeight: 500, color: colors.textSecondary }}>{children}</span>
+    <span className="text-dmc-text-secondary" style={{ fontSize: 13, fontWeight: 500 }}>{children}</span>
   );
 }
 

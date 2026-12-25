@@ -1,18 +1,11 @@
+@reference "../../../styles/tailwind.css";
+
 .dmc-message {
   --dmc-message-ink: var(--dmc-color-primary);
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 12px;
-  border-radius: var(--dmc-border-radius, 8px);
-  background: var(--dmc-color-surface);
-  color: var(--dmc-color-text-primary);
+  @apply box-border flex flex-row items-center gap-[8px] py-[8px] px-[12px] rounded-[var(--dmc-border-radius,8px)] bg-dmc-surface text-dmc-text-primary pointer-events-auto;
   border: 1px solid color-mix(in srgb, var(--dmc-color-text-primary) 12%, transparent);
   border-inline-start: 4px solid var(--dmc-message-ink);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-  pointer-events: auto;
 }
 
 .dmc-message[data-color="primary"] {
@@ -32,38 +25,25 @@
 }
 
 .dmc-message__icon {
-  flex-shrink: 0;
-  display: flex;
+  @apply shrink-0 flex;
   color: var(--dmc-message-ink);
 }
 
 .dmc-message__content {
-  flex: 1 1 auto;
-  min-width: 0;
-  font-size: 14px;
-  line-height: 1.4;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  @apply flex-auto min-w-0 text-[14px] leading-[1.4] whitespace-nowrap overflow-hidden text-ellipsis;
 }
 
 .dmc-message--with-progress {
-  position: relative;
-  overflow: hidden;
-  padding-bottom: 11px;
+  @apply relative overflow-hidden pb-[11px];
 }
 
 .dmc-message__progress-track {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 3px;
+  @apply absolute left-0 right-0 bottom-0 h-[3px];
   background: color-mix(in srgb, currentColor 12%, transparent);
 }
 
 .dmc-message__progress-bar {
-  height: 100%;
+  @apply h-full;
   background: var(--dmc-message-ink);
   transition: width 0.05s linear;
 }

@@ -1,17 +1,11 @@
+@reference "../../../styles/tailwind.css";
+
 .dmc-alert {
   --dmc-alert-ink: var(--dmc-color-primary);
   --dmc-alert-surface: color-mix(in srgb, var(--dmc-alert-ink) 20%, transparent);
   --dmc-alert-label: var(--dmc-color-text-primary);
 
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: row;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 12px 14px;
-  border-radius: var(--dmc-border-radius, 8px);
-  border: 1px solid transparent;
-  box-shadow: none;
+  @apply box-border flex flex-row items-start gap-[12px] py-[12px] px-[14px] rounded-[var(--dmc-border-radius,8px)] border border-solid border-transparent shadow-none;
   color: var(--dmc-alert-label, var(--dmc-color-text-primary));
   background: var(--dmc-alert-surface);
 }
@@ -47,16 +41,11 @@
 .dmc-alert[data-variant="filled"] {
   --dmc-alert-surface: var(--dmc-alert-ink);
   --dmc-alert-label: var(--dmc-color-knob, #fff);
-  border-color: transparent;
+  @apply border-transparent;
 }
 
 .dmc-alert__icon {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 20px;
-  line-height: 1;
+  @apply shrink-0 flex items-center justify-center text-[20px] leading-none;
   color: var(--dmc-alert-ink);
 }
 
@@ -65,47 +54,28 @@
 }
 
 .dmc-alert__body {
-  flex: 1 1 auto;
-  min-width: 0;
+  @apply flex-auto min-w-0;
 }
 
 .dmc-alert__title {
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.35;
-  color: inherit;
+  @apply text-[14px] font-semibold leading-[1.35] text-inherit;
 }
 
 .dmc-alert__description {
-  font-size: 13px;
-  line-height: 1.4;
-  opacity: 0.88;
-  margin-top: 4px;
+  @apply text-[13px] leading-[1.4] opacity-[0.88] mt-[4px];
 }
 
 .dmc-alert__title:empty + .dmc-alert__description {
-  margin-top: 0;
+  @apply mt-0;
 }
 
 .dmc-alert__close {
-  flex-shrink: 0;
+  @apply shrink-0;
   margin: -4px -6px 0 0;
 }
 
 .dmc-alert__close-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  margin: 0;
-  padding: 0;
-  border: 1px solid transparent;
-  border-radius: 6px;
-  cursor: pointer;
-  background: transparent;
-  color: inherit;
-  opacity: 0.75;
+  @apply inline-flex items-center justify-center w-[32px] h-[32px] m-0 p-0 border border-solid border-transparent rounded-[6px] cursor-pointer bg-transparent text-inherit opacity-75;
   transition:
     opacity 0.15s ease,
     background-color 0.15s ease;
@@ -113,46 +83,30 @@
 
 .dmc-alert__close-btn:hover,
 .dmc-alert__close-btn:focus-visible {
-  opacity: 1;
+  @apply opacity-100 outline-none;
   background: color-mix(in srgb, currentColor 12%, transparent);
-  outline: none;
 }
 
 .dmc-alert--banner {
-  width: 100%;
-  border-radius: 0;
-  border-left: none;
-  border-right: none;
-  border-top: none;
-  box-shadow: none;
+  @apply w-full rounded-none border-l-0 border-r-0 border-t-0 shadow-none;
   border-bottom: 1px solid color-mix(in srgb, var(--dmc-alert-ink) 35%, transparent);
 }
 
 .dmc-alert__action {
-  margin-top: 10px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
+  @apply mt-[10px] flex flex-wrap gap-[8px] items-center;
 }
 
 .dmc-alert--with-progress {
-  position: relative;
-  overflow: hidden;
-  padding-bottom: 14px;
+  @apply relative overflow-hidden pb-[14px];
 }
 
 .dmc-alert__progress-track {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 3px;
+  @apply absolute left-0 right-0 bottom-0 h-[3px];
   background: color-mix(in srgb, currentColor 12%, transparent);
 }
 
 .dmc-alert__progress-bar {
-  height: 100%;
+  @apply h-full;
   background: var(--dmc-alert-ink);
   transition: width 0.05s linear;
 }

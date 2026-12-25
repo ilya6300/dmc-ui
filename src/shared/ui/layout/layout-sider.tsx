@@ -8,7 +8,6 @@ import {
   type MouseEvent,
   type ReactNode,
 } from "react";
-import { useTheme } from "../theme-context";
 import { cls, mergeStyle } from "../../lib";
 import {
   getBreakpointMinWidth,
@@ -45,7 +44,6 @@ function DefaultTrigger({
   reverseArrow?: boolean;
   onClick: (event: MouseEvent<HTMLButtonElement>) => void;
 }) {
-  const { colors } = useTheme();
   const pointsRight = reverseArrow ? !collapsed : collapsed;
 
   return (
@@ -54,11 +52,6 @@ function DefaultTrigger({
       className="dmc-layout-sider-trigger-btn"
       aria-label={collapsed ? "Развернуть боковую панель" : "Свернуть боковую панель"}
       onClick={onClick}
-      style={{
-        borderColor: colors.border,
-        background: colors.surface,
-        color: colors.textSecondary,
-      }}
     >
       <span
         className={cls(
@@ -123,7 +116,6 @@ function LayoutSider({
   onBreakpoint,
   ...rest
 }: LayoutSiderProps) {
-  const { colors } = useTheme();
   const broken = useLayoutBreakpoint(breakpoint, onBreakpoint);
   const collapsedControlled = collapsed !== undefined;
   const [internalCollapsed, setInternalCollapsed] = useState(defaultCollapsed);
@@ -191,7 +183,6 @@ function LayoutSider({
         {
           width: effectiveCollapsed ? narrowWidth : expandedWidth,
           flexBasis: effectiveCollapsed ? narrowWidth : expandedWidth,
-          color: colors.textPrimary,
         },
         style,
       )}

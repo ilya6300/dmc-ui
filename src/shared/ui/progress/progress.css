@@ -1,52 +1,46 @@
+@reference "../../../styles/tailwind.css";
+
 .dmc-progress-bar {
-  position: relative;
-  width: 100%;
-  overflow: hidden;
+  @apply relative w-full overflow-hidden min-h-[2px] text-dmc-primary;
   transform: scale3d(1, 1, 1);
-  min-height: 2px;
-  color: var(--dmc-color-primary);
 }
 
 .dmc-progress-bar--primary {
-  color: var(--dmc-color-primary);
+  @apply text-dmc-primary;
 }
 
 .dmc-progress-bar--secondary {
-  color: var(--dmc-color-secondary);
+  @apply text-dmc-secondary;
 }
 
 .dmc-progress-bar--success {
-  color: var(--dmc-color-success);
+  @apply text-dmc-success;
 }
 
 .dmc-progress-bar--error {
-  color: var(--dmc-color-error);
+  @apply text-dmc-error;
 }
 
 .dmc-progress-bar--warning {
-  color: var(--dmc-color-warning);
+  @apply text-dmc-warning;
 }
 
 .dmc-progress-bar__track,
 .dmc-progress-bar__value,
 .dmc-progress-bar__label {
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
+  @apply absolute left-0 top-0 bottom-0;
   transition-property: width;
   transition-duration: 500ms;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .dmc-progress-bar__track {
-  z-index: 0;
-  width: 100%;
+  @apply z-0 w-full;
   background-color: color-mix(in srgb, currentColor 20%, transparent);
 }
 
 .dmc-progress-bar__value {
-  z-index: 1;
+  @apply z-[1];
   background-color: color-mix(in srgb, currentColor 50%, transparent);
 }
 
@@ -63,21 +57,15 @@
 }
 
 .dmc-progress-bar--gradient .dmc-progress-bar__track {
-  opacity: 0.2;
+  @apply opacity-20;
 }
 
 .dmc-progress-bar--gradient .dmc-progress-bar__value {
-  opacity: 0.5;
+  @apply opacity-50;
 }
 
 .dmc-progress-bar__label {
-  z-index: 10;
-  display: flex;
-  width: 100%;
-  align-items: center;
-  justify-content: center;
-  color: var(--dmc-color-text-primary);
-  font-size: 12px;
+  @apply z-10 flex w-full items-center justify-center text-dmc-text-primary text-[12px];
 }
 
 .dmc-progress-bar--stripe .dmc-progress-bar__value::after {

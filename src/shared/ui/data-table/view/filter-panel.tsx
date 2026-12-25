@@ -1,6 +1,5 @@
 import { useLayoutEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { useTheme } from "../../theme-context";
 import { Button } from "../../button";
 import { Input } from "../../input";
 import { headerText } from "../columns";
@@ -24,7 +23,6 @@ export function FilterPanel<T>({
   onClear: () => void;
   onClose: () => void;
 }) {
-  const { colors } = useTheme();
   const filter: DataTableFilter<T> = column.source.filter ?? { type: "search" };
   const [draft, setDraft] = useState<DataTableFilterValue>(
     value ?? (filter.type === "select" ? [] : filter.type === "compare" ? { op: "eq", value: "" } : ""),
@@ -53,9 +51,6 @@ export function FilterPanel<T>({
       style={{
         top: place.top,
         left: place.left,
-        background: colors.surface,
-        color: colors.textPrimary,
-        border: `1px solid ${colors.border}`,
       }}
     >
       {filter.type === "search" ? (
