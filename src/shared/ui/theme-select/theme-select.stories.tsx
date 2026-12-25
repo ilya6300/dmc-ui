@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
-import { Box, Main, ThemeProvider, ThemeSelect, type ThemeChoice } from "../../../index";
+import { Box, Main, ThemeProvider, ThemeSelect, useTheme, type ThemeChoice } from "../../../index";
 import { importBlock, ROOT_NOTE } from "../../../stories/docsFragments";
 
 const meta = {
@@ -85,7 +85,19 @@ export const Minimal: Story = {
 };
 
 function ControlledDemo() {
-  const [theme, setTheme] = useState<ThemeChoice>("light");
+  // Тема внешнего ThemeProvider из StoryThemeShell (тулбар или ThemeSelect снаружи).
+  const { theme: outerTheme } = useTheme();
+  const [theme, setTheme] = useState<ThemeChoice>(outerTheme);
+  const [prevOuterTheme, setPrevOuterTheme] = useState<ThemeChoice>(outerTheme);
+
+  // Работает последнее переключение: смена внешней темы приводит
+  // вложенное демо к внешней теме; выбор во внутреннем ThemeSelect
+  // меняет только локальное состояние theme.
+  if (outerTheme !== prevOuterTheme) {
+    setPrevOuterTheme(outerTheme);
+    setTheme(outerTheme);
+  }
+
   return (
     <ThemeProvider theme={theme} onThemeChange={setTheme}>
       <Main style={{ padding: 24 }}>

@@ -1,5 +1,5 @@
 import type { Preview } from "@storybook/react-vite";
-import { useEffect, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { ThemeProvider } from "../src/shared/ui/theme-context";
 import type { ThemeChoice } from "../src/shared/ui/theme-context";
 import "../src/styles/tailwind.css";
@@ -26,10 +26,17 @@ function StoryCanvas({ children }: { children?: ReactNode }) {
 }
 
 function StoryThemeShell({ theme: globalTheme, children }: StoryThemeShellProps) {
-  const [theme, setTheme] = useState<ThemeChoice>(globalTheme ?? "light");
-  useEffect(() => {
-    setTheme(globalTheme ?? "light");
-  }, [globalTheme]);
+  const nextGlobalTheme = globalTheme ?? "light";
+  const [theme, setTheme] = useState<ThemeChoice>(nextGlobalTheme);
+  const [prevGlobalTheme, setPrevGlobalTheme] = useState<ThemeChoice>(nextGlobalTheme);
+
+  // Синхронизация во время рендера (без запаздывания useEffect):
+  // при смене темы в тулбаре локальная тема сразу становится темой тулбара.
+  if (nextGlobalTheme !== prevGlobalTheme) {
+    setPrevGlobalTheme(nextGlobalTheme);
+    setTheme(nextGlobalTheme);
+  }
+
   return (
     <ThemeProvider theme={theme} onThemeChange={setTheme}>
       <StoryCanvas>{children}</StoryCanvas>
