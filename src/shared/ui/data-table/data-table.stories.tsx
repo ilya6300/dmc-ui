@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useMemo, useState, type ReactNode } from "react";
 import { importBlock, ROOT_NOTE } from "../../../stories/docsFragments";
-import { useTheme } from "../theme-context";
 import { Button } from "../button";
 import { Input } from "../input";
 import { Main } from "../main";
@@ -96,7 +95,6 @@ const elementRows: ElementRow[] = [
 ];
 
 function StorySection({ title, description, children }: { title: string; description?: ReactNode; children: ReactNode }) {
-  const { colors } = useTheme();
   return (
     <section style={{ width: "100%", display: "flex", flexDirection: "column", gap: 12 }}>
       <div>
@@ -741,7 +739,6 @@ export const CustomBody: Story = {
 };
 
 function AmountTable() {
-  const { colors } = useTheme();
   return (
     <DataTable data={multiGroupData.slice(0, 6)} storage="storybook.table.custom-body" limit={20}>
       <DataTable.Column<MultiGroupRow> field="name" header="Название" sortable />

@@ -1,2 +1,14 @@
 @import "tailwindcss";
 @import "virtual:dmc-theme.css";
+
+/* Не сканировать стори, тесты и документацию: их слова попадали в dist/styles.css как лишние глобальные классы. */
+@source not "../**/*.stories.tsx";
+@source not "../**/*.test.ts";
+@source not "../**/*.test.tsx";
+@source not "../**/__test__/**";
+@source not "../stories/**";
+@source not "../**/*.md";
+@source not "../../.plans/**";
+
+/* Классы, которые используются только в className стори. Без этой строки они пропадут из CSS Storybook. */
+@source inline("bg-dmc-focus-bg text-dmc-text-secondary border-b border-b-dmc-border");

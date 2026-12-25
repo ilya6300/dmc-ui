@@ -9,6 +9,7 @@
 }
 
 .dmc-theme-select-control {
-  @apply font-[var(--dmc-font-family)] text-[13px] leading-[1.35] min-h-[37px] rounded-[6px] border border-solid border-dmc-border text-dmc-text-primary bg-dmc-surface cursor-pointer max-w-full;
+  @apply text-[13px] leading-[1.35] min-h-[37px] rounded-[6px] border border-solid border-dmc-border text-dmc-text-primary bg-dmc-surface cursor-pointer max-w-full;
+  font-family: var(--dmc-font-family);
   padding: 7px 28px 7px 11px;
 }

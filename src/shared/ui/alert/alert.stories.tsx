@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { CSSProperties } from "react";
 import { importBlock, ROOT_NOTE } from "../../../stories/docsFragments";
-import { useTheme } from "../theme-context";
 import { Button } from "../button/button";
 import { Alert, type AlertColor, type AlertVariant } from "./alert";
 

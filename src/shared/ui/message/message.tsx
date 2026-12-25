@@ -51,7 +51,7 @@ export function Message({
     onClose?.();
   }, [_messageId, onClose, stack]);
 
-  const { visible, dismiss, progressRatio, handlePause, handleResume, showProgressBar } =
+  const { visible, progressRatio, handlePause, handleResume, showProgressBar } =
     useFeedbackTimer({
       life,
       sticky,

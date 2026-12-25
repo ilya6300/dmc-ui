@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Main, Text, useTheme, type TextProps } from "../../../index";
+import { Main, Text, type TextProps } from "../../../index";
 import { importBlock, ROOT_NOTE } from "../../../stories/docsFragments";
 
 const meta = {
@@ -66,7 +66,6 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 function AllVariantsDemo({ c, color, fz, size }: TextProps) {
-  const { colors } = useTheme();
   const tone = c ?? color;
   const font = fz ?? size;
   return (

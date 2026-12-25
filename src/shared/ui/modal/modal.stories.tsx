@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useRef, useState } from "react";
-import { Button, Main, Modal, modal, useTheme } from "../../../index";
+import { Button, Main, Modal, modal } from "../../../index";
 import { importBlock, ROOT_NOTE } from "../../../stories/docsFragments";
 
 const meta = {
@@ -71,7 +71,6 @@ function OpenButton({ label, onClick }: { label: string; onClick: () => void }) 
 
 export const Default: Story = {
   render: function DefaultStory() {
-    const { colors } = useTheme();
     const [open, setOpen] = useState(false);
     return (
       <Main style={{ padding: 24, minHeight: 320 }}>
@@ -87,7 +86,6 @@ export const Default: Story = {
 export const Minimal: Story = {
   name: "Minimal",
   render: function MinimalStory() {
-    const { colors } = useTheme();
     const [open, setOpen] = useState(false);
     return (
       <Main style={{ padding: 24, minHeight: 240 }}>
@@ -102,7 +100,6 @@ export const Minimal: Story = {
 
 export const FormFooter: Story = {
   render: function FormFooterStory() {
-    const { colors } = useTheme();
     const [open, setOpen] = useState(false);
     return (
       <Main style={{ padding: 24, minHeight: 320 }}>
@@ -124,7 +121,6 @@ export const FormFooter: Story = {
 
 export const Resizable: Story = {
   render: function ResizableStory() {
-    const { colors } = useTheme();
     const [open, setOpen] = useState(false);
     return (
       <Main style={{ padding: 24, minHeight: 360 }}>
@@ -145,7 +141,6 @@ export const Resizable: Story = {
 
 export const Draggable: Story = {
   render: function DraggableStory() {
-    const { colors } = useTheme();
     const [open, setOpen] = useState(false);
     return (
       <Main style={{ padding: 24, minHeight: 360 }}>
@@ -161,7 +156,6 @@ export const Draggable: Story = {
 export const FromCursor: Story = {
   name: "From cursor",
   render: function FromCursorStory() {
-    const { colors } = useTheme();
     const [open, setOpen] = useState(false);
     return (
       <Main style={{ padding: 24, minHeight: 360 }}>
@@ -181,7 +175,6 @@ export const FromCursor: Story = {
 export const FromAnchor: Story = {
   name: "From anchor",
   render: function FromAnchorStory() {
-    const { colors } = useTheme();
     const anchorRef = useRef<HTMLSpanElement>(null);
     const [open, setOpen] = useState(false);
     return (
@@ -209,7 +202,6 @@ export const FromAnchor: Story = {
 
 export const ImperativeConfirm: Story = {
   render: function ImperativeConfirmStory() {
-    const { colors } = useTheme();
     return (
       <Main style={{ padding: 24, minHeight: 240, display: "flex", gap: 12, flexWrap: "wrap" }}>
         <Button

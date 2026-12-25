@@ -1,11 +1,13 @@
 @reference "../../../styles/tailwind.css";
 
 .dmc-ui-select {
-  @apply flex flex-col gap-[4px] min-w-[160px] relative font-[var(--dmc-font-family)] text-dmc-input-text-primary;
+  @apply flex flex-col gap-[4px] min-w-[160px] relative text-dmc-input-text-primary;
+  font-family: var(--dmc-font-family);
 }
 
 .dmc-ui-select-caption {
-  @apply text-[var(--dmc-caption-font-size,12px)] text-dmc-input-text-muted;
+  @apply text-dmc-input-text-muted;
+  font-size: var(--dmc-caption-font-size, 12px);
 }
 
 .dmc-ui-select-control {
@@ -13,7 +15,9 @@
 }
 
 .dmc-ui-select-trigger {
-  @apply box-border w-full flex items-center justify-between gap-[var(--dmc-gap,8px)] min-h-[var(--dmc-control-min-height,40px)] py-[var(--dmc-control-padding-y,8px)] px-[var(--dmc-control-padding-x,12px)] border border-solid border-dmc-border rounded-[6px] bg-dmc-surface text-dmc-input-text-primary font-[var(--dmc-font-family)] text-[var(--dmc-control-font-size,14px)] leading-[1.35] text-left cursor-pointer outline-none shadow-none;
+  @apply box-border w-full flex items-center justify-between gap-[var(--dmc-gap,8px)] min-h-[var(--dmc-control-min-height,40px)] py-[var(--dmc-control-padding-y,8px)] px-[var(--dmc-control-padding-x,12px)] border border-solid border-dmc-border rounded-[6px] bg-dmc-surface text-dmc-input-text-primary leading-[1.35] text-left cursor-pointer outline-none shadow-none;
+  font-family: var(--dmc-font-family);
+  font-size: var(--dmc-control-font-size, 14px);
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
@@ -61,7 +65,8 @@
 }
 
 .dmc-ui-select-option {
-  @apply flex items-center gap-[8px] py-[var(--dmc-control-padding-y,8px)] px-[var(--dmc-control-padding-x,12px)] rounded-[4px] text-[var(--dmc-control-font-size,14px)] leading-[1.35] cursor-pointer text-dmc-input-text-primary;
+  @apply flex items-center gap-[8px] py-[var(--dmc-control-padding-y,8px)] px-[var(--dmc-control-padding-x,12px)] rounded-[4px] leading-[1.35] cursor-pointer text-dmc-input-text-primary;
+  font-size: var(--dmc-control-font-size, 14px);
   transition: background-color 0.12s ease, color 0.12s ease;
 }
 
@@ -83,7 +88,8 @@
 }
 
 .dmc-ui-select-badge {
-  @apply shrink-0 py-[1px] px-[7px] rounded-[999px] text-[var(--dmc-caption-font-size,12px)] leading-[1.4] font-medium border border-solid border-dmc-border bg-dmc-focus-bg text-dmc-input-text-primary;
+  @apply shrink-0 py-[1px] px-[7px] rounded-[999px] leading-[1.4] font-medium border border-solid border-dmc-border bg-dmc-focus-bg text-dmc-input-text-primary;
+  font-size: var(--dmc-caption-font-size, 12px);
 }
 
 .dmc-ui-select-badge[data-colored="true"] {
@@ -93,13 +99,16 @@
 }
 
 .dmc-ui-select-check {
-  @apply shrink-0 text-[var(--dmc-caption-font-size,12px)] text-dmc-primary;
+  @apply shrink-0 text-dmc-primary;
+  font-size: var(--dmc-caption-font-size, 12px);
 }
 
 .dmc-ui-select-empty {
-  @apply py-[var(--dmc-control-padding-y,8px)] px-[var(--dmc-control-padding-x,12px)] text-center text-[var(--dmc-control-font-size,14px)] text-dmc-input-text-muted;
+  @apply py-[var(--dmc-control-padding-y,8px)] px-[var(--dmc-control-padding-x,12px)] text-center text-dmc-input-text-muted;
+  font-size: var(--dmc-control-font-size, 14px);
 }
 
 .dmc-ui-select-error {
-  @apply text-[var(--dmc-caption-font-size,12px)] leading-[1.35] text-dmc-error;
+  @apply leading-[1.35] text-dmc-error;
+  font-size: var(--dmc-caption-font-size, 12px);
 }

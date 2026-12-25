@@ -7,7 +7,6 @@ import {
   type ReactNode,
   type PointerEvent as ReactPointerEvent,
 } from "react";
-import { useTheme } from "../theme-context";
 import type { MarkupTableProps } from "../markup-table";
 import {
   applyColumnResizePair,
@@ -184,7 +183,6 @@ export function DataTable<T extends object>({
   virtualizeThreshold,
   maxBodyHeight,
 }: DataTableProps<T>) {
-  const { colors } = useTheme();
   const store = useMemo<DataTableStorage | undefined>(() => (storage ? createTableStorage(storage) : undefined), [storage]);
   const columns = useMemo(() => readColumns<T>(children), [children]);
   const leaves = useMemo(() => collectLeaves(columns), [columns]);
@@ -457,7 +455,6 @@ export function DataTable<T extends object>({
 
   return (
     <DataTableView
-      colors={colors}
       style={style}
       noDataText={noDataText}
       error={error}
@@ -469,9 +466,7 @@ export function DataTable<T extends object>({
       rowActions={rowActions}
       rowActionsPanel={rowActionsPanel}
       rowActionsAt={rowActionsAt}
-      rowActionsOnHover={resolvedRowActionsOnHover}
       hasActionsColumn={hasActionsColumn}
-      showHoverSlot={showHoverSlot}
       hoverSlotStart={hoverSlotStart}
       hoverSlotEnd={hoverSlotEnd}
       actionLeavesStart={actionLeavesStart}

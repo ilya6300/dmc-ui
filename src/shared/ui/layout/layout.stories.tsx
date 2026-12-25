@@ -2,7 +2,6 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState, type CSSProperties } from "react";
 import { Box, Layout, Main } from "../../../index";
 import { importBlock, ROOT_NOTE } from "../../../stories/docsFragments";
-import { useTheme } from "../theme-context";
 
 const { Header, Sider, Content, Footer } = Layout;
 

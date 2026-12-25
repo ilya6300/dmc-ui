@@ -1,4 +1,4 @@
-import type { DataTableColumnNode, DataTableColumnProps, DataTableLeaf, DataTableSegment } from "../types";
+import type { DataTableColumnNode, DataTableLeaf, DataTableSegment } from "../types";
 import { headerText } from "./text";
 
 function isDataField(field?: string): field is string {

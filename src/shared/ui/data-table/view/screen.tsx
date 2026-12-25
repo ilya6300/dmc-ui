@@ -1,5 +1,5 @@
 import { Fragment, useMemo, type DragEvent as ReactDragEvent, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
-import { cls, mergeStyle } from "../../../lib";
+import { cls } from "../../../lib";
 import { Box } from "../../box";
 import { Button } from "../../button";
 import { MarkupTable, type MarkupTableProps } from "../../markup-table";
@@ -18,7 +18,6 @@ import type {
 import { FilterPanel } from "./filter-panel";
 
 export type DataTableViewModel<T extends object> = {
-  colors: { textPrimary: string; surface: string; border: string };
   style?: import("react").CSSProperties;
   noDataText: string;
   error?: ReactNode;
@@ -30,9 +29,7 @@ export type DataTableViewModel<T extends object> = {
   rowActions?: DataTableRowAction<T>[];
   rowActionsPanel?: (props: DataTableRowActionsPanelProps<T>) => ReactNode;
   rowActionsAt: "start" | "end";
-  rowActionsOnHover: boolean;
   hasActionsColumn: boolean;
-  showHoverSlot: boolean;
   hoverSlotStart: boolean;
   hoverSlotEnd: boolean;
   actionLeavesStart: DataTableLeaf<T>[];
@@ -124,7 +121,6 @@ function isActive<T>(value: boolean | ((arg: T) => boolean) | undefined, arg: T)
 
 export function DataTableView<T extends object>(model: DataTableViewModel<T>) {
   const {
-    colors,
     style,
     noDataText,
     error,
@@ -136,8 +132,6 @@ export function DataTableView<T extends object>(model: DataTableViewModel<T>) {
     rowActions,
     rowActionsPanel,
     rowActionsAt,
-    rowActionsOnHover,
-    showHoverSlot,
     hoverSlotStart,
     hoverSlotEnd,
     actionLeavesStart,

@@ -1,7 +1,8 @@
 @reference "../../../styles/tailwind.css";
 
 .dmc-markup-table {
-  @apply text-dmc-text-primary text-[var(--dmc-font-size)];
+  @apply text-dmc-text-primary;
+  font-size: var(--dmc-font-size);
 }
 
 .dmc-markup-table__table {
